@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Activity, AlertTriangle, CheckCircle, Factory, Gauge, Package, DollarSign, Percent, Target, Edit } from 'lucide-react';
-import { machines as allMachines } from '@/lib/data';
+import { machines as allMachines, regions, plants as allPlants } from '@/lib/data';
 import type { Machine } from '@/lib/types';
 import StatsCard from '@/components/dashboard/stats-card';
 import OEETrendsChart from '@/components/dashboard/oee-trends-chart';
@@ -52,16 +52,34 @@ const TargetActualChart = ({ target }: { target: number }) => {
 
 
 export default function DashboardPage() {
+  const [selectedRegion, setSelectedRegion] = useState<string>('all');
+  const [selectedPlant, setSelectedPlant] = useState<string>('all');
   const [selectedMachine, setSelectedMachine] = useState<string>('all');
   const [selectedShift, setSelectedShift] = useState<string>('all');
   const [target, setTarget] = useState(1000);
   const [isEditingTarget, setIsEditingTarget] = useState(false);
   const [newTarget, setNewTarget] = useState(target);
   const { toast } = useToast();
+  
+  const plants = useMemo(() => {
+    if (selectedRegion === 'all') return allPlants;
+    return allPlants.filter(p => p.regionId === selectedRegion);
+  }, [selectedRegion]);
 
-  const machines = selectedMachine === 'all' 
-    ? allMachines 
-    : allMachines.filter(m => m.id === selectedMachine);
+  const machines = useMemo(() => {
+    let filteredMachines = allMachines;
+    if (selectedRegion !== 'all') {
+      const plantIds = plants.map(p => p.id);
+      filteredMachines = filteredMachines.filter(m => plantIds.includes(m.plantId));
+    }
+    if (selectedPlant !== 'all') {
+      filteredMachines = filteredMachines.filter(m => m.plantId === selectedPlant);
+    }
+    if (selectedMachine !== 'all') {
+      filteredMachines = filteredMachines.filter(m => m.id === selectedMachine);
+    }
+    return filteredMachines;
+  }, [selectedRegion, selectedPlant, selectedMachine, plants]);
   
   const totalMachines = machines.length;
   const runningMachines = machines.filter(m => m.status === 'Running').length;
@@ -77,10 +95,49 @@ export default function DashboardPage() {
     });
   };
 
+  const handleRegionChange = (regionId: string) => {
+    setSelectedRegion(regionId);
+    setSelectedPlant('all');
+    setSelectedMachine('all');
+  }
+
+  const handlePlantChange = (plantId: string) => {
+    setSelectedPlant(plantId);
+    setSelectedMachine('all');
+  }
+
   return (
     <div className="grid gap-4 md:gap-8">
         <Card>
             <CardContent className="p-4 flex flex-wrap items-center gap-4">
+                <div className="flex items-center gap-2">
+                    <label className="text-sm font-medium">Region</label>
+                    <Select value={selectedRegion} onValueChange={handleRegionChange}>
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select Region" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Regions</SelectItem>
+                            {regions.map(region => (
+                                <SelectItem key={region.id} value={region.id}>{region.name}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+                 <div className="flex items-center gap-2">
+                    <label className="text-sm font-medium">Plant</label>
+                    <Select value={selectedPlant} onValueChange={handlePlantChange}>
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select Plant" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Plants</SelectItem>
+                            {plants.map(plant => (
+                                <SelectItem key={plant.id} value={plant.id}>{plant.name}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
                 <div className="flex items-center gap-2">
                     <label className="text-sm font-medium">Machine</label>
                     <Select value={selectedMachine} onValueChange={setSelectedMachine}>
@@ -89,7 +146,7 @@ export default function DashboardPage() {
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">All Machines</SelectItem>
-                            {allMachines.map(machine => (
+                            {machines.map(machine => (
                                 <SelectItem key={machine.id} value={machine.id}>{machine.name}</SelectItem>
                             ))}
                         </SelectContent>

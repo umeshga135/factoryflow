@@ -32,6 +32,18 @@ export interface Machine {
     temperature: number;
     pressure: number;
   };
+  plantId: string;
+}
+
+export interface Plant {
+  id: string;
+  name: string;
+  regionId: string;
+}
+
+export interface Region {
+  id: string;
+  name: string;
 }
 
 export interface Alert {

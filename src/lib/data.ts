@@ -1,7 +1,19 @@
 import { subMinutes, subHours } from 'date-fns';
-import { Machine, Alert } from './types';
+import { Machine, Alert, Region, Plant } from './types';
 
 const now = new Date();
+
+export const regions: Region[] = [
+    { id: 'na', name: 'North America' },
+    { id: 'eu', name: 'Europe' },
+];
+
+export const plants: Plant[] = [
+    { id: 'p1', name: 'Factory Alpha', regionId: 'na' },
+    { id: 'p2', name: 'Factory Beta', regionId: 'na' },
+    { id: 'p3', name: 'Fabrik Eins', regionId: 'eu' },
+];
+
 
 const generateSensorHistory = (baseValue: number, points: number, variance: number) => {
   return Array.from({ length: points }, (_, i) => ({
@@ -17,6 +29,7 @@ export const machines: Machine[] = [
     type: 'Printing',
     status: 'Running',
     location: 'Zone 1, Bay 2',
+    plantId: 'p1',
     oee: { availability: 0.95, performance: 0.9, quality: 0.99, overall: 0.85 },
     image: 'https://picsum.photos/seed/m-print/600/400',
     hmiParameters: { speed: 120, temperature: 60, pressure: 300 },
@@ -32,6 +45,7 @@ export const machines: Machine[] = [
     type: 'Vision System',
     status: 'Idle',
     location: 'Zone 1, Bay 3',
+    plantId: 'p1',
     oee: { availability: 0.99, performance: 0.95, quality: 0.98, overall: 0.92 },
     image: 'https://picsum.photos/seed/m-vision/600/400',
     hmiParameters: { speed: 0, temperature: 35, pressure: 0 },
@@ -46,6 +60,7 @@ export const machines: Machine[] = [
     type: 'Wrapping',
     status: 'Maintenance',
     location: 'Zone 2, Bay 1',
+    plantId: 'p2',
     oee: { availability: 0.8, performance: 0.85, quality: 0.95, overall: 0.65 },
     image: 'https://picsum.photos/seed/m-wrap/600/400',
     hmiParameters: { speed: 0, temperature: 40, pressure: 50 },
@@ -60,6 +75,7 @@ export const machines: Machine[] = [
     type: 'Robot Arm',
     status: 'Error',
     location: 'Zone 3, Assembly',
+    plantId: 'p2',
     oee: { availability: 0.98, performance: 0.6, quality: 0.99, overall: 0.58 },
     image: 'https://picsum.photos/seed/m-robot/600/400',
     hmiParameters: { speed: 50, temperature: 75, pressure: 100 },
@@ -75,6 +91,7 @@ export const machines: Machine[] = [
     type: 'AGV',
     status: 'Running',
     location: 'Warehouse A',
+    plantId: 'p3',
     oee: { availability: 0.99, performance: 0.92, quality: 1.0, overall: 0.91 },
     image: 'https://picsum.photos/seed/m-agv/600/400',
     hmiParameters: { speed: 5, temperature: 0, pressure: 0 },
