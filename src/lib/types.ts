@@ -124,3 +124,19 @@ export interface SalesOrder {
     amount: number;
     items: number;
 }
+
+export type InventoryCategory = 'Raw Material' | 'Finished Good' | 'Work in Progress';
+
+export interface InventoryItem {
+  id: string;
+  name: string;
+  sku: string;
+  category: InventoryCategory;
+  quantity: number;
+  location: string;
+  unitCost: number;
+  supplier?: string;
+  lastUpdated: Date;
+  imageUrl: string;
+  description: string;
+}
