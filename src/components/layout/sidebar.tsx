@@ -20,12 +20,14 @@ import {
   Settings,
   CircleHelp,
   LogOut,
+  ClipboardList,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
   { href: '/machines', label: 'Machines', icon: Factory },
+  { href: '/recipes', label: 'Recipes', icon: ClipboardList },
   { href: '/predictive-maintenance', label: 'Predictive AI', icon: Bot },
   { href: '/reports', label: 'Reports', icon: FileText },
   { href: '/settings', label: 'Settings', icon: Settings },

@@ -42,3 +42,38 @@ export interface Alert {
   severity: "High" | "Medium" | "Low";
   timestamp: Date;
 }
+
+export interface RawMaterial {
+  id: string;
+  name: string;
+  cost: number;
+  supplier: string;
+}
+
+export interface ProcessStep {
+  id: string;
+  name: string;
+  duration: number; // in minutes
+  cost: number;
+  machine?: string;
+}
+
+export interface QualityReport {
+  firstPassYield: number;
+  defectRate: number;
+  commonDefects: {
+    type: string;
+    percentage: number;
+  }[];
+}
+
+export interface Recipe {
+  id: string;
+  name: string;
+  assemblyName: string;
+  processSteps: ProcessStep[];
+  rawMaterials: RawMaterial[];
+  qualityReport: QualityReport;
+  productsOut: number;
+  finishProductPrice: number;
+}
