@@ -20,6 +20,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Line } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
+import DowntimeReasonChart from '@/components/dashboard/downtime-reason-chart';
 
 
 const TargetActualChart = ({ target }: { target: number }) => {
@@ -181,6 +182,24 @@ export default function DashboardPage() {
         </Card>
       </div>
 
+       <div className="grid gap-4 md:gap-8 lg:grid-cols-5">
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Machine Overview</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <MachineOverviewTable />
+          </CardContent>
+        </Card>
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Downtime Reason Analysis</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <DowntimeReasonChart />
+          </CardContent>
+        </Card>
+      </div>
        <div className="grid gap-4 md:gap-8 lg:grid-cols-5">
         <Card className="lg:col-span-3">
           <CardHeader>
