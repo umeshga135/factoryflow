@@ -51,7 +51,7 @@ export interface RawMaterial {
 }
 
 export interface ProcessStep {
-  id: string;
+  id:string;
   name: string;
   duration: number; // in minutes
   cost: number;
@@ -89,4 +89,15 @@ export interface ProductionOrder {
   dueDate: Date;
   status: ProductionOrderStatus;
   creationDate: Date;
+}
+
+export type InvoiceStatus = 'Paid' | 'Pending' | 'Overdue';
+
+export interface Invoice {
+    id: string;
+    partyName: string; // Customer or Supplier name
+    issueDate: Date;
+    dueDate: Date;
+    amount: number;
+    status: InvoiceStatus;
 }
