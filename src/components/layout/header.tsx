@@ -5,7 +5,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Input } from '@/components/ui/input';
 import { UserNav } from './user-nav';
 import { Notifications } from './notifications';
-import { Button } from '@/components/ui/button';
+import { DateRangePicker } from '@/components/shared/date-range-picker';
 
 export default function Header() {
   return (
@@ -26,6 +26,7 @@ export default function Header() {
             />
           </div>
         </form>
+        <DateRangePicker />
         <Notifications />
         <UserNav />
       </div>
