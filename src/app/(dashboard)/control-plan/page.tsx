@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Printer, Edit, Plus } from 'lucide-react';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 const controlPlanData = {
   header: {
@@ -130,15 +131,29 @@ const HeaderField = ({ label, value }: { label: string; value: string | undefine
 
 export default function ControlPlanPage() {
   const { header, lines } = controlPlanData;
+  const { toast } = useToast();
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const handleFeatureClick = (featureName: string) => {
+    toast({
+      title: 'Feature Coming Soon',
+      description: `${featureName} functionality will be implemented soon.`,
+    });
+  };
+
+
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">Control Plan Lines</h1>
         <div className="flex items-center gap-2">
-            <Button variant="outline"><Plus className="mr-2"/>Add</Button>
-            <Button variant="outline"><Edit className="mr-2"/>Edit</Button>
-            <Button variant="outline"><Printer className="mr-2"/>Print</Button>
-            <Button variant="outline">Edit Specification</Button>
+            <Button variant="outline" onClick={() => handleFeatureClick('Add')}><Plus className="mr-2"/>Add</Button>
+            <Button variant="outline" onClick={() => handleFeatureClick('Edit')}><Edit className="mr-2"/>Edit</Button>
+            <Button variant="outline" onClick={handlePrint}><Printer className="mr-2"/>Print</Button>
+            <Button variant="outline" onClick={() => handleFeatureClick('Edit Specification')}>Edit Specification</Button>
         </div>
       </div>
        <div className="border-b">
@@ -227,7 +242,7 @@ export default function ControlPlanPage() {
                         <TableCell className="border-r whitespace-pre-wrap">{char.technique}</TableCell>
                         <TableCell className="border-r">{char.sampleSize}</TableCell>
                         <TableCell className="border-r">{char.controlMethod}</TableCell>
-                        <TableCell className="text-blue-600 underline cursor-pointer">{char.reactionPlan}</TableCell>
+                        <TableCell onClick={() => handleFeatureClick(`Reaction Plan: ${char.reactionPlan}`)} className="text-blue-600 underline cursor-pointer">{char.reactionPlan}</TableCell>
                       </TableRow>
                     ))}
                     {lineIndex < lines.length - 1 && <TableRow><TableCell colSpan={12} className="p-0 h-1 bg-gray-300"></TableCell></TableRow>}
@@ -241,3 +256,4 @@ export default function ControlPlanPage() {
     </div>
   );
 }
+
