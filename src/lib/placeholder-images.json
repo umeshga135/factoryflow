@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "machine-printing",
+      "description": "Industrial printing press",
+      "imageUrl": "https://picsum.photos/seed/m-print/600/400",
+      "imageHint": "printing press"
+    },
+    {
+      "id": "machine-vision",
+      "description": "Vision inspection system",
+      "imageUrl": "https://picsum.photos/seed/m-vision/600/400",
+      "imageHint": "camera lens"
+    },
+    {
+      "id": "machine-wrapping",
+      "description": "Automated wrapping machine",
+      "imageUrl": "https://picsum.photos/seed/m-wrap/600/400",
+      "imageHint": "factory machine"
+    },
+    {
+      "id": "machine-pick-place",
+      "description": "Pick and place robotic arm",
+      "imageUrl": "https://picsum.photos/seed/m-pick/600/400",
+      "imageHint": "robotic arm"
+    },
+    {
+      "id": "machine-reject",
+      "description": "Conveyor belt reject system",
+      "imageUrl": "https://picsum.photos/seed/m-reject/600/400",
+      "imageHint": "conveyor belt"
+    },
+    {
+      "id": "machine-agv",
+      "description": "Automated Guided Vehicle (AGV)",
+      "imageUrl": "https://picsum.photos/seed/m-agv/600/400",
+      "imageHint": "warehouse robot"
+    },
+    {
+      "id": "machine-asrs",
+      "description": "Automated Storage/Retrieval System (AS/RS)",
+      "imageUrl": "https://picsum.photos/seed/m-asrs/600/400",
+      "imageHint": "automated warehouse"
+    },
+    {
+      "id": "machine-robot",
+      "description": "General purpose industrial robot arm",
+      "imageUrl": "https://picsum.photos/seed/m-robot/600/400",
+      "imageHint": "industrial robot"
+    }
+  ]
 }
