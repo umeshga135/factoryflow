@@ -16,8 +16,9 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Package, Wrench, DollarSign, Microscope, CheckCircle, Percent } from 'lucide-react';
+import { Package, Wrench, DollarSign, Microscope, CheckCircle, Percent, PlusCircle, Trash2, Pencil } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
 
 export default function RecipesPage() {
   const recipe = recipes[0]; // Displaying the first recipe for now
@@ -29,11 +30,19 @@ export default function RecipesPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold">Complex Recipes</h1>
-        <p className="text-muted-foreground">
-          Detailed cost and process analysis for assemblies.
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+            <h1 className="text-2xl font-bold">Complex Recipes</h1>
+            <p className="text-muted-foreground">
+            Detailed cost and process analysis for assemblies.
+            </p>
+        </div>
+         <div className="flex items-center gap-2">
+          <Button variant="outline">
+            <Pencil className="mr-2 h-4 w-4" />
+            Edit Recipe
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -84,10 +93,16 @@ export default function RecipesPage() {
           <div className="grid md:grid-cols-2 gap-8">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Wrench className="h-5 w-5" />
-                  <span>Process Steps</span>
-                </CardTitle>
+                <div className="flex justify-between items-center">
+                    <CardTitle className="flex items-center gap-2">
+                    <Wrench className="h-5 w-5" />
+                    <span>Process Steps</span>
+                    </CardTitle>
+                    <Button variant="outline" size="sm">
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add Step
+                    </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <Table>
@@ -97,6 +112,7 @@ export default function RecipesPage() {
                       <TableHead>Machine</TableHead>
                       <TableHead className="text-right">Time (min)</TableHead>
                       <TableHead className="text-right">Cost</TableHead>
+                      <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -106,6 +122,14 @@ export default function RecipesPage() {
                         <TableCell>{step.machine || 'N/A'}</TableCell>
                         <TableCell className="text-right">{step.duration}</TableCell>
                         <TableCell className="text-right">${step.cost.toFixed(2)}</TableCell>
+                        <TableCell className="text-right">
+                           <Button variant="ghost" size="icon" className="h-8 w-8">
+                                <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                <Trash2 className="h-4 w-4" />
+                            </Button>
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -114,10 +138,16 @@ export default function RecipesPage() {
             </Card>
              <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Package className="h-5 w-5" />
-                  <span>Raw Materials</span>
-                </CardTitle>
+                <div className="flex justify-between items-center">
+                    <CardTitle className="flex items-center gap-2">
+                    <Package className="h-5 w-5" />
+                    <span>Raw Materials</span>
+                    </CardTitle>
+                    <Button variant="outline" size="sm">
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add Material
+                    </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <Table>
@@ -126,6 +156,7 @@ export default function RecipesPage() {
                       <TableHead>Material</TableHead>
                       <TableHead>Supplier</TableHead>
                       <TableHead className="text-right">Cost</TableHead>
+                      <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -134,6 +165,14 @@ export default function RecipesPage() {
                         <TableCell className="font-medium">{material.name}</TableCell>
                         <TableCell>{material.supplier}</TableCell>
                         <TableCell className="text-right">${material.cost.toFixed(2)}</TableCell>
+                        <TableCell className="text-right">
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                                <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                <Trash2 className="h-4 w-4" />
+                            </Button>
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

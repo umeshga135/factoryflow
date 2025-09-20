@@ -1,4 +1,4 @@
-import { Activity, AlertTriangle, CheckCircle, Factory, Gauge } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle, Factory, Gauge, Package, DollarSign, Percent } from 'lucide-react';
 import { machines } from '@/lib/data';
 import StatsCard from '@/components/dashboard/stats-card';
 import OEETrendsChart from '@/components/dashboard/oee-trends-chart';
@@ -6,6 +6,9 @@ import MachineStatusChart from '@/components/dashboard/machine-status-chart';
 import AlertsList from '@/components/dashboard/alerts-list';
 import MachineOverviewTable from '@/components/dashboard/machine-overview-table';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import ProductionSummaryChart from '@/components/dashboard/production-summary-chart';
+import ProductionCostChart from '@/components/dashboard/production-cost-chart';
+import ProductionWastageChart from '@/components/dashboard/production-wastage-chart';
 
 export default function DashboardPage() {
   const totalMachines = machines.length;
@@ -20,6 +23,33 @@ export default function DashboardPage() {
         <StatsCard title="Machines Running" value={runningMachines} icon={<Activity className="h-4 w-4 text-muted-foreground" />} description={`${((runningMachines/totalMachines)*100).toFixed(0)}% of total`} />
         <StatsCard title="Average OEE" value={`${avgOEE}%`} icon={<Gauge className="h-4 w-4 text-muted-foreground" />} description="Overall equipment effectiveness" />
         <StatsCard title="Critical Alerts" value={highAlerts} icon={<AlertTriangle className="h-4 w-4 text-muted-foreground" />} description="Require immediate attention" />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Card className="lg:col-span-1">
+            <CardHeader>
+                <CardTitle>Production Count</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ProductionSummaryChart />
+            </CardContent>
+        </Card>
+        <Card className="lg:col-span-1">
+            <CardHeader>
+                <CardTitle>Production Cost</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ProductionCostChart />
+            </CardContent>
+        </Card>
+        <Card className="lg:col-span-1">
+            <CardHeader>
+                <CardTitle>Wastage Details</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ProductionWastageChart />
+            </CardContent>
+        </Card>
       </div>
 
       <div className="grid gap-4 md:gap-8 lg:grid-cols-5">
