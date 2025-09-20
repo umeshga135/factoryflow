@@ -9,8 +9,16 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/hooks/use-toast";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { MoreHorizontal, PlusCircle, Trash2 } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useState } from "react";
+import { regions as initialRegions, plants as initialPlants } from "@/lib/data";
+import type { Region, Plant } from "@/lib/types";
 
 export default function SettingsPage() {
+  const [regions, setRegions] = useState<Region[]>(initialRegions);
+  const [plants, setPlants] = useState<Plant[]>(initialPlants);
 
   const handleSaveChanges = () => {
     toast({
@@ -147,8 +155,75 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
-
       </div>
+
+       <div className="grid gap-8 md:grid-cols-2">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>Regions</CardTitle>
+                    <CardDescription>Manage geographical regions for your plants.</CardDescription>
+                </div>
+                <Button variant="outline" size="sm"><PlusCircle className="mr-2" /> Add Region</Button>
+            </CardHeader>
+            <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Region ID</TableHead>
+                            <TableHead>Region Name</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {regions.map(region => (
+                            <TableRow key={region.id}>
+                                <TableCell>{region.id}</TableCell>
+                                <TableCell>{region.name}</TableCell>
+                                <TableCell className="text-right">
+                                    <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive"/></Button>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>Plants</CardTitle>
+                    <CardDescription>Manage individual factory plants within regions.</CardDescription>
+                </div>
+                <Button variant="outline" size="sm"><PlusCircle className="mr-2" /> Add Plant</Button>
+            </CardHeader>
+            <CardContent>
+                 <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Plant ID</TableHead>
+                            <TableHead>Plant Name</TableHead>
+                            <TableHead>Region</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {plants.map(plant => (
+                            <TableRow key={plant.id}>
+                                <TableCell>{plant.id}</TableCell>
+                                <TableCell>{plant.name}</TableCell>
+                                <TableCell>{regions.find(r => r.id === plant.regionId)?.name}</TableCell>
+                                <TableCell className="text-right">
+                                    <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive"/></Button>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </CardContent>
+          </Card>
+       </div>
+
        <div className="flex justify-end">
             <Button onClick={handleSaveChanges}>Save Changes</Button>
         </div>
