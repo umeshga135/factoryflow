@@ -18,7 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Line } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 
 
@@ -53,7 +53,7 @@ const TargetActualChart = ({ target }: { target: number }) => {
 export default function DashboardPage() {
   const [selectedMachine, setSelectedMachine] = useState<string>('all');
   const [selectedShift, setSelectedShift] = useState<string>('all');
-  const [target, setTarget] = useState(1200);
+  const [target, setTarget] = useState(1000);
   const [isEditingTarget, setIsEditingTarget] = useState(false);
   const [newTarget, setNewTarget] = useState(target);
   const { toast } = useToast();
@@ -108,6 +108,23 @@ export default function DashboardPage() {
                         </SelectContent>
                     </Select>
                 </div>
+                 <div className="flex-1" />
+                <div className="flex items-center gap-2">
+                   {isEditingTarget ? (
+                     <div className="flex items-center gap-2">
+                        <label className="text-sm font-medium">Set Daily Target:</label>
+                        <Input type="number" value={newTarget} onChange={(e) => setNewTarget(Number(e.target.value))} className="w-24" />
+                        <Button onClick={handleSaveTarget} size="sm">Save</Button>
+                    </div>
+                ) : (
+                    <div className="flex items-center gap-2">
+                        <p className="text-sm">Daily Target: <span className="font-bold">{target}</span></p>
+                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => { setIsEditingTarget(true); setNewTarget(target);}}>
+                            <Edit className="h-4 w-4"/>
+                        </Button>
+                    </div>
+                )}
+                </div>
             </CardContent>
         </Card>
 
@@ -118,31 +135,13 @@ export default function DashboardPage() {
         <StatsCard title="Critical Alerts" value={highAlerts} icon={<AlertTriangle className="h-4 w-4 text-muted-foreground" />} description="Require immediate attention" />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-         <Card className="lg:col-span-1">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle>Target vs Actual</CardTitle>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setIsEditingTarget(!isEditingTarget)}>
-                    <Edit className="h-4 w-4"/>
-                </Button>
-            </CardHeader>
-            <CardContent>
-                {isEditingTarget ? (
-                     <div className="flex items-center gap-2">
-                        <Input type="number" value={newTarget} onChange={(e) => setNewTarget(Number(e.target.value))} className="w-32" />
-                        <Button onClick={handleSaveTarget} size="sm">Save</Button>
-                    </div>
-                ) : (
-                    <TargetActualChart target={target} />
-                )}
-            </CardContent>
-        </Card>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card className="lg:col-span-1">
             <CardHeader>
                 <CardTitle>Production Count</CardTitle>
             </CardHeader>
             <CardContent>
-                <ProductionSummaryChart />
+                <ProductionSummaryChart target={target} />
             </CardContent>
         </Card>
         <Card className="lg:col-span-1">

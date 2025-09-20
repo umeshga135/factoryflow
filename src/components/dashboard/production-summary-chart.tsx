@@ -1,6 +1,7 @@
+
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, Line } from "recharts"
 import { recipes } from "@/lib/recipes-data"
 import { ChartContainer, ChartTooltipContent } from "../ui/chart"
 
@@ -16,16 +17,21 @@ const productionData = [
 
 const chartConfig = {
   count: {
-    label: "Units",
+    label: "Actual",
     color: "hsl(var(--primary))",
   },
+  target: {
+    label: "Target",
+    color: "hsl(var(--chart-2))",
+  }
 }
 
-export default function ProductionSummaryChart() {
+export default function ProductionSummaryChart({ target }: { target: number }) {
+  const dataWithTarget = productionData.map(d => ({ ...d, target }));
   return (
     <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
       <ResponsiveContainer width="100%" height={250}>
-        <BarChart data={productionData} margin={{ top: 20, right: 10, left: -20, bottom: 5 }}>
+        <BarChart data={dataWithTarget} margin={{ top: 20, right: 10, left: -20, bottom: 5 }}>
           <CartesianGrid vertical={false} />
           <XAxis
             dataKey="date"
@@ -42,7 +48,9 @@ export default function ProductionSummaryChart() {
             tickLine={false}
           />
           <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+          <Legend />
           <Bar dataKey="count" fill="var(--color-count)" radius={4} />
+          <Line type="monotone" dataKey="target" stroke="var(--color-target)" strokeWidth={2} dot={false} />
         </BarChart>
       </ResponsiveContainer>
     </ChartContainer>
