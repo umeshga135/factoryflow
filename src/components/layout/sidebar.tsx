@@ -22,6 +22,16 @@ import {
   LogOut,
   ClipboardList,
   CalendarClock,
+  Landmark,
+  Users,
+  ShoppingCart,
+  Truck,
+  Package,
+  GanttChartSquare,
+  Warehouse,
+  ShieldCheck,
+  User,
+  Briefcase,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -32,8 +42,22 @@ const menuItems = [
   { href: '/production-planning', label: 'Planning', icon: CalendarClock },
   { href: '/predictive-maintenance', label: 'Predictive AI', icon: Bot },
   { href: '/reports', label: 'Reports', icon: FileText },
+  { href: '/accounting', label: 'Accounting', icon: Landmark },
+  { href: '/human-capital', label: 'HR', icon: Users },
+  { href: '/sales', label: 'Sales', icon: ShoppingCart },
+  { href: '/purchasing', label: 'Purchasing', icon: Truck },
+  { href: '/products', label: 'Products', icon: Package },
+  { href: '/production-management', label: 'Production', icon: GanttChartSquare },
+  { href: '/inventory', label: 'Inventory', icon: Warehouse },
+  { href: '/quality', label: 'Quality', icon: ShieldCheck },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
+
+const portalItems = [
+    { href: '/employee-portal', label: 'Employee Portal', icon: User },
+    { href: '/supplier-portal', label: 'Supplier Portal', icon: Briefcase },
+    { href: '/customer-portal', label: 'Customer Portal', icon: Users },
+]
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -51,6 +75,24 @@ export default function AppSidebar() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <Link href={item.href} passHref>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith(item.href)}
+                  tooltip={item.label}
+                >
+                  <item.icon />
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+         <SidebarMenu>
+            <SidebarMenuItem>
+                <div className="p-2 text-xs text-muted-foreground font-semibold">Portals</div>
+            </SidebarMenuItem>
+          {portalItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <Link href={item.href} passHref>
                 <SidebarMenuButton
