@@ -77,3 +77,16 @@ export interface Recipe {
   productsOut: number;
   finishProductPrice: number;
 }
+
+export type ProductionOrderStatus = 'Planned' | 'In Progress' | 'Completed' | 'Cancelled';
+
+export interface ProductionOrder {
+  id: string;
+  recipeId: string;
+  recipeName: string;
+  assemblyName: string;
+  quantity: number;
+  dueDate: Date;
+  status: ProductionOrderStatus;
+  creationDate: Date;
+}

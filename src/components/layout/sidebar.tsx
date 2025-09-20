@@ -21,6 +21,7 @@ import {
   CircleHelp,
   LogOut,
   ClipboardList,
+  CalendarClock,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -28,6 +29,7 @@ const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
   { href: '/machines', label: 'Machines', icon: Factory },
   { href: '/recipes', label: 'Recipes', icon: ClipboardList },
+  { href: '/production-planning', label: 'Planning', icon: CalendarClock },
   { href: '/predictive-maintenance', label: 'Predictive AI', icon: Bot },
   { href: '/reports', label: 'Reports', icon: FileText },
   { href: '/settings', label: 'Settings', icon: Settings },
@@ -52,7 +54,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.href}>
               <Link href={item.href} passHref>
                 <SidebarMenuButton
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href)}
                   tooltip={item.label}
                 >
                   <item.icon />
