@@ -140,3 +140,29 @@ export interface InventoryItem {
   imageUrl: string;
   description: string;
 }
+
+export type JobStatus = 'Planned' | 'Released' | 'In Progress' | 'On Hold' | 'Completed' | 'Cancelled';
+export type JobType = 'Standard' | 'Rework' | 'Prototype';
+export type JobPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
+
+
+export interface ProductionJob {
+  id: string;
+  partNumber: string;
+  revision: string;
+  quantity: number;
+  jobProduction: number;
+  inventoryQty: number;
+  jobAllocation: number;
+  jobStatus: JobStatus;
+  jobType: JobType;
+  jobPriority: JobPriority;
+  currentOperation: string;
+  jobCreated: Date;
+  schedJobComplete: Date;
+  startDate: Date;
+  earliestStartDate: Date;
+  jobDue: Date;
+  customerName: string;
+  attachments?: { name: string; url: string }[];
+}
