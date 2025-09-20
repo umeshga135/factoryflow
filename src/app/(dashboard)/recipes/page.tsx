@@ -1,4 +1,9 @@
-import { recipes } from '@/lib/recipes-data';
+
+'use client';
+
+import { useState } from 'react';
+import { recipes as initialRecipes } from '@/lib/recipes-data';
+import type { Recipe, ProcessStep, RawMaterial } from '@/lib/types';
 import {
   Card,
   CardContent,
@@ -16,20 +21,94 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Package, Wrench, DollarSign, Microscope, CheckCircle, Percent, PlusCircle, Trash2, Pencil } from 'lucide-react';
+import { Package, Wrench, Microscope, CheckCircle, Percent, PlusCircle, Trash2, Pencil } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
+import { AddEditProcessStepDialog } from '@/components/recipes/add-edit-process-step-dialog';
+import { AddEditRawMaterialDialog } from '@/components/recipes/add-edit-raw-material-dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 export default function RecipesPage() {
-  const recipe = recipes[0]; // Displaying the first recipe for now
+  const [recipe, setRecipe] = useState<Recipe>(initialRecipes[0]);
+  const [stepToEdit, setStepToEdit] = useState<ProcessStep | null>(null);
+  const [materialToEdit, setMaterialToEdit] = useState<RawMaterial | null>(null);
+  const [isStepDialogOpen, setIsStepDialogOpen] = useState(false);
+  const [isMaterialDialogOpen, setIsMaterialDialogOpen] = useState(false);
 
   const totalProcessCost = recipe.processSteps.reduce((acc, step) => acc + step.cost, 0);
   const totalProcessTime = recipe.processSteps.reduce((acc, step) => acc + step.duration, 0);
   const totalMaterialCost = recipe.rawMaterials.reduce((acc, material) => acc + material.cost, 0);
   const totalCost = totalProcessCost + totalMaterialCost;
 
+  const handleSaveStep = (step: ProcessStep) => {
+    if (stepToEdit) {
+      setRecipe(prev => ({
+        ...prev,
+        processSteps: prev.processSteps.map(s => s.id === step.id ? step : s),
+      }));
+    } else {
+      setRecipe(prev => ({
+        ...prev,
+        processSteps: [...prev.processSteps, { ...step, id: `ps-${Date.now()}` }],
+      }));
+    }
+    setStepToEdit(null);
+  };
+
+  const handleDeleteStep = (stepId: string) => {
+    setRecipe(prev => ({
+      ...prev,
+      processSteps: prev.processSteps.filter(s => s.id !== stepId),
+    }));
+  };
+
+  const handleSaveMaterial = (material: RawMaterial) => {
+    if (materialToEdit) {
+      setRecipe(prev => ({
+        ...prev,
+        rawMaterials: prev.rawMaterials.map(m => m.id === material.id ? material : m),
+      }));
+    } else {
+      setRecipe(prev => ({
+        ...prev,
+        rawMaterials: [...prev.rawMaterials, { ...material, id: `rm-${Date.now()}` }],
+      }));
+    }
+    setMaterialToEdit(null);
+  };
+
+  const handleDeleteMaterial = (materialId: string) => {
+    setRecipe(prev => ({
+      ...prev,
+      rawMaterials: prev.rawMaterials.filter(m => m.id !== materialId),
+    }));
+  };
+
   return (
     <div className="space-y-8">
+       <AddEditProcessStepDialog
+        isOpen={isStepDialogOpen}
+        setIsOpen={setIsStepDialogOpen}
+        onSave={handleSaveStep}
+        processStep={stepToEdit}
+      />
+      <AddEditRawMaterialDialog
+        isOpen={isMaterialDialogOpen}
+        setIsOpen={setIsMaterialDialogOpen}
+        onSave={handleSaveMaterial}
+        rawMaterial={materialToEdit}
+      />
+
       <div className="flex items-center justify-between">
         <div>
             <h1 className="text-2xl font-bold">Complex Recipes</h1>
@@ -98,7 +177,7 @@ export default function RecipesPage() {
                     <Wrench className="h-5 w-5" />
                     <span>Process Steps</span>
                     </CardTitle>
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" onClick={() => { setStepToEdit(null); setIsStepDialogOpen(true); }}>
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Add Step
                     </Button>
@@ -123,12 +202,28 @@ export default function RecipesPage() {
                         <TableCell className="text-right">{step.duration}</TableCell>
                         <TableCell className="text-right">${step.cost.toFixed(2)}</TableCell>
                         <TableCell className="text-right">
-                           <Button variant="ghost" size="icon" className="h-8 w-8">
+                           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setStepToEdit(step); setIsStepDialogOpen(true); }}>
                                 <Pencil className="h-4 w-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
-                                <Trash2 className="h-4 w-4" />
-                            </Button>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                    <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    This action cannot be undone. This will permanently delete the process step.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction onClick={() => handleDeleteStep(step.id)}>Delete</AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -143,7 +238,7 @@ export default function RecipesPage() {
                     <Package className="h-5 w-5" />
                     <span>Raw Materials</span>
                     </CardTitle>
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" onClick={() => { setMaterialToEdit(null); setIsMaterialDialogOpen(true); }}>
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Add Material
                     </Button>
@@ -166,12 +261,28 @@ export default function RecipesPage() {
                         <TableCell>{material.supplier}</TableCell>
                         <TableCell className="text-right">${material.cost.toFixed(2)}</TableCell>
                         <TableCell className="text-right">
-                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setMaterialToEdit(material); setIsMaterialDialogOpen(true); }}>
                                 <Pencil className="h-4 w-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
-                                <Trash2 className="h-4 w-4" />
-                            </Button>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                    <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    This action cannot be undone. This will permanently delete the raw material.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction onClick={() => handleDeleteMaterial(material.id)}>Delete</AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -226,3 +337,4 @@ export default function RecipesPage() {
     </div>
   );
 }
+
