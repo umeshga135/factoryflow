@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -32,6 +33,7 @@ import {
   ShieldCheck,
   User,
   Briefcase,
+  FolderKanban,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -50,6 +52,7 @@ const menuItems = [
   { href: '/products', label: 'Products', icon: Package },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
   { href: '/quality', label: 'Quality', icon: ShieldCheck },
+  { href: '/document-control', label: 'Documents', icon: FolderKanban },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 

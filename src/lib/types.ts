@@ -1,3 +1,4 @@
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -177,4 +178,16 @@ export interface ProductionJob {
   jobDue: Date;
   customerName: string;
   attachments?: { name: string; url: string }[];
+}
+
+export interface Document {
+    id: string;
+    name: string;
+    docId: string | null;
+    note: string | null;
+    revision: string | null;
+    revisionDate: string | null;
+    size: number | null;
+    isFolder: boolean;
+    parentId: string | null;
 }
