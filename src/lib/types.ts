@@ -1,4 +1,5 @@
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -190,4 +191,19 @@ export interface Document {
     size: number | null;
     isFolder: boolean;
     parentId: string | null;
+}
+
+export type ComplianceStatus = 'Complete, in compliance' | 'Review In-Process' | 'Not Started';
+
+export interface ComplianceRequirement {
+    id: string;
+    requirementNumber: string;
+    requirement: string;
+    fulfillmentNote?: string;
+    lastReviewDate?: Date;
+    lastReviewStatus?: ComplianceStatus;
+    nextReviewDate?: Date;
+    actions: number;
+    isParent?: boolean;
+    children?: ComplianceRequirement[];
 }

@@ -34,6 +34,7 @@ import {
   User,
   Briefcase,
   FolderKanban,
+  ClipboardCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -52,6 +53,7 @@ const menuItems = [
   { href: '/products', label: 'Products', icon: Package },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
   { href: '/quality', label: 'Quality', icon: ShieldCheck },
+  { href: '/compliance', label: 'Compliance', icon: ClipboardCheck },
   { href: '/document-control', label: 'Documents', icon: FolderKanban },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
