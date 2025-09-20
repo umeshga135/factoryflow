@@ -101,3 +101,26 @@ export interface Invoice {
     amount: number;
     status: InvoiceStatus;
 }
+
+export type EmployeeStatus = 'Active' | 'On Leave' | 'Terminated';
+
+export interface Employee {
+  id: string;
+  name: string;
+  role: string;
+  department: string;
+  status: EmployeeStatus;
+  hireDate: Date;
+  salary: number;
+}
+
+export type SalesOrderStatus = 'Pending' | 'Shipped' | 'Delivered' | 'Cancelled';
+
+export interface SalesOrder {
+    id: string;
+    customerName: string;
+    orderDate: Date;
+    status: SalesOrderStatus;
+    amount: number;
+    items: number;
+}
