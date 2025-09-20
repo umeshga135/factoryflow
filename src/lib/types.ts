@@ -207,3 +207,42 @@ export interface ComplianceRequirement {
     isParent?: boolean;
     children?: ComplianceRequirement[];
 }
+
+export interface ControlPlanCharacteristic {
+    no: string;
+    product: string;
+    process: string;
+    specialCharClass: string;
+    tolerance: string;
+    technique: string;
+    sampleSize: string;
+    controlMethod: string;
+    reactionPlan: string;
+}
+
+export interface ControlPlanLine {
+    partProcessNumber: string;
+    operation: string;
+    machineDevice: string;
+    characteristics: ControlPlanCharacteristic[];
+}
+
+export interface ControlPlan {
+    header: {
+        controlPlanNumber: string;
+        controlPlanType: string;
+        partNumber: string;
+        dateOrig: string;
+        dateRev: string;
+        keyContact: string;
+        coreTeam: string;
+        customerEngineeringApprovalDate: string;
+        partName: string;
+        organizationPlantApprovalDate: string;
+        customerQualityApprovalDate: string;
+        organizationPlant: string;
+        organizationCode: string;
+        otherApprovalDate: string;
+    };
+    lines: ControlPlanLine[];
+}
