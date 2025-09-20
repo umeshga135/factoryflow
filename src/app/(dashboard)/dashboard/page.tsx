@@ -1,5 +1,10 @@
-import { Activity, AlertTriangle, CheckCircle, Factory, Gauge, Package, DollarSign, Percent } from 'lucide-react';
-import { machines } from '@/lib/data';
+
+'use client';
+
+import { useState } from 'react';
+import { Activity, AlertTriangle, CheckCircle, Factory, Gauge, Package, DollarSign, Percent, Target, Edit } from 'lucide-react';
+import { machines as allMachines } from '@/lib/data';
+import type { Machine } from '@/lib/types';
 import StatsCard from '@/components/dashboard/stats-card';
 import OEETrendsChart from '@/components/dashboard/oee-trends-chart';
 import MachineStatusChart from '@/components/dashboard/machine-status-chart';
@@ -9,23 +14,129 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import ProductionSummaryChart from '@/components/dashboard/production-summary-chart';
 import ProductionCostChart from '@/components/dashboard/production-cost-chart';
 import ProductionWastageChart from '@/components/dashboard/production-wastage-chart';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
+
+
+const TargetActualChart = ({ target }: { target: number }) => {
+    const actual = 1120; // Example actual value
+    const chartData = [
+        { name: 'Production', target, actual },
+    ];
+    const chartConfig = {
+        target: { label: 'Target', color: 'hsl(var(--chart-2))' },
+        actual: { label: 'Actual', color: 'hsl(var(--primary))' },
+    };
+
+    return (
+        <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
+            <ResponsiveContainer width="100%" height={250}>
+                <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 10 }}>
+                    <CartesianGrid horizontal={false} />
+                    <XAxis type="number" />
+                    <YAxis dataKey="name" type="category" hide />
+                    <Tooltip content={<ChartTooltipContent />} />
+                    <Legend />
+                    <Bar dataKey="target" fill="var(--color-target)" radius={4} />
+                    <Bar dataKey="actual" fill="var(--color-actual)" radius={4} />
+                </BarChart>
+            </ResponsiveContainer>
+        </ChartContainer>
+    );
+};
+
 
 export default function DashboardPage() {
+  const [selectedMachine, setSelectedMachine] = useState<string>('all');
+  const [selectedShift, setSelectedShift] = useState<string>('all');
+  const [target, setTarget] = useState(1200);
+  const [isEditingTarget, setIsEditingTarget] = useState(false);
+  const [newTarget, setNewTarget] = useState(target);
+  const { toast } = useToast();
+
+  const machines = selectedMachine === 'all' 
+    ? allMachines 
+    : allMachines.filter(m => m.id === selectedMachine);
+  
   const totalMachines = machines.length;
   const runningMachines = machines.filter(m => m.status === 'Running').length;
-  const avgOEE = (machines.reduce((acc, m) => acc + m.oee.overall, 0) / totalMachines * 100).toFixed(1);
+  const avgOEE = totalMachines > 0 ? (machines.reduce((acc, m) => acc + m.oee.overall, 0) / totalMachines * 100).toFixed(1) : '0.0';
   const highAlerts = machines.flatMap(m => m.sensors).filter(s => s.status === 'Critical').length;
   
+  const handleSaveTarget = () => {
+    setTarget(newTarget);
+    setIsEditingTarget(false);
+    toast({
+        title: 'Target Updated',
+        description: `New production target set to ${newTarget} units.`,
+    });
+  };
+
   return (
     <div className="grid gap-4 md:gap-8">
+        <Card>
+            <CardContent className="p-4 flex flex-wrap items-center gap-4">
+                <div className="flex items-center gap-2">
+                    <label className="text-sm font-medium">Machine</label>
+                    <Select value={selectedMachine} onValueChange={setSelectedMachine}>
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select Machine" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Machines</SelectItem>
+                            {allMachines.map(machine => (
+                                <SelectItem key={machine.id} value={machine.id}>{machine.name}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+                 <div className="flex items-center gap-2">
+                    <label className="text-sm font-medium">Shift</label>
+                    <Select value={selectedShift} onValueChange={setSelectedShift}>
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select Shift" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Day</SelectItem>
+                            <SelectItem value="shift1">Shift 1 (6am-2pm)</SelectItem>
+                            <SelectItem value="shift2">Shift 2 (2pm-10pm)</SelectItem>
+                            <SelectItem value="shift3">Shift 3 (10pm-6am)</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </CardContent>
+        </Card>
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatsCard title="Total Machines" value={totalMachines} icon={<Factory className="h-4 w-4 text-muted-foreground" />} description="All registered machines" />
-        <StatsCard title="Machines Running" value={runningMachines} icon={<Activity className="h-4 w-4 text-muted-foreground" />} description={`${((runningMachines/totalMachines)*100).toFixed(0)}% of total`} />
+        <StatsCard title="Total Machines" value={totalMachines} icon={<Factory className="h-4 w-4 text-muted-foreground" />} description="Selected machines" />
+        <StatsCard title="Machines Running" value={runningMachines} icon={<Activity className="h-4 w-4 text-muted-foreground" />} description={totalMachines > 0 ? `${((runningMachines/totalMachines)*100).toFixed(0)}% of total` : 'N/A'} />
         <StatsCard title="Average OEE" value={`${avgOEE}%`} icon={<Gauge className="h-4 w-4 text-muted-foreground" />} description="Overall equipment effectiveness" />
         <StatsCard title="Critical Alerts" value={highAlerts} icon={<AlertTriangle className="h-4 w-4 text-muted-foreground" />} description="Require immediate attention" />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+         <Card className="lg:col-span-1">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle>Target vs Actual</CardTitle>
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setIsEditingTarget(!isEditingTarget)}>
+                    <Edit className="h-4 w-4"/>
+                </Button>
+            </CardHeader>
+            <CardContent>
+                {isEditingTarget ? (
+                     <div className="flex items-center gap-2">
+                        <Input type="number" value={newTarget} onChange={(e) => setNewTarget(Number(e.target.value))} className="w-32" />
+                        <Button onClick={handleSaveTarget} size="sm">Save</Button>
+                    </div>
+                ) : (
+                    <TargetActualChart target={target} />
+                )}
+            </CardContent>
+        </Card>
         <Card className="lg:col-span-1">
             <CardHeader>
                 <CardTitle>Production Count</CardTitle>
