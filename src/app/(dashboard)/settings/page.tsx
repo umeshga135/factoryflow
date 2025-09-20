@@ -1,26 +1,157 @@
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Settings as SettingsIcon } from "lucide-react";
+
+'use client';
+
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { toast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
+
+  const handleSaveChanges = () => {
+    toast({
+        title: "Settings Saved",
+        description: "Your new settings have been successfully saved.",
+    });
+  };
+  
   return (
     <div className="space-y-8">
-        <div>
-          <h1 className="text-2xl font-bold">Settings</h1>
-          <p className="text-muted-foreground">
-            Manage your account and application settings.
-          </p>
-        </div>
-        <Card className="flex flex-col items-center justify-center p-8 text-center min-h-[400px]">
-            <CardHeader>
-                <div className="mx-auto bg-secondary p-4 rounded-full">
-                    <SettingsIcon className="h-12 w-12 text-muted-foreground" />
-                </div>
-                <CardTitle className="mt-4">Settings</CardTitle>
-                <CardDescription>
-                    This feature is under development. Customize your experience here soon.
-                </CardDescription>
-            </CardHeader>
+      <div>
+        <h1 className="text-2xl font-bold">Settings</h1>
+        <p className="text-muted-foreground">
+          Manage your account and application settings.
+        </p>
+      </div>
+      
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <Card className="lg:col-span-1">
+          <CardHeader>
+            <CardTitle>General</CardTitle>
+            <CardDescription>
+              Update your account details and general preferences.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="username">Username</Label>
+              <Input id="username" defaultValue="Admin" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" defaultValue="admin@factoryflow.io" disabled />
+            </div>
+             <div className="space-y-2">
+              <Label htmlFor="date-format">Date Format</Label>
+              <Select defaultValue="mm-dd-yyyy">
+                <SelectTrigger id="date-format">
+                  <SelectValue placeholder="Select date format" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="mm-dd-yyyy">MM/DD/YYYY</SelectItem>
+                  <SelectItem value="dd-mm-yyyy">DD/MM/YYYY</SelectItem>
+                  <SelectItem value="yyyy-mm-dd">YYYY-MM-DD</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="language">Language</Label>
+              <Select defaultValue="en">
+                <SelectTrigger id="language">
+                  <SelectValue placeholder="Select language" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="en">English</SelectItem>
+                  <SelectItem value="es">Español</SelectItem>
+                  <SelectItem value="de">Deutsch</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </CardContent>
         </Card>
+
+        <Card className="lg:col-span-1">
+          <CardHeader>
+            <CardTitle>Feature Flags</CardTitle>
+            <CardDescription>
+              Enable or disable specific application features.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="predictive-ai">Predictive AI Module</Label>
+                <p className="text-sm text-muted-foreground">Enable the predictive maintenance AI.</p>
+              </div>
+              <Switch id="predictive-ai" defaultChecked />
+            </div>
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="real-time-alerts">Real-time Alerts</Label>
+                <p className="text-sm text-muted-foreground">Receive live alerts for machine issues.</p>
+              </div>
+              <Switch id="real-time-alerts" defaultChecked />
+            </div>
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="detailed-reporting">Detailed Reporting</Label>
+                <p className="text-sm text-muted-foreground">Generate in-depth analysis reports.</p>
+              </div>
+              <Switch id="detailed-reporting" />
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card className="lg:col-span-1">
+          <CardHeader>
+            <CardTitle>Notifications</CardTitle>
+            <CardDescription>
+              Manage how you receive notifications.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+             <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="email-notifications">Email Notifications</Label>
+                <p className="text-sm text-muted-foreground">Receive alerts via email.</p>
+              </div>
+              <Switch id="email-notifications" defaultChecked />
+            </div>
+             <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="push-notifications" className="text-muted-foreground/70">Push Notifications</Label>
+                <p className="text-sm text-muted-foreground/70">Get notifications on your device (coming soon).</p>
+              </div>
+              <Switch id="push-notifications" disabled />
+            </div>
+            <div className="space-y-3">
+              <Label>Minimum Alert Severity</Label>
+               <RadioGroup defaultValue="medium" className="flex space-x-4">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="low" id="low" />
+                  <Label htmlFor="low" className="font-normal">Low</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="medium" id="medium" />
+                  <Label htmlFor="medium" className="font-normal">Medium</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="high" id="high" />
+                  <Label htmlFor="high" className="font-normal">High</Label>
+                </div>
+              </RadioGroup>
+            </div>
+          </CardContent>
+        </Card>
+
+      </div>
+       <div className="flex justify-end">
+            <Button onClick={handleSaveChanges}>Save Changes</Button>
+        </div>
     </div>
   );
 }
