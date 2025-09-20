@@ -1,5 +1,8 @@
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
+export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
+export type MachineType = (typeof machineTypes)[number];
+
 export interface Sensor {
   id: string;
   name: string;
@@ -13,7 +16,7 @@ export interface Sensor {
 export interface Machine {
   id: string;
   name: string;
-  type: "Printing" | "Vision System" | "Wrapping" | "Pick and Place" | "Reject System" | "AGV" | "AS/RS" | "Robot Arm";
+  type: MachineType;
   status: MachineStatus;
   location: string;
   oee: {

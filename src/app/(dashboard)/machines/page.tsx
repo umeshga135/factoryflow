@@ -1,7 +1,12 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { PlusCircle } from "lucide-react";
+import { AddMachineDialog } from "@/components/dashboard/add-machine-dialog";
 import MachineOverviewTable from "@/components/dashboard/machine-overview-table";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 export default function MachinesPage() {
   return (
@@ -13,16 +18,15 @@ export default function MachinesPage() {
             Manage and monitor all factory machines.
           </p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add Machine
-        </Button>
+        <AddMachineDialog />
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>All Machines</CardTitle>
-          <CardDescription>An overview of all machines in the factory.</CardDescription>
+          <CardDescription>
+            An overview of all machines in the factory.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <MachineOverviewTable />
