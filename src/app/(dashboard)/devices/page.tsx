@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { format } from 'date-fns';
 import {
   Table,
@@ -21,35 +21,53 @@ import {
   Users,
   HardDrive,
   LayoutGrid,
+  PlusCircle,
 } from 'lucide-react';
 import { machines } from '@/lib/data';
-import type { Machine } from '@/lib/types';
+import type { Sensor } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
+import { AddDeviceDialog } from '@/components/devices/add-device-dialog';
 
-interface Device extends Machine {
+interface DeviceSensor extends Sensor {
+    machineName: string;
     createdAt: Date;
     apiLabel: string;
 }
 
 export default function DevicesPage() {
-  const [devices, setDevices] = useState<Device[]>(
-    machines.map((m, i) => ({
-      ...m,
-      createdAt: new Date(2025, 8, 21, i === 0 ? 18 : 16, i === 0 ? 0 : 50, i === 0 ? 11 : 39),
-      apiLabel: m.name.toLowerCase().replace(/\s/g, '-').slice(0, 4)
-    }))
+  const allSensors = useMemo(() => {
+    return machines.flatMap((m, machineIndex) => m.sensors.map((s, sensorIndex) => ({
+        ...s,
+        machineName: m.name,
+        createdAt: new Date(2025, 8, 21, 16 + machineIndex, 50 + sensorIndex, 39 + machineIndex + sensorIndex), // mock date
+        apiLabel: `${m.name.toLowerCase().replace(/\s/g, '-').slice(0, 4)}-${s.name.toLowerCase().replace(/\s/g, '')}`
+    } as DeviceSensor)))
+  }, []);
+
+  const [sensors, setSensors] = useState<DeviceSensor[]>(allSensors);
+  const [search, setSearch] = useState('');
+  const [isAddDeviceOpen, setIsAddDeviceOpen] = useState(false);
+
+  const filteredSensors = sensors.filter(sensor => 
+    sensor.name.toLowerCase().includes(search.toLowerCase()) ||
+    sensor.machineName.toLowerCase().includes(search.toLowerCase()) ||
+    sensor.apiLabel.toLowerCase().includes(search.toLowerCase())
   );
   
-  const [search, setSearch] = useState('');
-
-  const filteredDevices = devices.filter(device => 
-    device.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const handleAddDevice = (device: any) => {
+    // For now, we just log it. In a real app this would update state.
+    console.log('Adding device:', device);
+  };
 
   return (
     <div className="space-y-4">
+      <AddDeviceDialog isOpen={isAddDeviceOpen} setIsOpen={setIsAddDeviceOpen} onAddDevice={handleAddDevice} />
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">{filteredDevices.length} Devices</h1>
+        <h1 className="text-2xl font-bold">{filteredSensors.length} Devices</h1>
+        <Button onClick={() => setIsAddDeviceOpen(true)}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add Device
+        </Button>
       </div>
 
       <div className="border rounded-lg">
@@ -86,8 +104,8 @@ export default function DevicesPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredDevices.map((device) => (
-              <TableRow key={device.id}>
+            {filteredSensors.map((sensor) => (
+              <TableRow key={sensor.id}>
                 <TableCell>
                   <Checkbox />
                 </TableCell>
@@ -95,14 +113,18 @@ export default function DevicesPage() {
                     <div className="bg-cyan-500 text-white rounded-full w-8 h-8 flex items-center justify-center">
                         <HardDrive className="h-4 w-4"/>
                     </div>
-                    {device.name}
+                    <div>
+                        <p>{sensor.name}</p>
+                        <p className="text-xs text-muted-foreground">{sensor.machineName}</p>
+                    </div>
                 </TableCell>
                 <TableCell>
-                    <Badge variant="secondary" className="rounded-full mr-2">•</Badge>
-                    {device.apiLabel}
+                    <Badge variant="secondary" className="font-mono">
+                        {sensor.apiLabel}
+                    </Badge>
                 </TableCell>
                 <TableCell>No last activity</TableCell>
-                <TableCell>{format(device.createdAt, 'yyyy-MM-dd HH:mm:ss')}</TableCell>
+                <TableCell>{format(sensor.createdAt, 'yyyy-MM-dd HH:mm:ss')}</TableCell>
                 <TableCell className="text-right">
                     <Button variant="ghost" size="icon">
                         <Users className="h-4 w-4 text-muted-foreground" />
@@ -119,4 +141,3 @@ export default function DevicesPage() {
     </div>
   );
 }
-
