@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Activity, AlertTriangle, CheckCircle, Factory, Gauge, Package, DollarSign, Percent, Target, Edit } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle, Factory, Gauge, Package, DollarSign, Percent, Target, Edit, PlusCircle } from 'lucide-react';
 import { machines as allMachines, regions, plants as allPlants } from '@/lib/data';
 import type { Machine } from '@/lib/types';
 import StatsCard from '@/components/dashboard/stats-card';
@@ -21,6 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Line } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import DowntimeReasonChart from '@/components/dashboard/downtime-reason-chart';
+import { AddWidgetDialog } from '@/components/dashboard/add-widget-dialog';
 
 
 const TargetActualChart = ({ target }: { target: number }) => {
@@ -60,6 +61,7 @@ export default function DashboardPage() {
   const [isEditingTarget, setIsEditingTarget] = useState(false);
   const [newTarget, setNewTarget] = useState(target);
   const { toast } = useToast();
+  const [isAddWidgetDialogOpen, setIsAddWidgetDialogOpen] = useState(false);
   
   const plants = useMemo(() => {
     if (selectedRegion === 'all') return allPlants;
@@ -106,8 +108,16 @@ export default function DashboardPage() {
     setSelectedMachine('all');
   }
 
+  const handleAddWidget = (widget: any) => {
+    toast({
+        title: 'Widget Added',
+        description: `The ${widget.name} widget has been added to your dashboard.`,
+    })
+  }
+
   return (
-    <div className="grid gap-4 md:gap-8">
+    <div className="grid gap-4 md:gap-8 relative">
+        <AddWidgetDialog isOpen={isAddWidgetDialogOpen} setIsOpen={setIsAddWidgetDialogOpen} onAddWidget={handleAddWidget} />
         <Card>
             <CardContent className="p-4 flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
@@ -275,6 +285,13 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+      <div className="fixed bottom-8 right-8">
+            <Button size="icon" className="rounded-full h-14 w-14 shadow-lg" onClick={() => setIsAddWidgetDialogOpen(true)}>
+                <PlusCircle className="h-7 w-7"/>
+            </Button>
+      </div>
     </div>
   );
 }
+
+    
