@@ -36,11 +36,13 @@ import {
   FolderKanban,
   ClipboardCheck,
   FileCheck,
+  HardDrive,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
+  { href: '/devices', label: 'Devices', icon: HardDrive },
   { href: '/machines', label: 'Machines', icon: Factory },
   { href: '/recipes', label: 'Recipes', icon: ClipboardList },
   { href: '/production-planning', label: 'Planning', icon: CalendarClock },
