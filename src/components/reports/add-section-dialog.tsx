@@ -20,6 +20,7 @@ import { Label } from '../ui/label';
 interface AddSectionDialogProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  onAddSection: (section: any) => void;
 }
 
 const sections = [
@@ -30,7 +31,13 @@ const sections = [
     { name: 'Table', icon: Table },
 ];
 
-function AddHeaderSection({ onBack }: { onBack: () => void }) {
+function AddHeaderSection({ onBack, onSave }: { onBack: () => void, onSave: (data: any) => void }) {
+    const [text, setText] = useState('New Header');
+
+    const handleSave = () => {
+        onSave({ type: 'header', text });
+    };
+
     return (
         <div className="bg-white">
             <DialogHeader className="p-6 pb-4" style={{backgroundColor: '#00bcd4'}}>
@@ -42,12 +49,13 @@ function AddHeaderSection({ onBack }: { onBack: () => void }) {
                         <p className="text-sm">Header</p>
                         <DialogTitle className="text-2xl font-normal text-white">Report section</DialogTitle>
                     </div>
+                    <div className="w-10"></div>
                 </div>
             </DialogHeader>
             <div className="p-6 space-y-6">
                 <div className="grid grid-cols-3 items-center gap-4">
                     <Label className="text-right">Text</Label>
-                    <Input className="col-span-2" />
+                    <Input className="col-span-2" value={text} onChange={e => setText(e.target.value)} />
                 </div>
                 <div className="grid grid-cols-3 items-center gap-4">
                     <Label className="text-right">Font</Label>
@@ -94,8 +102,8 @@ function AddHeaderSection({ onBack }: { onBack: () => void }) {
                 </div>
             </div>
              <DialogFooter className="bg-muted px-6 py-4 mt-16">
-              <Button type="button" variant="ghost" onClick={() => {}}>CANCEL</Button>
-              <Button type="button" className="bg-cyan-500 hover:bg-cyan-600">SAVE</Button>
+              <Button type="button" variant="ghost" onClick={onBack}>CANCEL</Button>
+              <Button type="button" className="bg-cyan-500 hover:bg-cyan-600" onClick={handleSave}>SAVE</Button>
             </DialogFooter>
         </div>
     );
@@ -112,7 +120,7 @@ function SectionItem({ icon: Icon, name, onClick }: { icon: React.ElementType, n
     )
 }
 
-export function AddSectionDialog({ isOpen, setIsOpen }: AddSectionDialogProps) {
+export function AddSectionDialog({ isOpen, setIsOpen, onAddSection }: AddSectionDialogProps) {
   const [currentView, setCurrentView] = useState('main');
 
   const handleSectionClick = (sectionName: string) => {
@@ -121,9 +129,16 @@ export function AddSectionDialog({ isOpen, setIsOpen }: AddSectionDialogProps) {
     }
   };
   
+  const handleClose = (open: boolean) => {
+      setIsOpen(open);
+      if (!open) {
+          setTimeout(() => setCurrentView('main'), 300);
+      }
+  }
+
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => { setIsOpen(open); if (!open) setCurrentView('main'); }}>
-      <DialogContent className="sm:max-w-xl p-0" style={{backgroundColor: currentView === 'main' ? '#00bcd4' : 'transparent'}}>
+    <Dialog open={isOpen} onOpenChange={handleClose}>
+      <DialogContent className="sm:max-w-xl p-0 transition-colors duration-300" style={{backgroundColor: currentView === 'main' ? '#00bcd4' : 'transparent'}}>
         {currentView === 'main' && (
           <>
             <DialogHeader className="p-6 pb-0">
@@ -156,7 +171,7 @@ export function AddSectionDialog({ isOpen, setIsOpen }: AddSectionDialogProps) {
             </div>
           </>
         )}
-        {currentView === 'header' && <AddHeaderSection onBack={() => setCurrentView('main')} />}
+        {currentView === 'header' && <AddHeaderSection onBack={() => setCurrentView('main')} onSave={onAddSection} />}
       </DialogContent>
     </Dialog>
   );

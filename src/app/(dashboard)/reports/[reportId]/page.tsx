@@ -26,17 +26,32 @@ import {
   MoreVertical,
   PlusCircle,
   CalendarIcon,
+  Heading1,
 } from 'lucide-react';
 import { AddSectionDialog } from '@/components/reports/add-section-dialog';
+
+type Section = {
+  type: 'header';
+  text: string;
+}
 
 function ReportBuilderContent() {
   const searchParams = useSearchParams();
   const reportName = searchParams.get('name') || 'New Report';
   const [isAddSectionOpen, setIsAddSectionOpen] = useState(false);
+  const [sections, setSections] = useState<Section[]>([]);
+
+  const handleAddSection = (section: any) => {
+    // A more robust implementation would handle different section types
+    if (section.type === 'header') {
+        setSections(prev => [...prev, { type: 'header', text: section.text}]);
+    }
+    setIsAddSectionOpen(false);
+  }
 
   return (
     <div className="flex flex-col h-full">
-      <AddSectionDialog isOpen={isAddSectionOpen} setIsOpen={setIsAddSectionOpen} />
+      <AddSectionDialog isOpen={isAddSectionOpen} setIsOpen={setIsAddSectionOpen} onAddSection={handleAddSection} />
       <div className="flex items-center justify-between p-4 border-b bg-background">
         <div className="flex items-center gap-4">
           <DropdownMenu>
@@ -64,7 +79,7 @@ function ReportBuilderContent() {
           </div>
         </div>
         <div className="absolute top-4 right-4">
-            <Button size="icon" className="rounded-full h-12 w-12 bg-cyan-500 hover:bg-cyan-600">
+            <Button size="icon" className="rounded-full h-12 w-12 bg-cyan-500 hover:bg-cyan-600" onClick={() => setIsAddSectionOpen(true)}>
                 <PlusCircle className="h-6 w-6"/>
             </Button>
         </div>
@@ -109,11 +124,28 @@ function ReportBuilderContent() {
             </Select>
         </div>
       </div>
-      <div className="flex-1 flex items-center justify-center bg-gray-50">
-        <Button variant="outline" className="text-muted-foreground border-dashed" onClick={() => setIsAddSectionOpen(true)}>
-            <PlusCircle className="mr-2"/>
-            Add Section
-        </Button>
+      <div className="flex-1 bg-gray-50 p-8">
+        {sections.length === 0 ? (
+            <div className="flex items-center justify-center h-full">
+                <Button variant="outline" className="text-muted-foreground border-dashed" onClick={() => setIsAddSectionOpen(true)}>
+                    <PlusCircle className="mr-2"/>
+                    Add Section
+                </Button>
+            </div>
+        ) : (
+            <div className="space-y-4">
+                {sections.map((section, index) => (
+                    <div key={index} className="p-4 bg-white border rounded-lg shadow-sm">
+                        {section.type === 'header' && (
+                            <div className="flex items-center gap-2">
+                                <Heading1 className="h-5 w-5 text-muted-foreground"/>
+                                <h2 className="text-2xl font-bold">{section.text}</h2>
+                            </div>
+                        )}
+                    </div>
+                ))}
+            </div>
+        )}
       </div>
     </div>
   );
