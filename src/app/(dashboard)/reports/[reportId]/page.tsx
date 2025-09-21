@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,13 +27,16 @@ import {
   PlusCircle,
   CalendarIcon,
 } from 'lucide-react';
+import { AddSectionDialog } from '@/components/reports/add-section-dialog';
 
 function ReportBuilderContent() {
   const searchParams = useSearchParams();
   const reportName = searchParams.get('name') || 'New Report';
+  const [isAddSectionOpen, setIsAddSectionOpen] = useState(false);
 
   return (
     <div className="flex flex-col h-full">
+      <AddSectionDialog isOpen={isAddSectionOpen} setIsOpen={setIsAddSectionOpen} />
       <div className="flex items-center justify-between p-4 border-b bg-background">
         <div className="flex items-center gap-4">
           <DropdownMenu>
@@ -107,7 +110,7 @@ function ReportBuilderContent() {
         </div>
       </div>
       <div className="flex-1 flex items-center justify-center bg-gray-50">
-        <Button variant="outline" className="text-muted-foreground border-dashed">
+        <Button variant="outline" className="text-muted-foreground border-dashed" onClick={() => setIsAddSectionOpen(true)}>
             <PlusCircle className="mr-2"/>
             Add Section
         </Button>
