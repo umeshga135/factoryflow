@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Accordion,
   AccordionContent,
@@ -137,10 +138,16 @@ const reportCategories = [
 
 export default function ReportsPage() {
   const [isCreateReportOpen, setIsCreateReportOpen] = useState(false);
+  const router = useRouter();
+
+  const handleReportCreated = (reportName: string) => {
+    const reportId = reportName.toLowerCase().replace(/\s+/g, '-');
+    router.push(`/reports/${reportId}?name=${encodeURIComponent(reportName)}`);
+  };
 
   return (
     <div className="space-y-8">
-      <CreateReportDialog isOpen={isCreateReportOpen} setIsOpen={setIsCreateReportOpen} />
+      <CreateReportDialog isOpen={isCreateReportOpen} setIsOpen={setIsCreateReportOpen} onReportCreated={handleReportCreated} />
       <div className="flex items-center justify-between">
         <div>
             <h1 className="text-2xl font-bold">Reports</h1>

@@ -37,9 +37,10 @@ const formSchema = z.object({
 interface CreateReportDialogProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  onReportCreated: (reportName: string) => void;
 }
 
-export function CreateReportDialog({ isOpen, setIsOpen }: CreateReportDialogProps) {
+export function CreateReportDialog({ isOpen, setIsOpen, onReportCreated }: CreateReportDialogProps) {
   const { toast } = useToast();
   const [tagInput, setTagInput] = useState('');
   
@@ -71,6 +72,7 @@ export function CreateReportDialog({ isOpen, setIsOpen }: CreateReportDialogProp
       description: `The report "${values.name}" has been successfully created.`,
     });
     setIsOpen(false);
+    onReportCreated(values.name);
     form.reset();
   }
 
