@@ -12,3 +12,5 @@ export const downtimeReasons: DowntimeReason[] = [
   { reason: 'Tool Change', duration: 45, color: 'hsl(var(--chart-4))' },
   { reason: 'Quality Checks', duration: 30, color: 'hsl(var(--chart-5))' },
 ];
+
+    

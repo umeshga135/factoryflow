@@ -56,3 +56,5 @@ export default function ProductionSummaryChart({ target }: { target: number }) {
     </ChartContainer>
   )
 }
+
+    
