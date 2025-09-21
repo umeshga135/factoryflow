@@ -1,9 +1,16 @@
+
+'use client';
+
+import { useState } from 'react';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { Button } from '@/components/ui/button';
+import { PlusCircle } from 'lucide-react';
+import { CreateReportDialog } from '@/components/reports/create-report-dialog';
 
 const reportCategories = [
   {
@@ -129,13 +136,22 @@ const reportCategories = [
 ];
 
 export default function ReportsPage() {
+  const [isCreateReportOpen, setIsCreateReportOpen] = useState(false);
+
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold">Reports</h1>
-        <p className="text-muted-foreground">
-          Generate and view reports based on machine data.
-        </p>
+      <CreateReportDialog isOpen={isCreateReportOpen} setIsOpen={setIsCreateReportOpen} />
+      <div className="flex items-center justify-between">
+        <div>
+            <h1 className="text-2xl font-bold">Reports</h1>
+            <p className="text-muted-foreground">
+            Generate and view reports based on machine data.
+            </p>
+        </div>
+        <Button onClick={() => setIsCreateReportOpen(true)}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Create Report
+        </Button>
       </div>
 
       <Accordion type="single" collapsible className="w-full">
