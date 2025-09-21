@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, Heading1, Type, AreaChart, PieChart, Table, ArrowLeft, AlignLeft, AlignCenter, AlignRight, Minus, Plus, Hash, Thermometer, Gauge, CircleDot, MinusSquare, Battery, GaugeCircle, BarChart, BarChart2, BarChart3, ScatterChart } from 'lucide-react';
+import { Search, Heading1, Type, AreaChart, PieChart, Table, ArrowLeft, AlignLeft, AlignCenter, AlignRight, Minus, Plus, Hash, Thermometer, Gauge, CircleDot, MinusSquare, Battery, GaugeCircle, BarChart, BarChart2, BarChart3, ScatterChart, LineChart } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Switch } from '../ui/switch';
 import { Label } from '../ui/label';
@@ -49,6 +49,7 @@ const charts = [
     { name: 'Histogram', icon: BarChart2 },
     { name: 'Pie chart', icon: PieChart },
     { name: 'Scatter', icon: ScatterChart },
+    { name: 'Time series', icon: LineChart },
 ]
 
 function AddHeaderSection({ onBack, onSave }: { onBack: () => void, onSave: (data: any) => void }) {
