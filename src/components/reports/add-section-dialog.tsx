@@ -12,10 +12,11 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, Heading1, Type, AreaChart, PieChart, Table, ArrowLeft, AlignLeft, AlignCenter, AlignRight, Minus, Plus } from 'lucide-react';
+import { Search, Heading1, Type, AreaChart, PieChart, Table, ArrowLeft, AlignLeft, AlignCenter, AlignRight, Minus, Plus, Hash, Thermometer, Gauge, CircleDot, MinusSquare, Battery, GaugeCircle, BarChart, BarChart2, BarChart3, ScatterChart } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Switch } from '../ui/switch';
 import { Label } from '../ui/label';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 interface AddSectionDialogProps {
   isOpen: boolean;
@@ -30,6 +31,25 @@ const sections = [
     { name: 'Widget snapshot', icon: PieChart },
     { name: 'Table', icon: Table },
 ];
+
+const metrics = [
+    { name: 'Metric', icon: Hash },
+    { name: 'Thermometer', icon: Thermometer },
+    { name: 'Gauge', icon: Gauge },
+    { name: 'Indicator', icon: CircleDot },
+    { name: 'Tank', icon: MinusSquare },
+    { name: 'Battery', icon: Battery },
+    { name: 'Ring gauge', icon: GaugeCircle },
+]
+
+const charts = [
+    { name: 'Line chart', icon: AreaChart },
+    { name: 'Bar chart', icon: BarChart3 },
+    { name: 'Rose chart', icon: PieChart },
+    { name: 'Histogram', icon: BarChart2 },
+    { name: 'Pie chart', icon: PieChart },
+    { name: 'Scatter', icon: ScatterChart },
+]
 
 function AddHeaderSection({ onBack, onSave }: { onBack: () => void, onSave: (data: any) => void }) {
     const [text, setText] = useState('New Header');
@@ -142,11 +162,11 @@ export function AddSectionDialog({ isOpen, setIsOpen, onAddSection }: AddSection
         {currentView === 'main' && (
           <>
             <DialogHeader className="p-6 pb-0">
-              <DialogTitle className="text-2xl text-center font-normal text-white">fd</DialogTitle>
-              <p className="text-3xl text-center font-light text-white pt-2">Add new section</p>
+              <DialogTitle className="text-2xl text-center font-normal text-white">New Dashboard</DialogTitle>
+              <p className="text-3xl text-center font-light text-white pt-2">Add new widget</p>
             </DialogHeader>
             <div className="bg-white">
-                <Tabs defaultValue="sections" className="pt-4">
+                <Tabs defaultValue="widgets" className="pt-4">
                     <div className="px-6">
                         <TabsList className="grid w-full grid-cols-2 bg-transparent p-0">
                             <TabsTrigger value="sections" className="rounded-none data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-cyan-500 bg-transparent text-muted-foreground data-[state=active]:text-cyan-500">SECTIONS</TabsTrigger>
@@ -165,7 +185,32 @@ export function AddSectionDialog({ isOpen, setIsOpen, onAddSection }: AddSection
                         </div>
                     </TabsContent>
                     <TabsContent value="widgets" className="p-6">
-                        <p className="text-muted-foreground text-center">Widgets coming soon.</p>
+                         <div className="relative mb-6">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                            <Input placeholder="Search" className="pl-10" />
+                        </div>
+                        <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
+                            <AccordionItem value="item-1">
+                                <AccordionTrigger>Metrics</AccordionTrigger>
+                                <AccordionContent>
+                                    <div className="grid grid-cols-6 gap-4">
+                                        {metrics.map(widget => (
+                                            <SectionItem key={widget.name} icon={widget.icon} name={widget.name} onClick={() => {}} />
+                                        ))}
+                                    </div>
+                                </AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-2">
+                                <AccordionTrigger>Charts</AccordionTrigger>
+                                <AccordionContent>
+                                    <div className="grid grid-cols-6 gap-4">
+                                        {charts.map(widget => (
+                                            <SectionItem key={widget.name} icon={widget.icon} name={widget.name} onClick={() => {}} />
+                                        ))}
+                                    </div>
+                                </AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
                     </TabsContent>
                 </Tabs>
             </div>
