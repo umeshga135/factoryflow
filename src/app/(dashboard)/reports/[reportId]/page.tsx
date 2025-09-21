@@ -40,13 +40,26 @@ function ReportBuilderContent() {
   const reportName = searchParams.get('name') || 'New Report';
   const [isAddSectionOpen, setIsAddSectionOpen] = useState(false);
   const [sections, setSections] = useState<Section[]>([]);
+  const [addingSectionIndex, setAddingSectionIndex] = useState<number | null>(null);
+
+  const handleAddSectionClick = (index: number) => {
+    setAddingSectionIndex(index);
+    setIsAddSectionOpen(true);
+  };
 
   const handleAddSection = (section: any) => {
-    // A more robust implementation would handle different section types
     if (section.type === 'header') {
-        setSections(prev => [...prev, { type: 'header', text: section.text}]);
+      const newSection = { type: 'header', text: section.text };
+      const newSections = [...sections];
+      if (addingSectionIndex !== null) {
+        newSections.splice(addingSectionIndex, 0, newSection);
+      } else {
+        newSections.push(newSection);
+      }
+      setSections(newSections);
     }
     setIsAddSectionOpen(false);
+    setAddingSectionIndex(null);
   }
 
   return (
@@ -79,7 +92,7 @@ function ReportBuilderContent() {
           </div>
         </div>
         <div className="absolute top-4 right-4">
-            <Button size="icon" className="rounded-full h-12 w-12 bg-cyan-500 hover:bg-cyan-600" onClick={() => setIsAddSectionOpen(true)}>
+            <Button size="icon" className="rounded-full h-12 w-12 bg-cyan-500 hover:bg-cyan-600" onClick={() => handleAddSectionClick(sections.length)}>
                 <PlusCircle className="h-6 w-6"/>
             </Button>
         </div>
@@ -127,21 +140,33 @@ function ReportBuilderContent() {
       <div className="flex-1 bg-gray-50 p-8">
         {sections.length === 0 ? (
             <div className="flex items-center justify-center h-full">
-                <Button variant="outline" className="text-muted-foreground border-dashed" onClick={() => setIsAddSectionOpen(true)}>
+                <Button variant="outline" className="text-muted-foreground border-dashed" onClick={() => handleAddSectionClick(0)}>
                     <PlusCircle className="mr-2"/>
                     Add Section
                 </Button>
             </div>
         ) : (
             <div className="space-y-4">
+                <div className="group relative">
+                    <Button variant="outline" className="w-full text-muted-foreground border-dashed h-8 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleAddSectionClick(0)}>
+                        <PlusCircle className="mr-2 h-4 w-4"/> Add Section
+                    </Button>
+                </div>
                 {sections.map((section, index) => (
-                    <div key={index} className="p-4 bg-white border rounded-lg shadow-sm">
-                        {section.type === 'header' && (
-                            <div className="flex items-center gap-2">
-                                <Heading1 className="h-5 w-5 text-muted-foreground"/>
-                                <h2 className="text-2xl font-bold">{section.text}</h2>
-                            </div>
-                        )}
+                    <div key={index} className="space-y-4">
+                        <div className="p-4 bg-white border rounded-lg shadow-sm">
+                            {section.type === 'header' && (
+                                <div className="flex items-center gap-2">
+                                    <Heading1 className="h-5 w-5 text-muted-foreground"/>
+                                    <h2 className="text-2xl font-bold">{section.text}</h2>
+                                </div>
+                            )}
+                        </div>
+                        <div className="group relative">
+                            <Button variant="outline" className="w-full text-muted-foreground border-dashed h-8 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleAddSectionClick(index + 1)}>
+                                <PlusCircle className="mr-2 h-4 w-4"/> Add Section
+                            </Button>
+                        </div>
                     </div>
                 ))}
             </div>
