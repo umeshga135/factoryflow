@@ -37,6 +37,7 @@ import {
   ClipboardCheck,
   FileCheck,
   HardDrive,
+  Database,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -59,12 +60,13 @@ const menuItems = [
   { href: '/control-plan', label: 'Control Plan', icon: FileCheck },
   { href: '/compliance', label: 'Compliance', icon: ClipboardCheck },
   { href: '/document-control', label: 'Documents', icon: FolderKanban },
+  { href: '/firebase-demo', label: 'Firebase Demo', icon: Database },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
 const portalItems = [
     { href: '/employee-portal', label: 'Employee Portal', icon: User },
-    { href: '/supplier-portal', label: 'Supplier Portal', icon: Briefcase },
+    { href: ' /supplier-portal', label: 'Supplier Portal', icon: Briefcase },
     { href: '/customer-portal', label: 'Customer Portal', icon: Users },
 ]
 
