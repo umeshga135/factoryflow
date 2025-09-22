@@ -38,11 +38,13 @@ import {
   HardDrive,
   Database,
   Shapes,
+  Brush,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
+  { href: '/designer', label: 'Designer', icon: Brush },
   { href: '/devices', label: 'Devices', icon: HardDrive },
   { href: '/machines', label: 'Machines', icon: Factory },
   { href: '/recipes', label: 'Recipes', icon: ClipboardList },
