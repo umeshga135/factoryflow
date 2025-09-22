@@ -246,3 +246,16 @@ export interface ControlPlan {
     };
     lines: ControlPlanLine[];
 }
+
+export interface Symbol {
+  id: string;
+  name: string;
+  imageUrl: string;
+  category: string;
+  type: 'Basic' | 'Enhanced';
+}
+
+export interface SymbolCategory {
+  name: string;
+  type: 'Basic' | 'Enhanced';
+}

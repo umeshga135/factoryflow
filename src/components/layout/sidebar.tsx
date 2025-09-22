@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -38,6 +37,7 @@ import {
   FileCheck,
   HardDrive,
   Database,
+  Shapes,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -50,6 +50,7 @@ const menuItems = [
   { href: '/job-manager', label: 'Job Manager', icon: GanttChartSquare },
   { href: '/predictive-maintenance', label: 'Predictive AI', icon: Bot },
   { href: '/reports', label: 'Reports', icon: FileText },
+  { href: '/symbols', label: 'Symbols', icon: Shapes },
   { href: '/accounting', label: 'Accounting', icon: Landmark },
   { href: '/human-capital', label: 'HR', icon: Users },
   { href: '/sales', label: 'Sales', icon: ShoppingCart },
