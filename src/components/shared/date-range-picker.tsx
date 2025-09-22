@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -17,10 +18,14 @@ import {
 export function DateRangePicker({
   className,
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(),
-    to: addDays(new Date(), 7),
-  })
+  const [date, setDate] = React.useState<DateRange | undefined>()
+
+    React.useEffect(() => {
+    setDate({
+      from: new Date(),
+      to: addDays(new Date(), 7),
+    })
+  }, [])
 
   return (
     <div className={cn("grid gap-2", className)}>
