@@ -22,7 +22,7 @@ const app = initializeApp(firebaseConfig);
 // Get a reference to the database service
 const database = getDatabase(app);
 
-// Get a reference to the Firestore service
+// Get a reference to the Firestore service in the 'nam5' region
 const firestore = getFirestore(app);
 
 export { app, database, firestore };
