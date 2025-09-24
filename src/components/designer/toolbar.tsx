@@ -346,7 +346,7 @@ export function Toolbar() {
         <MenubarContent>
           <MenubarItem>
             <ShoppingCart className="mr-2 h-4 w-4" />
-            Buy SmartDraw
+            Buy
           </MenubarItem>
           <MenubarItem>
             <User className="mr-2 h-4 w-4" />
