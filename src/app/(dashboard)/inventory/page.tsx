@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -28,7 +29,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { format } from 'date-fns';
 import { inventoryItems as initialItems } from '@/lib/inventory-data';
 import type { InventoryItem } from '@/lib/types';
 import { AddEditInventoryItemDialog } from '@/components/inventory/add-edit-inventory-item-dialog';
@@ -48,6 +48,7 @@ export default function InventoryPage() {
   const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
   const [itemToEdit, setItemToEdit] = useState<InventoryItem | null>(null);
   const [itemToView, setItemToView] = useState<InventoryItem | null>(null);
+  const router = useRouter();
 
   const handleAdd = () => {
     setItemToEdit(null);
@@ -76,6 +77,12 @@ export default function InventoryPage() {
       setItems((prev) => [newItem, ...prev]);
     }
   };
+
+  const handleRowClick = (item: InventoryItem) => {
+    // Navigate to the new item master page.
+    // In a real app, you would pass the item ID.
+    router.push('/inventory/item-master');
+  }
 
   return (
     <div className="space-y-8">
@@ -125,7 +132,7 @@ export default function InventoryPage() {
             </TableHeader>
             <TableBody>
               {items.map((item) => (
-                <TableRow key={item.id} className="cursor-pointer" onClick={() => handleViewDetails(item)}>
+                <TableRow key={item.id} className="cursor-pointer" onClick={() => handleRowClick(item)}>
                   <TableCell className="font-medium">{item.sku}</TableCell>
                   <TableCell>{item.name}</TableCell>
                   <TableCell>
