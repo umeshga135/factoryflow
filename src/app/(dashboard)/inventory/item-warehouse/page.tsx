@@ -9,8 +9,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { CalendarIcon } from 'lucide-react';
+import { CalendarIcon, ArrowLeft } from 'lucide-react';
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
+import Link from 'next/link';
 
 const FormRow = ({ label, children, className = '' }: { label: string, children: React.ReactNode, className?: string }) => (
     <div className={`grid grid-cols-[1fr_1fr] items-center gap-2 ${className}`}>
@@ -69,6 +70,14 @@ const Chart2 = () => {
 export default function ItemWarehousePage() {
     return (
         <div className="space-y-4">
+             <div className="flex items-center gap-4">
+                <Link href="/inventory/item-master" passHref>
+                    <Button variant="outline" size="icon">
+                        <ArrowLeft className="h-4 w-4" />
+                    </Button>
+                </Link>
+                <h1 className="text-xl font-semibold">Item Warehouse</h1>
+            </div>
             <Card>
                 <CardContent className="p-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
