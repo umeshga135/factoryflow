@@ -26,10 +26,23 @@ import {
   Grid,
   CheckSquare,
   Search,
+  Rows,
+  Table as TableIcon,
+  Table2,
+  TableProperties,
+  ArrowLeftToLine,
+  ArrowRightToLine,
+  ArrowUpToLine,
+  ArrowDownToLine,
+  Combine,
+  Split,
+  Trash,
+  ChevronsUpDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
+import { Input } from '../ui/input';
 
 const CheckboxItem = ({ label, id, defaultChecked = false }: { label: string, id: string, defaultChecked?: boolean }) => (
     <div className="flex items-center space-x-2 px-2">
@@ -37,6 +50,14 @@ const CheckboxItem = ({ label, id, defaultChecked = false }: { label: string, id
         <Label htmlFor={id} className="text-xs font-normal">{label}</Label>
     </div>
 )
+
+const TableToolbarButton = ({ icon, label }: { icon: React.ReactNode, label: string }) => (
+    <Button variant="ghost" className="flex flex-col h-auto items-center gap-1 text-muted-foreground hover:text-foreground px-2 py-1">
+        {icon}
+        <span className="text-xs">{label}</span>
+    </Button>
+)
+
 
 export function Toolbar() {
   return (
@@ -103,6 +124,47 @@ export function Toolbar() {
             </div>
              <MenubarSeparator />
              <MenubarItem><Search className="mr-2"/> Find & Replace</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+
+        <MenubarMenu>
+          <MenubarTrigger>Table</MenubarTrigger>
+          <MenubarContent className="p-0">
+             <div className="flex items-center gap-4 p-2">
+                <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-2">
+                        <Rows className="h-4 w-4 text-muted-foreground"/>
+                        <span className="text-sm">Rows</span>
+                        <Input type="number" defaultValue={4} className="h-6 w-12"/>
+                    </div>
+                     <div className="flex items-center gap-2">
+                        <Columns className="h-4 w-4 text-muted-foreground"/>
+                        <span className="text-sm">Columns</span>
+                        <Input type="number" defaultValue={3} className="h-6 w-12"/>
+                    </div>
+                </div>
+
+                <TableToolbarButton icon={<TableIcon />} label="Insert Table" />
+                <TableToolbarButton icon={<TableProperties />} label="Remove Table" />
+                <MenubarSeparator orientation="vertical" className="h-10 mx-1" />
+                <TableToolbarButton icon={<ArrowLeftToLine />} label="Insert Left" />
+                <TableToolbarButton icon={<ArrowRightToLine />} label="Insert Right" />
+                <TableToolbarButton icon={<ArrowUpToLine />} label="Insert Above" />
+                <TableToolbarButton icon={<ArrowDownToLine />} label="Insert Below" />
+                 <MenubarSeparator orientation="vertical" className="h-10 mx-1" />
+                <TableToolbarButton icon={<Combine />} label="Join Cells" />
+                <TableToolbarButton icon={<Split />} label="Split Cells" />
+                <TableToolbarButton icon={<Trash />} label="Delete" />
+                <Button variant="ghost" className="flex flex-col h-auto items-center gap-1 text-muted-foreground hover:text-foreground px-2 py-1">
+                    <ChevronsUpDown />
+                    <span className="text-xs">Distribute</span>
+                </Button>
+                 <MenubarSeparator orientation="vertical" className="h-10 mx-1" />
+                 <div className="flex items-center space-x-2 p-2">
+                    <Checkbox id="text-editing" defaultChecked/>
+                    <Label htmlFor="text-editing" className="text-sm font-normal">Text Editing</Label>
+                </div>
+            </div>
           </MenubarContent>
         </MenubarMenu>
 
