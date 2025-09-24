@@ -13,7 +13,7 @@ const actions = [
     { label: 'S/N Definition', variant: 'secondary' },
     { label: 'Item Availability', variant: 'secondary' },
     { label: 'Time Phased', variant: 'secondary' },
-    { label: 'Material Transactions', variant: 'default' },
+    { label: 'Material Transactions', variant: 'default', href: '/inventory/material-transactions' },
     { label: 'Engineering Workbench', variant: 'default' },
     { label: 'Engineering Board', variant: 'secondary' },
     { label: 'Current Operations', variant: 'default' },

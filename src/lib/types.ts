@@ -1,6 +1,5 @@
 
 
-
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -268,4 +267,33 @@ export interface BomItem {
   unit?: string;
   flags?: string;
   children?: BomItem[];
+}
+
+export interface MaterialTransaction {
+  id: string;
+  transactionNumber: number;
+  transactionDate: Date;
+  transactionType: string;
+  referenceType: string;
+  backflush: boolean;
+  warehouse: string;
+  location?: string;
+  lot?: string;
+  workCenter?: string;
+  refNumber: string;
+  refLine: number;
+  refRelease: number;
+  reasonCode?: string;
+  reasonDescription?: string;
+  item: string;
+  description: string;
+  um: string;
+  quantity: number;
+  materialCost: number;
+  laborCost: number;
+  outsideCost: number;
+  fovhdCost: number;
+  transactionDescription: string;
+  unitCost: number;
+  totalPosted: number;
 }
