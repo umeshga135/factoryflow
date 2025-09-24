@@ -203,7 +203,7 @@ export default function MaterialTransactionsPage() {
                     onDragStart={e => dragStart(e, header.id)}
                     onDrop={e => drop(e, header.id)}
                     onDragOver={allowDrop}
-                    className="relative bg-muted cursor-move"
+                    className="relative bg-muted cursor-move border-r"
                     style={{ width: header.getSize() }}
                   >
                     {header.isPlaceholder
@@ -231,7 +231,7 @@ export default function MaterialTransactionsPage() {
                   <TableCell
                     key={cell.id}
                     style={{ width: cell.column.getSize() }}
-                    className="whitespace-nowrap overflow-hidden text-ellipsis"
+                    className="whitespace-nowrap overflow-hidden text-ellipsis border-r"
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
