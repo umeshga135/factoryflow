@@ -8,7 +8,7 @@ const actions = [
     { label: 'Item/Warehouse', variant: 'default', href: '/inventory/item-warehouse' },
     { label: 'Stock Loc', variant: 'default', href: '/inventory/stock-location' },
     { label: 'Item Costs', variant: 'default', href: '/inventory/item-costs' },
-    { label: 'Pricing', variant: 'default' },
+    { label: 'Pricing', variant: 'default', href: '/inventory/pricing' },
     { label: 'Lot Definition', variant: 'default' },
     { label: 'S/N Definition', variant: 'secondary' },
     { label: 'Item Availability', variant: 'secondary' },
