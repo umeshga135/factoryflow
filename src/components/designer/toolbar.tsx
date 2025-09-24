@@ -64,6 +64,10 @@ import {
   Ungroup,
   AlignVerticalSpaceAround,
   BookText,
+  ShoppingCart,
+  User,
+  Keyboard,
+  AlertTriangle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -337,10 +341,33 @@ export function Toolbar() {
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
-        <MenubarTrigger>Help</MenubarTrigger>
+        <MenubarTrigger>Support</MenubarTrigger>
         <MenubarContent>
-          <MenubarItem>Documentation</MenubarItem>
-          <MenubarItem>About</MenubarItem>
+          <MenubarItem>
+            <ShoppingCart className="mr-2 h-4 w-4" />
+            Buy SmartDraw
+          </MenubarItem>
+          <MenubarItem>
+            <User className="mr-2 h-4 w-4" />
+            Contact Support
+          </MenubarItem>
+          <MenubarItem>
+            <Keyboard className="mr-2 h-4 w-4" />
+            Keyboard Shortcuts
+          </MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem>
+            <HelpCircle className="mr-2 h-4 w-4" />
+            Help
+          </MenubarItem>
+          <MenubarItem>
+            <AlertTriangle className="mr-2 h-4 w-4" />
+            Report Abuse
+          </MenubarItem>
+          <MenubarItem>
+            <FileText className="mr-2 h-4 w-4" />
+            About
+          </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>
