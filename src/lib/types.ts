@@ -1,5 +1,6 @@
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -258,4 +259,13 @@ export interface Symbol {
 export interface SymbolCategory {
   name: string;
   type: 'Basic' | 'Enhanced';
+}
+
+export interface BomItem {
+  id: string;
+  description: string;
+  quantity?: number;
+  unit?: string;
+  flags?: string;
+  children?: BomItem[];
 }

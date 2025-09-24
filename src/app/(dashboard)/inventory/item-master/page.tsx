@@ -1,7 +1,9 @@
 
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ItemMasterHeader } from '@/components/inventory/item-master-header';
 import { ItemMasterMainTab } from '@/components/inventory/item-master-main-tab';
+import { ItemMasterBomTab } from '@/components/inventory/item-master-bom-tab';
 import { ItemMasterActions } from '@/components/inventory/item-master-actions';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -29,6 +31,9 @@ export default function ItemMasterPage() {
           </TabsContent>
            <TabsContent value="planning">
             <Card><CardContent className="p-6">Planning Information coming soon.</CardContent></Card>
+          </TabsContent>
+          <TabsContent value="bom">
+            <ItemMasterBomTab />
           </TabsContent>
         </Tabs>
       </div>
