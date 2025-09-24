@@ -63,6 +63,7 @@ import {
   Container,
   Ungroup,
   AlignVerticalSpaceAround,
+  BookText,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -272,6 +273,58 @@ export function Toolbar() {
                 <Separator />
                  <Button variant="outline" size="sm" className="w-full justify-start"><TableIcon className="mr-2"/>Table Properties...</Button>
             </div>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>Options</MenubarTrigger>
+        <MenubarContent>
+          <div className="p-2 space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <MenubarSub>
+                  <MenubarSubTrigger>
+                    <BookText className="mr-2" /> Spelling Options
+                  </MenubarSubTrigger>
+                  <MenubarSubContent>
+                    <MenubarItem>Spelling Dictionary...</MenubarItem>
+                    <MenubarItem>User Dictionary...</MenubarItem>
+                  </MenubarSubContent>
+                </MenubarSub>
+                <div className="flex items-center space-x-2 mt-2 pl-2">
+                  <Checkbox id="spellcheck" defaultChecked />
+                  <Label htmlFor="spellcheck">Spell Check</Label>
+                </div>
+                <Select defaultValue="en-us">
+                  <SelectTrigger className="mt-2 ml-2 h-8 w-[150px]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="en-us">English (USA)</SelectItem>
+                    <SelectItem value="en-gb">English (UK)</SelectItem>
+                    <SelectItem value="es-es">Español</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center space-x-2">
+                  <Checkbox id="auto-symbol" />
+                  <Label htmlFor="auto-symbol">Auto Symbol Select</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Checkbox id="quick-add" defaultChecked />
+                  <Label htmlFor="quick-add">Display Quick Add Controls</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Checkbox id="arrow-shapes" defaultChecked />
+                  <Label htmlFor="arrow-shapes">Ctrl+Arrow Keys Add Shapes</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Checkbox id="collapse-toolbar" />
+                  <Label htmlFor="collapse-toolbar">Collapse Main Toolbar</Label>
+                </div>
+              </div>
+            </div>
+          </div>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
