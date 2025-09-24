@@ -14,8 +14,29 @@ import {
   Scissors,
   ClipboardCopy,
   Clipboard,
-  Trash2
+  Trash2,
+  Palette,
+  File as FileIcon,
+  Columns,
+  Layers,
+  Maximize,
+  AlignCenter,
+  Ruler,
+  Magnet,
+  Grid,
+  CheckSquare,
+  Search,
 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+
+const CheckboxItem = ({ label, id, defaultChecked = false }: { label: string, id: string, defaultChecked?: boolean }) => (
+    <div className="flex items-center space-x-2 px-2">
+        <Checkbox id={id} defaultChecked={defaultChecked}/>
+        <Label htmlFor={id} className="text-xs font-normal">{label}</Label>
+    </div>
+)
 
 export function Toolbar() {
   return (
@@ -60,6 +81,31 @@ export function Toolbar() {
           </MenubarContent>
         </MenubarMenu>
         
+         <MenubarMenu>
+          <MenubarTrigger>Page</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem><Palette className="mr-2"/> Background</MenubarItem>
+            <MenubarItem><FileIcon className="mr-2"/> Orientation</MenubarItem>
+            <MenubarItem><Columns className="mr-2"/> Margins</MenubarItem>
+            <MenubarItem><Layers className="mr-2"/> Layers</MenubarItem>
+            <MenubarItem><Maximize className="mr-2"/> Work Area</MenubarItem>
+            <MenubarItem><AlignCenter className="mr-2"/> Center in Work Area</MenubarItem>
+            <MenubarSeparator />
+            <MenubarItem><Ruler className="mr-2"/> Units & Scale</MenubarItem>
+            <MenubarItem><Magnet className="mr-2"/> Snaps</MenubarItem>
+             <MenubarSeparator />
+             <div className="grid grid-cols-2 gap-x-4 gap-y-2 my-2">
+                <CheckboxItem label="Rulers" id="rulers-check" />
+                <CheckboxItem label="Grid" id="grid-check" />
+                <CheckboxItem label="Page Dividers" id="dividers-check" defaultChecked/>
+                <CheckboxItem label="Snap" id="snap-check" defaultChecked/>
+                <CheckboxItem label="Alignment Guides" id="guides-check" defaultChecked/>
+            </div>
+             <MenubarSeparator />
+             <MenubarItem><Search className="mr-2"/> Find & Replace</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+
         <MenubarMenu>
           <MenubarTrigger>View</MenubarTrigger>
            <MenubarContent>
