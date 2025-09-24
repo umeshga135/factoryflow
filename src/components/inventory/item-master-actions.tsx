@@ -2,9 +2,10 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const actions = [
-    { label: 'Item/Warehouse', variant: 'default' },
+    { label: 'Item/Warehouse', variant: 'default', href: '/inventory/item-warehouse' },
     { label: 'Stock Loc', variant: 'default' },
     { label: 'Item Costs', variant: 'default' },
     { label: 'Pricing', variant: 'default' },
@@ -32,25 +33,33 @@ const actions = [
 export function ItemMasterActions() {
     return (
         <div className="space-y-2">
-            {actions.map(action => (
-                <Button 
-                    key={action.label} 
-                    className="w-full justify-start"
-                    variant={
-                        action.variant === 'default' ? 'default' :
-                        action.variant === 'secondary' ? 'secondary' : 'outline'
-                    }
-                    style={
-                        action.variant === 'destructive' ? { 
-                            backgroundColor: 'hsl(var(--muted))', 
-                            color: 'hsl(var(--foreground))',
-                            border: '1px solid hsl(var(--border))'
-                         } : {}
-                    }
-                >
-                    {action.label}
-                </Button>
-            ))}
+            {actions.map(action => {
+                const button = (
+                    <Button 
+                        key={action.label} 
+                        className="w-full justify-start"
+                        variant={
+                            action.variant === 'default' ? 'default' :
+                            action.variant === 'secondary' ? 'secondary' : 'outline'
+                        }
+                        style={
+                            action.variant === 'destructive' ? { 
+                                backgroundColor: 'hsl(var(--muted))', 
+                                color: 'hsl(var(--foreground))',
+                                border: '1px solid hsl(var(--border))'
+                            } : {}
+                        }
+                    >
+                        {action.label}
+                    </Button>
+                );
+
+                if (action.href) {
+                    return <Link href={action.href} key={action.label}>{button}</Link>
+                }
+                
+                return button;
+            })}
         </div>
     )
 }
