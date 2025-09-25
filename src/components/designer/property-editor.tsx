@@ -19,8 +19,8 @@ const PropertyRow = ({ label, children }: { label: string; children: React.React
 
 export function PropertyEditor() {
   return (
-    <div className="p-2 flex-1 flex flex-col">
-      <h3 className="text-sm font-semibold p-2">Vision Property Editor</h3>
+    <div className="p-2 flex-1 flex flex-col border-t">
+      <h3 className="text-sm font-semibold p-2">Property Editor</h3>
       <Input placeholder="Filter" className="mb-2 h-8" />
        <div className="flex-1 overflow-y-auto">
         <Accordion type="multiple" defaultValue={['common', 'data', 'appearance']}>
