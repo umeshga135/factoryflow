@@ -9,9 +9,10 @@ import { SymbolViewer } from '@/components/designer/symbol-viewer';
 import { Canvas } from '@/components/designer/canvas';
 import { StatusBar } from '@/components/designer/status-bar';
 import { VisionBoardProvider } from '@/components/designer/vision-board-context';
+import { basicElectricalCategories, SymbolSubCategory } from '@/lib/basic-electrical-symbols';
 
 export default function DesignerPage() {
-  const [selectedSymbolCategory, setSelectedSymbolCategory] = useState<string | null>('3-D Pushbuttons Etc');
+  const [selectedCategory, setSelectedCategory] = useState<SymbolSubCategory | null>(basicElectricalCategories[1]);
 
   return (
     <VisionBoardProvider>
@@ -20,13 +21,17 @@ export default function DesignerPage() {
         <div className="flex flex-1 overflow-hidden">
           <div className="w-72 flex flex-col border-r bg-background">
             <ProjectBrowser />
-            <SymbolPalette selectedCategory={selectedSymbolCategory} setSelectedCategory={setSelectedSymbolCategory} />
+            <SymbolPalette 
+              categories={basicElectricalCategories}
+              selectedCategory={selectedCategory} 
+              setSelectedCategory={setSelectedCategory} 
+            />
           </div>
           <div className="flex-1 flex flex-col">
               <Canvas />
           </div>
           <div className="w-72 border-l bg-background">
-            <SymbolViewer selectedCategory={selectedSymbolCategory} />
+            <SymbolViewer selectedCategory={selectedCategory} />
           </div>
         </div>
         <StatusBar />

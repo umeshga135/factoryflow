@@ -1,6 +1,7 @@
 
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -246,19 +247,6 @@ export interface ControlPlan {
         otherApprovalDate: string;
     };
     lines: ControlPlanLine[];
-}
-
-export interface Symbol {
-  id: string;
-  name: string;
-  imageUrl: string;
-  category: string;
-  type: 'Basic' | 'Enhanced';
-}
-
-export interface SymbolCategory {
-  name: string;
-  type: 'Basic' | 'Enhanced';
 }
 
 export interface BomItem {

@@ -6,18 +6,14 @@ import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import { Star } from 'lucide-react';
-import { symbols } from '@/lib/symbols-data';
-import type { Symbol } from '@/lib/types';
+import type { Symbol, SymbolSubCategory } from '@/lib/basic-electrical-symbols';
 
 interface SymbolViewerProps {
-  selectedCategory: string | null;
+  selectedCategory: SymbolSubCategory | null;
 }
 
 export function SymbolViewer({ selectedCategory }: SymbolViewerProps) {
-  const filteredSymbols = symbols.filter(symbol => {
-    if (!selectedCategory) return true;
-    return symbol.category === selectedCategory;
-  });
+  const symbolsToShow = selectedCategory ? selectedCategory.symbols : [];
 
   const handleDragStart = (e: React.DragEvent, symbol: Symbol) => {
     e.dataTransfer.setData('symbolType', symbol.name);
@@ -25,12 +21,12 @@ export function SymbolViewer({ selectedCategory }: SymbolViewerProps) {
 
   return (
     <div className="flex flex-col h-full">
-      <h3 className="text-sm font-semibold p-4">Symbols</h3>
+      <h3 className="text-sm font-semibold p-4">{selectedCategory?.name || 'Symbols'}</h3>
       <ScrollArea className="flex-1">
         <div className="grid grid-cols-2 gap-2 p-2">
-          {filteredSymbols.map((symbol) => (
+          {symbolsToShow.map((symbol) => (
             <Card 
-                key={symbol.id} 
+                key={symbol.name} 
                 className="group relative cursor-grab hover:border-primary flex flex-col items-center justify-center p-2 text-center aspect-square"
                 draggable
                 onDragStart={(e) => handleDragStart(e, symbol)}

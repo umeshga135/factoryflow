@@ -55,7 +55,6 @@ const menuItems = [
   { href: '/predictive-maintenance', label: 'Predictive AI', icon: Bot },
   { href: '/reports', label: 'Reports', icon: FileText },
   { href: '/symbols', label: 'Symbols', icon: Shapes },
-  { href: '/symbol-factory', label: 'Symbol Factory', icon: Library },
   { href: '/accounting', label: 'Accounting', icon: Landmark },
   { href: '/human-capital', label: 'HR', icon: Users },
   { href: '/sales', label: 'Sales', icon: ShoppingCart },
