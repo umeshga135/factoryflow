@@ -1,5 +1,5 @@
 
-"use client";
+'use client';
 
 import React, { useRef, useState } from 'react';
 import { useVisionBoard } from './vision-board-context';
@@ -11,12 +11,14 @@ export function Canvas() {
   const [draggingSymbol, setDraggingSymbol] = useState<{ id: string; offsetX: number; offsetY: number } | null>(null);
   const [resizingSymbol, setResizingSymbol] = useState<{ id: string, handle: string, startX: number, startY: number, startWidth: number, startHeight: number, startSymX: number, startSymY: number } | null>(null);
 
+  const [canvasSize, setCanvasSize] = useState({ width: 1200, height: 800 });
+  const [isResizingCanvas, setIsResizingCanvas] = useState<{ handle: string, startX: number, startY: number, startWidth: number, startHeight: number } | null>(null);
+
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     const symbolType = e.dataTransfer.getData('symbolType');
     if (symbolType && canvasRef.current) {
       const rect = canvasRef.current.getBoundingClientRect();
-      // Adjust drop position to be relative to the canvas, not the viewport
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       dispatch({ type: 'ADD_SYMBOL', payload: { type: symbolType as any, x, y } });
@@ -29,7 +31,7 @@ export function Canvas() {
 
   const handleMouseDownOnSymbol = (e: React.MouseEvent, symbolId: string) => {
     if (state.activeTool !== 'select' || e.button !== 0) return;
-    e.stopPropagation(); // Prevent canvas click from firing
+    e.stopPropagation();
     const symbol = state.symbols.find(s => s.id === symbolId);
     if (!symbol) return;
     const offsetX = e.clientX - symbol.x;
@@ -54,11 +56,33 @@ export function Canvas() {
     });
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!canvasRef.current) return;
-    const rect = canvasRef.current.getBoundingClientRect();
+  const handleCanvasResizeStart = (e: React.MouseEvent, handle: string) => {
+    e.stopPropagation();
+    setIsResizingCanvas({
+      handle,
+      startX: e.clientX,
+      startY: e.clientY,
+      startWidth: canvasSize.width,
+      startHeight: canvasSize.height,
+    });
+  };
 
-    if (resizingSymbol) {
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (isResizingCanvas) {
+        const { handle, startX, startY, startWidth, startHeight } = isResizingCanvas;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        let newWidth = startWidth;
+        let newHeight = startHeight;
+
+        if (handle.includes('right')) newWidth = Math.max(300, startWidth + dx);
+        if (handle.includes('left')) newWidth = Math.max(300, startWidth - dx);
+        if (handle.includes('bottom')) newHeight = Math.max(300, startHeight + dy);
+        if (handle.includes('top')) newHeight = Math.max(300, startHeight - dy);
+        
+        setCanvasSize({ width: newWidth, height: newHeight });
+    } else if (resizingSymbol) {
         const { id, handle, startX, startY, startWidth, startHeight, startSymX, startSymY } = resizingSymbol;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
@@ -68,16 +92,12 @@ export function Canvas() {
         let newX = startSymX;
         let newY = startSymY;
 
-        if (handle.includes('right')) {
-            newWidth = Math.max(20, startWidth + dx);
-        }
+        if (handle.includes('right')) newWidth = Math.max(20, startWidth + dx);
         if (handle.includes('left')) {
             newWidth = Math.max(20, startWidth - dx);
             newX = startSymX + dx;
         }
-        if (handle.includes('bottom')) {
-            newHeight = Math.max(20, startHeight + dy);
-        }
+        if (handle.includes('bottom')) newHeight = Math.max(20, startHeight + dy);
         if (handle.includes('top')) {
             newHeight = Math.max(20, startHeight - dy);
             newY = startSymY + dy;
@@ -85,15 +105,16 @@ export function Canvas() {
 
         dispatch({ type: 'RESIZE_SYMBOL', payload: { id, width: newWidth, height: newHeight, x: newX, y: newY } });
 
-    } else if (draggingSymbol) {
+    } else if (draggingSymbol && canvasRef.current) {
+        const rect = canvasRef.current.getBoundingClientRect();
         let x = e.clientX - rect.left - draggingSymbol.offsetX;
         let y = e.clientY - rect.top - draggingSymbol.offsetY;
         
         const symbol = state.symbols.find(s=>s.id === draggingSymbol.id);
         if (!symbol) return;
         
-        x = Math.max(0, Math.min(x, rect.width - symbol.width));
-        y = Math.max(0, Math.min(y, rect.height - symbol.height));
+        x = Math.max(0, Math.min(x, canvasSize.width - symbol.width));
+        y = Math.max(0, Math.min(y, canvasSize.height - symbol.height));
 
         dispatch({ type: 'UPDATE_SYMBOL_POSITION', payload: { id: draggingSymbol.id, x, y } });
     }
@@ -102,29 +123,53 @@ export function Canvas() {
   const handleMouseUp = () => {
     setDraggingSymbol(null);
     setResizingSymbol(null);
+    setIsResizingCanvas(null);
   };
   
   const handleCanvasClick = (e: React.MouseEvent) => {
-    // Check if the click is on the canvas itself, not a child symbol
     if (e.target === canvasRef.current) {
       dispatch({ type: 'SELECT_SYMBOL', payload: { id: null } });
     }
   }
 
+  const canvasResizeHandles = ['top', 'right', 'bottom', 'left', 'top-right', 'bottom-right', 'bottom-left', 'top-left'];
+
   return (
     <div 
-        className="relative h-full w-full flex-1 touch-none overflow-auto bg-muted/40 p-4"
+        className="relative h-full w-full flex-1 touch-none overflow-auto bg-muted/40 p-4 flex items-center justify-center"
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
     >
       <div
         ref={canvasRef}
-        className="relative h-full w-full bg-white dark:bg-slate-800 shadow-lg"
+        className="relative bg-white dark:bg-slate-800 shadow-lg"
+        style={{ width: canvasSize.width, height: canvasSize.height }}
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onClick={handleCanvasClick}
       >
+        {canvasResizeHandles.map(handle => (
+             <div
+                key={handle}
+                className={`absolute w-3 h-3 bg-card border-2 border-primary rounded-full z-30`}
+                style={{
+                    top: handle.includes('top') ? '-6px' : (handle.includes('bottom') ? 'auto' : '50%'),
+                    bottom: handle.includes('bottom') ? '-6px' : 'auto',
+                    left: handle.includes('left') ? '-6px' : (handle.includes('right') ? 'auto' : '50%'),
+                    right: handle.includes('right') ? '-6px' : 'auto',
+                    transform: (handle === 'top' || handle === 'bottom' || handle === 'left' || handle === 'right') ? 'translate(-50%, -50%)' : '',
+                     cursor: 
+                        handle.includes('top') && handle.includes('left') ? 'nwse-resize' :
+                        handle.includes('top') && handle.includes('right') ? 'nesw-resize' :
+                        handle.includes('bottom') && handle.includes('left') ? 'nesw-resize' :
+                        handle.includes('bottom') && handle.includes('right') ? 'nwse-resize' :
+                        handle.includes('top') || handle.includes('bottom') ? 'ns-resize' : 'ew-resize'
+                }}
+                onMouseDown={(e) => handleCanvasResizeStart(e, handle)}
+            />
+        ))}
+
         <div className="absolute top-0 left-0 w-full h-full bg-transparent" style={{
             backgroundImage: 'radial-gradient(circle, #ddd 1px, rgba(0, 0, 0, 0) 1px)',
             backgroundSize: '20px 20px',
