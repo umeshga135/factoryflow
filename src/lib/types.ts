@@ -1,5 +1,6 @@
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -297,3 +298,19 @@ export interface MaterialTransaction {
   unitCost: number;
   totalPosted: number;
 }
+
+export type VisionBoardSymbol = {
+    id: string;
+    type: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    data: { [key: string]: any };
+};
+  
+export type VisionBoardConnector = {
+    id: string;
+    from: string;
+    to: string;
+};

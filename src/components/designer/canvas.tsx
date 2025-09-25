@@ -1,43 +1,128 @@
 
-import { Button } from "../ui/button";
+"use client";
+
+import React, { useRef, useState } from 'react';
+import { useVisionBoard } from './vision-board-context';
+import SymbolComponent from './SymbolComponent';
 
 export function Canvas() {
-  return (
-    <div className="flex-1 bg-white relative overflow-hidden">
-      {/* Rulers */}
-      <div className="absolute top-0 left-0 w-full h-6 bg-muted border-b text-xs text-muted-foreground flex items-center px-1 z-10">
-        {Array.from({length: 20}).map((_, i) => <div key={i} className="w-24 text-center border-r">{i * 100}</div>)}
-      </div>
-      <div className="absolute top-0 left-0 h-full w-6 bg-muted border-r text-xs text-muted-foreground flex flex-col pt-1 z-10">
-        {Array.from({length: 20}).map((_, i) => <div key={i} className="h-24 text-center border-b flex items-center justify-center -rotate-90">{i * 100}</div>)}
-      </div>
-      
-      {/* Grid */}
-      <div className="absolute top-6 left-6 w-full h-full bg-transparent" style={{
-          backgroundImage: 'radial-gradient(circle, #ddd 1px, rgba(0, 0, 0, 0) 1px)',
-          backgroundSize: '20px 20px'
-      }}></div>
+  const { state, dispatch } = useVisionBoard();
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const [draggingSymbol, setDraggingSymbol] = useState<{ id: string; offsetX: number; offsetY: number } | null>(null);
 
-      {/* Canvas Content */}
-      <div className="absolute top-6 left-6 p-4">
-        {/* Placeholder for draggable components */}
-        <div className="absolute" style={{ top: '62px', left: '62px' }}>
-          <div className="p-4 border-2 border-primary relative group cursor-move bg-white/50">
-            <p className="text-sm">0.0</p>
-            {/* Resize handles */}
-            <div className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-white border border-primary cursor-nwse-resize"></div>
-            <div className="absolute -top-1 right-[-4px] w-2.5 h-2.5 bg-white border border-primary cursor-nesw-resize"></div>
-            <div className="absolute bottom-[-4px] -left-1 w-2.5 h-2.5 bg-white border border-primary cursor-nesw-resize"></div>
-            <div className="absolute bottom-[-4px] right-[-4px] w-2.5 h-2.5 bg-white border border-primary cursor-nwse-resize"></div>
-            <div className="absolute top-1/2 -left-1 -mt-1.5 w-2.5 h-2.5 bg-white border border-primary cursor-ew-resize"></div>
-            <div className="absolute top-1/2 -right-1.5 -mt-1.5 w-2.5 h-2.5 bg-white border border-primary cursor-ew-resize"></div>
-            <div className="absolute -top-1 left-1/2 -ml-1.5 w-2.5 h-2.5 bg-white border border-primary cursor-ns-resize"></div>
-            <div className="absolute -bottom-1.5 left-1/2 -ml-1.5 w-2.5 h-2.5 bg-white border border-primary cursor-ns-resize"></div>
-          </div>
-        </div>
-        <div className="absolute" style={{ top: '200px', left: '200px' }}>
-            <Button variant="outline" className="cursor-move">Button</Button>
-        </div>
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    const symbolType = e.dataTransfer.getData('symbolType');
+    if (symbolType && canvasRef.current) {
+      const rect = canvasRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      dispatch({ type: 'ADD_SYMBOL', payload: { type: symbolType as any, x, y } });
+    }
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+  };
+
+  const handleMouseDownOnSymbol = (e: React.MouseEvent, symbolId: string) => {
+    if (state.activeTool !== 'select') return;
+    const symbol = state.symbols.find(s => s.id === symbolId);
+    if (!symbol) return;
+    const offsetX = e.clientX - symbol.x;
+    const offsetY = e.clientY - symbol.y;
+    setDraggingSymbol({ id: symbolId, offsetX, offsetY });
+  };
+  
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!draggingSymbol || !canvasRef.current) return;
+    const rect = canvasRef.current.getBoundingClientRect();
+    let x = e.clientX - draggingSymbol.offsetX;
+    let y = e.clientY - draggingSymbol.offsetY;
+    
+    // Constrain to canvas boundaries
+    const symbol = state.symbols.find(s=>s.id === draggingSymbol.id);
+    if (!symbol) return;
+    
+    x = Math.max(0, Math.min(x, rect.width - symbol.width));
+    y = Math.max(0, Math.min(y, rect.height - symbol.height));
+
+    dispatch({ type: 'UPDATE_SYMBOL_POSITION', payload: { id: draggingSymbol.id, x, y } });
+  };
+
+  const handleMouseUp = () => {
+    setDraggingSymbol(null);
+  };
+  
+  const handleCanvasClick = (e: React.MouseEvent) => {
+    if (e.target === canvasRef.current) {
+      dispatch({ type: 'SELECT_SYMBOL', payload: { id: null } });
+    }
+  }
+
+  return (
+    <div
+      ref={canvasRef}
+      className="relative h-full w-full flex-1 touch-none overflow-hidden bg-white dark:bg-slate-800"
+      onDrop={handleDrop}
+      onDragOver={handleDragOver}
+      onMouseMove={handleMouseMove}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseUp}
+      onClick={handleCanvasClick}
+    >
+       <div className="absolute top-0 left-0 w-full h-full bg-transparent" style={{
+          backgroundImage: 'radial-gradient(circle, #ddd 1px, rgba(0, 0, 0, 0) 1px)',
+          backgroundSize: '20px 20px',
+          zIndex: 0,
+      }}></div>
+      <svg className="absolute top-0 left-0 h-full w-full" style={{ zIndex: 1 }}>
+        <defs>
+          <marker
+            id="arrowhead"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="hsl(var(--foreground))" opacity="0.7" />
+          </marker>
+        </defs>
+        {state.connectors.map((conn) => {
+          const fromSymbol = state.symbols.find((s) => s.id === conn.from);
+          const toSymbol = state.symbols.find((s) => s.id === conn.to);
+          if (!fromSymbol || !toSymbol) return null;
+
+          const x1 = fromSymbol.x + fromSymbol.width / 2;
+          const y1 = fromSymbol.y + fromSymbol.height / 2;
+          const x2 = toSymbol.x + toSymbol.width / 2;
+          const y2 = toSymbol.y + toSymbol.height / 2;
+
+          return (
+            <line
+              key={conn.id}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="hsl(var(--foreground))"
+              strokeWidth="2"
+              opacity="0.7"
+              markerEnd="url(#arrowhead)"
+            />
+          );
+        })}
+      </svg>
+      <div className="relative w-full h-full" style={{ zIndex: 2 }}>
+        {state.symbols.map((symbol) => (
+            <SymbolComponent
+            key={symbol.id}
+            symbol={symbol}
+            onMouseDown={handleMouseDownOnSymbol}
+            />
+        ))}
       </div>
     </div>
   );
