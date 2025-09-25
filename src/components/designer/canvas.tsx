@@ -33,9 +33,10 @@ export function Canvas() {
     if (state.activeTool !== 'select' || e.button !== 0) return;
     e.stopPropagation();
     const symbol = state.symbols.find(s => s.id === symbolId);
-    if (!symbol) return;
-    const offsetX = e.clientX - symbol.x;
-    const offsetY = e.clientY - symbol.y;
+    if (!symbol || !canvasRef.current) return;
+    const rect = canvasRef.current.getBoundingClientRect();
+    const offsetX = e.clientX - rect.left - symbol.x;
+    const offsetY = e.clientY - rect.top - symbol.y;
     setDraggingSymbol({ id: symbolId, offsetX, offsetY });
   };
   
