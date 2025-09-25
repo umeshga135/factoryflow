@@ -1,9 +1,10 @@
-
 'use client';
 
 import React, { useRef, useState } from 'react';
 import { useVisionBoard } from './vision-board-context';
 import SymbolComponent from './SymbolComponent';
+
+const GRID_SIZE = 20;
 
 export function Canvas() {
   const { state, dispatch } = useVisionBoard();
@@ -19,8 +20,14 @@ export function Canvas() {
     const symbolType = e.dataTransfer.getData('symbolType');
     if (symbolType && canvasRef.current) {
       const rect = canvasRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      let x = e.clientX - rect.left;
+      let y = e.clientY - rect.top;
+
+      if (state.snapToGrid) {
+        x = Math.round(x / GRID_SIZE) * GRID_SIZE;
+        y = Math.round(y / GRID_SIZE) * GRID_SIZE;
+      }
+
       dispatch({ type: 'ADD_SYMBOL', payload: { type: symbolType as any, x, y } });
     }
   };
@@ -34,9 +41,12 @@ export function Canvas() {
     e.stopPropagation();
     const symbol = state.symbols.find(s => s.id === symbolId);
     if (!symbol || !canvasRef.current) return;
-    const rect = canvasRef.current.getBoundingClientRect();
-    const offsetX = e.clientX - rect.left - symbol.x;
-    const offsetY = e.clientY - rect.top - symbol.y;
+    
+    // Do not use canvasRef.current.getBoundingClientRect() here as it can be stale
+    // Get it on the fly inside handleMouseMove
+    const offsetX = e.clientX - symbol.x;
+    const offsetY = e.clientY - symbol.y;
+
     setDraggingSymbol({ id: symbolId, offsetX, offsetY });
   };
   
@@ -104,13 +114,25 @@ export function Canvas() {
             newY = startSymY + dy;
         }
 
+        if (state.snapToGrid) {
+            newX = Math.round(newX / GRID_SIZE) * GRID_SIZE;
+            newY = Math.round(newY / GRID_SIZE) * GRID_SIZE;
+            newWidth = Math.round(newWidth / GRID_SIZE) * GRID_SIZE;
+            newHeight = Math.round(newHeight / GRID_SIZE) * GRID_SIZE;
+        }
+
         dispatch({ type: 'RESIZE_SYMBOL', payload: { id, width: newWidth, height: newHeight, x: newX, y: newY } });
 
     } else if (draggingSymbol && canvasRef.current) {
         const rect = canvasRef.current.getBoundingClientRect();
-        let x = e.clientX - rect.left - draggingSymbol.offsetX;
-        let y = e.clientY - rect.top - draggingSymbol.offsetY;
+        let x = e.clientX - rect.left - (draggingSymbol.offsetX - rect.left);
+        let y = e.clientY - rect.top - (draggingSymbol.offsetY - rect.top);
         
+        if (state.snapToGrid) {
+          x = Math.round(x / GRID_SIZE) * GRID_SIZE;
+          y = Math.round(y / GRID_SIZE) * GRID_SIZE;
+        }
+
         const symbol = state.symbols.find(s=>s.id === draggingSymbol.id);
         if (!symbol) return;
         
@@ -173,7 +195,7 @@ export function Canvas() {
 
         <div className="absolute top-0 left-0 w-full h-full bg-transparent" style={{
             backgroundImage: 'radial-gradient(circle, #ddd 1px, rgba(0, 0, 0, 0) 1px)',
-            backgroundSize: '20px 20px',
+            backgroundSize: `${GRID_SIZE}px ${GRID_SIZE}px`,
             zIndex: 0,
         }}></div>
         <svg className="absolute top-0 left-0 h-full w-full" style={{ zIndex: 1 }}>

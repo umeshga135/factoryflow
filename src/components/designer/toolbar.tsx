@@ -1,4 +1,6 @@
 
+'use client';
+
 import {
   Menubar,
   MenubarContent,
@@ -76,8 +78,11 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '../ui/separator';
+import { useVisionBoard } from './vision-board-context';
 
 export function Toolbar() {
+  const { state, dispatch } = useVisionBoard();
+
   return (
     <Menubar className="rounded-none border-b border-none px-2 lg:px-4">
       <MenubarMenu>
@@ -250,7 +255,12 @@ export function Toolbar() {
           <MenubarSeparator />
           <MenubarCheckboxItem checked><Ruler className="mr-2" /> Rulers</MenubarCheckboxItem>
           <MenubarCheckboxItem checked><Grid className="mr-2" /> Grid</MenubarCheckboxItem>
-          <MenubarCheckboxItem checked><Magnet className="mr-2" /> Snap to Grid</MenubarCheckboxItem>
+          <MenubarCheckboxItem 
+            checked={state.snapToGrid} 
+            onCheckedChange={() => dispatch({ type: 'TOGGLE_SNAP_TO_GRID' })}
+          >
+            <Magnet className="mr-2" /> Snap to Grid
+          </MenubarCheckboxItem>
         </MenubarContent>
       </MenubarMenu>
        <MenubarMenu>

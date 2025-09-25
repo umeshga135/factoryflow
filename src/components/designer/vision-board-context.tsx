@@ -8,6 +8,7 @@ type VisionBoardState = {
   connectors: VisionBoardConnector[];
   selectedSymbolId: string | null;
   activeTool: 'select' | 'connect';
+  snapToGrid: boolean;
 };
 
 type Action =
@@ -17,13 +18,15 @@ type Action =
   | { type: 'UPDATE_SYMBOL_DATA'; payload: { id: string; data: { [key: string]: any } } }
   | { type: 'ADD_CONNECTOR'; payload: { from: string; to: string } }
   | { type: 'SET_ACTIVE_TOOL'; payload: 'select' | 'connect' }
-  | { type: 'RESIZE_SYMBOL'; payload: { id: string, width: number, height: number, x: number, y: number } };
+  | { type: 'RESIZE_SYMBOL'; payload: { id: string, width: number, height: number, x: number, y: number } }
+  | { type: 'TOGGLE_SNAP_TO_GRID' };
 
 const initialState: VisionBoardState = {
   symbols: [],
   connectors: [],
   selectedSymbolId: null,
   activeTool: 'select',
+  snapToGrid: true,
 };
 
 function visionBoardReducer(state: VisionBoardState, action: Action): VisionBoardState {
@@ -71,6 +74,8 @@ function visionBoardReducer(state: VisionBoardState, action: Action): VisionBoar
         return {...state, connectors: [...state.connectors, newConnector]};
     case 'SET_ACTIVE_TOOL':
         return {...state, activeTool: action.payload, selectedSymbolId: null};
+    case 'TOGGLE_SNAP_TO_GRID':
+        return { ...state, snapToGrid: !state.snapToGrid };
     default:
       return state;
   }
