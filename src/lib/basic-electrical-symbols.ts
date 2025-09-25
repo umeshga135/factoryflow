@@ -44,6 +44,31 @@ export const basicElectricalCategories: SymbolSubCategory[] = [
       { name: 'Emergency Light', imageUrl: 'https://picsum.photos/seed/light-emergency/100/100' },
     ],
   },
+  {
+    name: 'Machines',
+    symbols: [
+      { name: 'Printing Press', imageUrl: 'https://picsum.photos/seed/m-print/100/100' },
+      { name: 'Vision System', imageUrl: 'https://picsum.photos/seed/m-vision/100/100' },
+      { name: 'Wrapping Machine', imageUrl: 'https://picsum.photos/seed/m-wrap/100/100' },
+      { name: 'AGV', imageUrl: 'https://picsum.photos/seed/m-agv/100/100' },
+    ],
+  },
+  {
+    name: 'Sensors',
+    symbols: [
+      { name: 'Temperature Sensor', imageUrl: 'https://picsum.photos/seed/s-temp/100/100' },
+      { name: 'Pressure Sensor', imageUrl: 'https://picsum.photos/seed/s-pressure/100/100' },
+      { name: 'Vibration Sensor', imageUrl: 'https://picsum.photos/seed/s-vibration/100/100' },
+      { name: 'Flow Sensor', imageUrl: 'https://picsum.photos/seed/s-flow/100/100' },
+    ],
+  },
+  {
+    name: 'Robotics',
+    symbols: [
+        { name: 'Industrial Robot', imageUrl: 'https://picsum.photos/seed/m-robot/100/100' },
+        { name: 'Pick and Place', imageUrl: 'https://picsum.photos/seed/m-pick/100/100' },
+    ]
+  },
   { name: 'Outlets', symbols: [] },
   { name: 'Power Distribution', symbols: [] },
   { name: 'Raceways', symbols: [] },
@@ -53,8 +78,4 @@ export const basicElectricalCategories: SymbolSubCategory[] = [
   { name: 'Site Work', symbols: [] },
   { name: 'Surge', symbols: [] },
   { name: 'Switches & Sensors', symbols: [] },
-  { name: 'Automobile Electrical', symbols: [] },
-  { name: 'Basic Electrical - 1', symbols: [] },
-  { name: 'Basic Electrical - 2', symbols: [] },
-  { name: 'Basic Electrical - 3', symbols: [] },
 ];
