@@ -22,7 +22,7 @@ const engineeringCategories = [
     { name: 'HVAC' },
     { name: 'IEEE' },
     { name: 'Industrial Automation' },
-    { name 'Industrial Electrical' },
+    { name: 'Industrial Electrical' },
     { name: 'Logic Gates' },
     { name: 'Marine Engineering' },
     { name: 'NECA' },
