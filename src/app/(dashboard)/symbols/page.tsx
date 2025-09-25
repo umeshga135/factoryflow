@@ -6,173 +6,130 @@ import Image from 'next/image';
 import {
   Card,
   CardContent,
-  CardFooter,
-  CardHeader,
 } from '@/components/ui/card';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { symbolCategories, symbols, type Symbol } from '@/lib/symbols-data';
-import { Search, Copy, Pencil, Edit } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { HelpCircle, X, Folder, ChevronDown, ChevronRight, PlusCircle } from 'lucide-react';
 
-export default function SymbolFactoryPage() {
-  const [activeCategory, setActiveCategory] = useState('3-D Pushbuttons Etc');
-  const [viewMode, setViewMode] = useState<'small' | 'large'>('large');
-  const [symbolType, setSymbolType] = useState<'Basic' | 'Enhanced'>('Enhanced');
-  const [selectedSymbol, setSelectedSymbol] = useState<Symbol>(symbols[0]);
-  const [searchTerm, setSearchTerm] = useState('');
-  const { toast } = useToast();
+const engineeringCategories = [
+    { name: 'Basic Electrical' },
+    { name: 'Fire Safety & Equipment' },
+    { name: 'Fluid Power' },
+    { name: 'Home Automation' },
+    { name: 'HVAC' },
+    { name: 'IEEE' },
+    { name: 'Industrial Automation' },
+    { name 'Industrial Electrical' },
+    { name: 'Logic Gates' },
+    { name: 'Marine Engineering' },
+    { name: 'NECA' },
+    { name: 'Oil & Gas' },
+    { name: 'Piping & Instrumentation' },
+    { name: 'Process Flow' },
+    { name: 'Propane' },
+];
 
-  const filteredCategories = symbolCategories.filter(c => c.type === symbolType);
-  const filteredSymbols = symbols.filter(s => 
-    s.category === activeCategory && 
-    s.type === symbolType &&
-    s.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-  
-  const handleCopy = () => {
-    toast({ title: 'Symbol Copied', description: `${selectedSymbol.name} copied to clipboard.` });
-  };
-  
-  const handleEdit = () => {
-    toast({ title: 'Edit Symbol', description: 'Edit functionality coming soon.' });
-  }
-  
-  const handleChangeName = () => {
-     toast({ title: 'Change Name', description: 'Name change functionality coming soon.' });
-  }
+const homeAutomationSymbols = [
+    { name: 'Antenna ...', imageUrl: 'https://picsum.photos/seed/ha-antenna1/100/100'},
+    { name: 'Antenna ...', imageUrl: 'https://picsum.photos/seed/ha-antenna2/100/100'},
+    { name: 'Digital S...', imageUrl: 'https://picsum.photos/seed/ha-digis/100/100'},
+    { name: 'Chime', imageUrl: 'https://picsum.photos/seed/ha-chime/100/100'},
+    { name: 'Doorbell', imageUrl: 'https://picsum.photos/seed/ha-doorbell/100/100'},
+    { name: 'Intercom', imageUrl: 'https://picsum.photos/seed/ha-intercom/100/100'},
+    { name: 'Phone O...', imageUrl: 'https://picsum.photos/seed/ha-phoneo/100/100'},
+    { name: 'Floor Ph...', imageUrl: 'https://picsum.photos/seed/ha-floorph/100/100'},
+    { name: 'Door Pho...', imageUrl: 'https://picsum.photos/seed/ha-doorphone/100/100'},
+    { name: 'Wall Pho...', imageUrl: 'https://picsum.photos/seed/ha-wallpho/100/100'},
+    { name: 'Fax Outlet', imageUrl: 'https://picsum.photos/seed/ha-fax/100/100'},
+    { name: 'Weather...', imageUrl: 'https://picsum.photos/seed/ha-weather/100/100'},
+    { name: 'Phone Fe...', imageUrl: 'https://picsum.photos/seed/ha-phonefe/100/100'},
+    { name: 'TV Outlet', imageUrl: 'https://picsum.photos/seed/ha-tv/100/100'},
+    { name: 'Floor TV ...', imageUrl: 'https://picsum.photos/seed/ha-floortv/100/100'},
+    { name: 'TV (2) & ...', imageUrl: 'https://picsum.photos/seed/ha-tv2/100/100'},
+]
+
+export default function SymbolLibrariesPage() {
+  const [isEngineeringOpen, setIsEngineeringOpen] = useState(true);
+  const [activeSubCategory, setActiveSubCategory] = useState('Home Automation');
 
   return (
-    <div className="flex h-[calc(100vh-theme(spacing.16))]">
-      <aside className="w-64 border-r flex flex-col">
-        <div className="p-4">
-          <Card>
-            <CardContent className="p-2">
-              <Image
-                src={selectedSymbol.imageUrl}
-                alt={selectedSymbol.name}
-                width={220}
-                height={220}
-                className="rounded-md object-contain aspect-square"
-              />
-            </CardContent>
-          </Card>
-           <Select defaultValue={selectedSymbol.id}>
-              <SelectTrigger className="mt-2">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {symbols.filter(s => s.category === activeCategory).map(s => (
-                    <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <div className="flex items-center gap-2 mt-2">
-                <Button variant="outline" size="sm" onClick={handleCopy}><Copy className="mr-2"/>Copy</Button>
-                <Button variant="outline" size="sm" onClick={handleEdit}><Pencil className="mr-2"/>Edit</Button>
-                <Button variant="outline" size="sm" onClick={handleChangeName}><Edit className="mr-2"/>Name</Button>
-            </div>
+    <div className="flex flex-col h-full bg-background rounded-lg border">
+      <header className="flex items-center justify-between p-4 border-b">
+        <h1 className="text-xl font-semibold">Symbol Libraries</h1>
+        <div className="flex items-center gap-4">
+            <Button variant="link" size="sm" className="text-muted-foreground">
+                <HelpCircle className="h-4 w-4 mr-1"/>
+                Help
+            </Button>
+            <Button variant="ghost" size="icon">
+                <X className="h-5 w-5"/>
+            </Button>
         </div>
-        <Separator />
-        <ScrollArea className="flex-1">
-          <nav className="p-4">
-            <h3 className="font-semibold text-lg mb-2">Enhanced Symbols</h3>
-            <ul>
-              {filteredCategories.map((category) => (
-                <li key={category.name}>
-                  <button
-                    onClick={() => setActiveCategory(category.name)}
-                    className={`w-full text-left p-2 rounded-md text-sm ${
-                      activeCategory === category.name
-                        ? 'bg-muted font-semibold'
-                        : 'hover:bg-muted/50'
-                    }`}
-                  >
-                    {category.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </ScrollArea>
-        <div className="p-4 border-t">
-          <RadioGroup defaultValue="Enhanced" onValueChange={(value: 'Basic' | 'Enhanced') => setSymbolType(value)}>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="Basic" id="basic" />
-              <Label htmlFor="basic">Basic</Label>
+      </header>
+      
+      <div className="flex flex-1 overflow-hidden">
+        <aside className="w-64 border-r p-4">
+            <div className="flex items-center justify-between mb-2">
+                <h2 className="text-lg font-semibold">Libraries</h2>
+                <Button variant="link" size="sm"><PlusCircle className="h-4 w-4 mr-1"/>Add New</Button>
             </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="Enhanced" id="enhanced" />
-              <Label htmlFor="enhanced">Enhanced</Label>
+            <ScrollArea className="h-[calc(100%-40px)]">
+                 <div>
+                    <div className="flex items-center gap-1 p-1 rounded-md hover:bg-muted cursor-pointer" onClick={() => setIsEngineeringOpen(!isEngineeringOpen)}>
+                        <Button variant="ghost" size="icon" className="h-6 w-6">
+                            {isEngineeringOpen ? <ChevronDown className="h-4 w-4"/> : <ChevronRight className="h-4 w-4"/>}
+                        </Button>
+                        <Folder className="h-5 w-5 text-yellow-500 fill-yellow-500/20"/>
+                        <span className="text-sm font-medium">Engineering</span>
+                    </div>
+                    {isEngineeringOpen && (
+                        <div className="pl-6">
+                            {engineeringCategories.map(category => (
+                                <div key={category.name} className={`flex items-center gap-2 p-1 rounded-md hover:bg-muted cursor-pointer ${activeSubCategory === category.name ? 'bg-muted' : ''}`} onClick={() => setActiveSubCategory(category.name)}>
+                                    <Folder className="h-5 w-5 text-yellow-500 fill-yellow-500/20" />
+                                    <span className="text-sm">{category.name}</span>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </ScrollArea>
+        </aside>
+        
+        <main className="flex-1 flex flex-col p-4">
+            <div className="flex justify-end items-center mb-4">
+                <div className="flex items-center space-x-2">
+                    <Switch id="horizontal-labels" />
+                    <Label htmlFor="horizontal-labels">Horizontal symbol labels</Label>
+                </div>
             </div>
-          </RadioGroup>
-        </div>
-      </aside>
-      <main className="flex-1 flex flex-col">
-        <header className="p-4 border-b flex items-center justify-between">
-          <h1 className="text-xl font-semibold">Symbol Factory</h1>
-          <div className="flex items-center gap-4">
-            <div>
-              <Button 
-                variant={viewMode === 'small' ? 'secondary' : 'ghost'} 
-                size="sm" 
-                onClick={() => setViewMode('small')}
-              >
-                small
-              </Button>
-              <span className="text-muted-foreground mx-1">/</span>
-              <Button 
-                variant={viewMode === 'large' ? 'secondary' : 'ghost'} 
-                size="sm" 
-                onClick={() => setViewMode('large')}
-              >
-                large
-              </Button>
-            </div>
-            <div className="relative">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input 
-                placeholder="Search..." 
-                className="pl-8 w-48"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-          </div>
-        </header>
-        <ScrollArea className="flex-1">
-          <div className={`p-4 grid gap-4 ${viewMode === 'large' ? 'grid-cols-4 md:grid-cols-6 lg:grid-cols-8' : 'grid-cols-8 md:grid-cols-10 lg:grid-cols-12'}`}>
-            {filteredSymbols.map((symbol) => (
-              <Card
-                key={symbol.id}
-                onClick={() => setSelectedSymbol(symbol)}
-                className={`cursor-pointer hover:border-primary ${selectedSymbol.id === symbol.id ? 'border-primary' : ''}`}
-              >
-                <CardContent className="p-2 flex items-center justify-center">
-                  <Image
-                    src={symbol.imageUrl}
-                    alt={symbol.name}
-                    width={viewMode === 'large' ? 80 : 50}
-                    height={viewMode === 'large' ? 80 : 50}
-                    className="object-contain aspect-square"
-                  />
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </ScrollArea>
-      </main>
+            <ScrollArea className="flex-1">
+                <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+                    {homeAutomationSymbols.map((symbol) => (
+                    <Card key={symbol.name} className="cursor-pointer hover:border-primary flex flex-col items-center justify-center p-2">
+                        <Image
+                            src={symbol.imageUrl}
+                            alt={symbol.name}
+                            width={60}
+                            height={60}
+                            className="object-contain aspect-square"
+                        />
+                        <p className="text-xs text-center mt-1">{symbol.name}</p>
+                    </Card>
+                    ))}
+                </div>
+            </ScrollArea>
+        </main>
+      </div>
+
+      <footer className="flex justify-end items-center p-4 border-t bg-muted/50 gap-2">
+        <Button variant="outline">Add Library</Button>
+        <Button>OK</Button>
+        <Button variant="secondary">Close</Button>
+      </footer>
     </div>
   );
 }
