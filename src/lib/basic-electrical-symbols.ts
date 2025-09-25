@@ -12,7 +12,14 @@ export type SymbolSubCategory = {
 export const basicElectricalCategories: SymbolSubCategory[] = [
   {
     name: 'Communication',
-    symbols: [],
+    symbols: [
+      { name: 'Antenna', imageUrl: 'https://picsum.photos/seed/comm-antenna/100/100' },
+      { name: 'Coaxial Jack', imageUrl: 'https://picsum.photos/seed/comm-coax/100/100' },
+      { name: 'Ethernet Jack', imageUrl: 'https://picsum.photos/seed/comm-ethernet/100/100' },
+      { name: 'Telephone Jack', imageUrl: 'https://picsum.photos/seed/comm-phone/100/100' },
+      { name: 'Speaker', imageUrl: 'https://picsum.photos/seed/comm-speaker/100/100' },
+      { name: 'Microphone', imageUrl: 'https://picsum.photos/seed/comm-mic/100/100' },
+    ],
   },
   {
     name: 'Control',
