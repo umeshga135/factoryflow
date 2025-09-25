@@ -9,6 +9,7 @@ export function Canvas() {
   const { state, dispatch } = useVisionBoard();
   const canvasRef = useRef<HTMLDivElement>(null);
   const [draggingSymbol, setDraggingSymbol] = useState<{ id: string; offsetX: number; offsetY: number } | null>(null);
+  const [resizingSymbol, setResizingSymbol] = useState<{ id: string, handle: string, startX: number, startY: number, startWidth: number, startHeight: number, startSymX: number, startSymY: number } | null>(null);
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
@@ -27,7 +28,7 @@ export function Canvas() {
   };
 
   const handleMouseDownOnSymbol = (e: React.MouseEvent, symbolId: string) => {
-    if (state.activeTool !== 'select') return;
+    if (state.activeTool !== 'select' || e.button !== 0) return;
     e.stopPropagation(); // Prevent canvas click from firing
     const symbol = state.symbols.find(s => s.id === symbolId);
     if (!symbol) return;
@@ -36,24 +37,71 @@ export function Canvas() {
     setDraggingSymbol({ id: symbolId, offsetX, offsetY });
   };
   
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!draggingSymbol || !canvasRef.current) return;
-    const rect = canvasRef.current.getBoundingClientRect();
-    let x = e.clientX - rect.left - draggingSymbol.offsetX;
-    let y = e.clientY - rect.top - draggingSymbol.offsetY;
-    
-    // Constrain to canvas boundaries
-    const symbol = state.symbols.find(s=>s.id === draggingSymbol.id);
+  const handleResizeStart = (e: React.MouseEvent, id: string, handle: string) => {
+    if (e.button !== 0) return;
+    e.stopPropagation();
+    const symbol = state.symbols.find(s => s.id === id);
     if (!symbol) return;
-    
-    x = Math.max(0, Math.min(x, rect.width - symbol.width));
-    y = Math.max(0, Math.min(y, rect.height - symbol.height));
+    setResizingSymbol({
+      id,
+      handle,
+      startX: e.clientX,
+      startY: e.clientY,
+      startWidth: symbol.width,
+      startHeight: symbol.height,
+      startSymX: symbol.x,
+      startSymY: symbol.y,
+    });
+  };
 
-    dispatch({ type: 'UPDATE_SYMBOL_POSITION', payload: { id: draggingSymbol.id, x, y } });
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!canvasRef.current) return;
+    const rect = canvasRef.current.getBoundingClientRect();
+
+    if (resizingSymbol) {
+        const { id, handle, startX, startY, startWidth, startHeight, startSymX, startSymY } = resizingSymbol;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        let newWidth = startWidth;
+        let newHeight = startHeight;
+        let newX = startSymX;
+        let newY = startSymY;
+
+        if (handle.includes('right')) {
+            newWidth = Math.max(20, startWidth + dx);
+        }
+        if (handle.includes('left')) {
+            newWidth = Math.max(20, startWidth - dx);
+            newX = startSymX + dx;
+        }
+        if (handle.includes('bottom')) {
+            newHeight = Math.max(20, startHeight + dy);
+        }
+        if (handle.includes('top')) {
+            newHeight = Math.max(20, startHeight - dy);
+            newY = startSymY + dy;
+        }
+
+        dispatch({ type: 'RESIZE_SYMBOL', payload: { id, width: newWidth, height: newHeight, x: newX, y: newY } });
+
+    } else if (draggingSymbol) {
+        let x = e.clientX - rect.left - draggingSymbol.offsetX;
+        let y = e.clientY - rect.top - draggingSymbol.offsetY;
+        
+        const symbol = state.symbols.find(s=>s.id === draggingSymbol.id);
+        if (!symbol) return;
+        
+        x = Math.max(0, Math.min(x, rect.width - symbol.width));
+        y = Math.max(0, Math.min(y, rect.height - symbol.height));
+
+        dispatch({ type: 'UPDATE_SYMBOL_POSITION', payload: { id: draggingSymbol.id, x, y } });
+    }
   };
 
   const handleMouseUp = () => {
     setDraggingSymbol(null);
+    setResizingSymbol(null);
   };
   
   const handleCanvasClick = (e: React.MouseEvent) => {
@@ -127,6 +175,7 @@ export function Canvas() {
               key={symbol.id}
               symbol={symbol}
               onMouseDown={handleMouseDownOnSymbol}
+              onResizeStart={handleResizeStart}
               />
           ))}
         </div>

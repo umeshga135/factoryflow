@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
@@ -17,7 +16,8 @@ type Action =
   | { type: 'SELECT_SYMBOL'; payload: { id: string | null } }
   | { type: 'UPDATE_SYMBOL_DATA'; payload: { id: string; data: { [key: string]: any } } }
   | { type: 'ADD_CONNECTOR'; payload: { from: string; to: string } }
-  | { type: 'SET_ACTIVE_TOOL'; payload: 'select' | 'connect' };
+  | { type: 'SET_ACTIVE_TOOL'; payload: 'select' | 'connect' }
+  | { type: 'RESIZE_SYMBOL'; payload: { id: string, width: number, height: number, x: number, y: number } };
 
 const initialState: VisionBoardState = {
   symbols: [],
@@ -46,6 +46,13 @@ function visionBoardReducer(state: VisionBoardState, action: Action): VisionBoar
           s.id === action.payload.id ? { ...s, x: action.payload.x, y: action.payload.y } : s
         ),
       };
+    case 'RESIZE_SYMBOL':
+        return {
+            ...state,
+            symbols: state.symbols.map(s =>
+            s.id === action.payload.id ? { ...s, width: action.payload.width, height: action.payload.height, x: action.payload.x, y: action.payload.y } : s
+            ),
+        };
     case 'SELECT_SYMBOL':
       return { ...state, selectedSymbolId: action.payload.id };
     case 'UPDATE_SYMBOL_DATA':
