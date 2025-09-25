@@ -1,19 +1,20 @@
 
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import { Star } from 'lucide-react';
 import { symbols } from '@/lib/symbols-data';
 
-export function SymbolViewer() {
-  // This would be driven by state from the palette
-  const selectedCategory = '3-D Pushbuttons Etc'; 
+interface SymbolViewerProps {
+  selectedCategory: string | null;
+}
 
+export function SymbolViewer({ selectedCategory }: SymbolViewerProps) {
   const filteredSymbols = symbols.filter(symbol => {
+    if (!selectedCategory) return true;
     return symbol.category === selectedCategory;
   });
 

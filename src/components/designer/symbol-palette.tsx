@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -14,9 +13,12 @@ import {
 import { Search, ListFilter } from 'lucide-react';
 import { symbolCategories } from '@/lib/symbols-data';
 
-export function SymbolPalette() {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+interface SymbolPaletteProps {
+  selectedCategory: string | null;
+  setSelectedCategory: (category: string | null) => void;
+}
 
+export function SymbolPalette({ selectedCategory, setSelectedCategory }: SymbolPaletteProps) {
   return (
     <div className="p-2 flex flex-col h-full border-t">
       <h3 className="text-sm font-semibold p-2">Symbol Palette</h3>
