@@ -2,6 +2,9 @@
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
+import { areaWorkcenters as mockWorkcenters } from '../lib/areas-data';
+import type { Area, AreaWorkcenter } from '../lib/types';
+
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -17,6 +20,13 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+const areas: Area[] = [
+    { id: 'CookieDemo', name: 'CookieDemo' }
+];
+
+const workcenters: Omit<AreaWorkcenter, 'id' | 'areaId'>[] = mockWorkcenters;
+
 
 async function seedDatabase() {
   console.log('Starting to seed database...');
@@ -66,11 +76,40 @@ async function seedDatabase() {
   });
   console.log('Alerts prepared for batch.');
 
+  // Seed Areas
+  const areasCol = collection(db, 'areas');
+  areas.forEach(area => {
+    const docRef = doc(areasCol, area.id);
+    batch.set(docRef, area);
+  });
+  console.log('Areas prepared for batch.');
+
+  // Seed Workcenters
+  const workcentersCol = collection(db, 'workcenters');
+  workcenters.forEach(workcenter => {
+      const { workcenterCode, ...rest } = workcenter;
+      const docRef = doc(workcentersCol, workcenterCode);
+      const dataToSet = {
+          ...rest,
+          areaId: 'CookieDemo', // Hard-coded for this example
+          workcenterCode,
+          timeLoaded: new Date(workcenter.timeLoaded),
+          calcCompleteTime: new Date(workcenter.calcCompleteTime)
+      };
+      batch.set(docRef, dataToSet);
+  });
+  console.log('Workcenters prepared for batch.');
+
+
   try {
     await batch.commit();
     console.log('Database seeded successfully!');
   } catch (error) {
     console.error("Error seeding database: ", error);
+  } finally {
+    // In a script, you might want to explicitly exit the process
+    // For a simple script like this, it will exit automatically when done.
+    // In a Node.js environment, you might use: process.exit(0);
   }
 }
 

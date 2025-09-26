@@ -1,10 +1,4 @@
 
-
-
-
-
-
-
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -51,6 +45,7 @@ export interface Plant {
 export interface Region {
   id: string;
   name: string;
+  regionId?: string;
 }
 
 export interface Alert {
@@ -306,7 +301,14 @@ export type VisionBoardConnector = {
     to: string;
 };
 
+export interface Area {
+    id: string;
+    name: string;
+}
+
 export interface AreaWorkcenter {
+    id: string;
+    areaId: string;
     workcenter: string;
     workcenterCode: string;
     partNumber: string;
@@ -320,10 +322,11 @@ export interface AreaWorkcenter {
     goodPercent: number;
     machineDowntime: number;
     currentShift: string;
-    timeLoaded: string;
-    calcCompleteTime: string;
+    timeLoaded: { seconds: number, nanoseconds: number } | Date;
+    calcCompleteTime: { seconds: number, nanoseconds: number } | Date;
     status: string;
 }
+
 
 export interface WorkcenterData {
     oeeDay: number;

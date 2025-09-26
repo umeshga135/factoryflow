@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Table,
   TableBody,
@@ -12,14 +12,68 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Trash2, PlusSquare, Settings2 } from 'lucide-react';
+import { Trash2, PlusSquare, Settings2, Loader2 } from 'lucide-react';
 import Link from 'next/link';
-import { areaWorkcenters } from '@/lib/areas-data';
-import type { AreaWorkcenter } from '@/lib/types';
 import { format } from 'date-fns';
+import { firestore } from '@/lib/firebase';
+import { collection, onSnapshot, query, where } from 'firebase/firestore';
+import type { Area, AreaWorkcenter } from '@/lib/types';
+import { Timestamp } from 'firebase/firestore';
 
 export default function AreasPage() {
-  const [activeTab, setActiveTab] = useState('CookieDemo');
+  const [areas, setAreas] = useState<Area[]>([]);
+  const [workcenters, setWorkcenters] = useState<AreaWorkcenter[]>([]);
+  const [activeTab, setActiveTab] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const q = query(collection(firestore, 'areas'));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const areasData: Area[] = [];
+      querySnapshot.forEach((doc) => {
+        areasData.push({ id: doc.id, ...doc.data() } as Area);
+      });
+      setAreas(areasData);
+      if (areasData.length > 0 && !activeTab) {
+        setActiveTab(areasData[0].id);
+      }
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (!activeTab) return;
+
+    setLoading(true);
+    const q = query(collection(firestore, 'workcenters'), where('areaId', '==', activeTab));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const workcentersData: AreaWorkcenter[] = [];
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+        // Convert Firestore Timestamps to JS Date objects
+        if (data.timeLoaded && data.timeLoaded.seconds) {
+            data.timeLoaded = new Timestamp(data.timeLoaded.seconds, data.timeLoaded.nanoseconds).toDate();
+        }
+        if (data.calcCompleteTime && data.calcCompleteTime.seconds) {
+            data.calcCompleteTime = new Timestamp(data.calcCompleteTime.seconds, data.calcCompleteTime.nanoseconds).toDate();
+        }
+        workcentersData.push({ id: doc.id, ...data } as AreaWorkcenter);
+      });
+      setWorkcenters(workcentersData);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [activeTab]);
+  
+  if (loading && areas.length === 0) {
+      return (
+          <div className="flex items-center justify-center h-full">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <span className="ml-2">Loading...</span>
+          </div>
+      )
+  }
 
   return (
     <div className="space-y-4">
@@ -27,12 +81,15 @@ export default function AreasPage() {
       
       <div className="flex border-b">
         <div className="flex items-center gap-4">
-            <button 
-                onClick={() => setActiveTab('CookieDemo')}
-                className={`py-2 px-4 text-sm font-medium ${activeTab === 'CookieDemo' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground'}`}
-            >
-                CookieDemo
-            </button>
+            {areas.map(area => (
+                 <button 
+                    key={area.id}
+                    onClick={() => setActiveTab(area.id)}
+                    className={`py-2 px-4 text-sm font-medium ${activeTab === area.id ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground'}`}
+                >
+                    {area.name}
+                </button>
+            ))}
             <Button variant="ghost" size="sm">
                 <PlusSquare className="mr-2 h-4 w-4"/>
                 New Area
@@ -72,34 +129,42 @@ export default function AreasPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {areaWorkcenters.map((wc) => (
-                <TableRow key={wc.workcenterCode}>
-                  <TableCell>
-                    <Link href={`/areas/CookieDemo/${wc.workcenter.toLowerCase()}`} className="text-primary underline font-medium">
-                      {wc.workcenter}
-                    </Link>
-                  </TableCell>
-                  <TableCell>{wc.workcenterCode}</TableCell>
-                  <TableCell>{wc.partNumber}</TableCell>
-                  <TableCell>{wc.jobNo}</TableCell>
-                  <TableCell>{wc.jobQty}</TableCell>
-                  <TableCell>{wc.targetPcHr}</TableCell>
-                  <TableCell>{wc.produced}</TableCell>
-                  <TableCell>{wc.target}</TableCell>
-                  <TableCell>{wc.oee.toFixed(2)}</TableCell>
-                  <TableCell>{wc.scrapPcs}</TableCell>
-                  <TableCell>{wc.goodPercent.toFixed(2)}</TableCell>
-                  <TableCell>{wc.machineDowntime.toFixed(2)}</TableCell>
-                  <TableCell>{wc.currentShift}</TableCell>
-                  <TableCell>{format(new Date(wc.timeLoaded), 'MM/dd HH:mm')}</TableCell>
-                  <TableCell>{format(new Date(wc.calcCompleteTime), 'M/d/yy HH:mm')}</TableCell>
-                  <TableCell>
-                    <Badge className="bg-green-200 text-green-800 hover:bg-green-300">
-                      {wc.status}
-                    </Badge>
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={16} className="text-center h-48">
+                    <Loader2 className="h-6 w-6 animate-spin mx-auto text-primary" />
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                workcenters.map((wc) => (
+                  <TableRow key={wc.id}>
+                    <TableCell>
+                      <Link href={`/areas/${activeTab}/${wc.workcenter.toLowerCase()}`} className="text-primary underline font-medium">
+                        {wc.workcenter}
+                      </Link>
+                    </TableCell>
+                    <TableCell>{wc.workcenterCode}</TableCell>
+                    <TableCell>{wc.partNumber}</TableCell>
+                    <TableCell>{wc.jobNo}</TableCell>
+                    <TableCell>{wc.jobQty}</TableCell>
+                    <TableCell>{wc.targetPcHr}</TableCell>
+                    <TableCell>{wc.produced}</TableCell>
+                    <TableCell>{wc.target}</TableCell>
+                    <TableCell>{wc.oee.toFixed(2)}</TableCell>
+                    <TableCell>{wc.scrapPcs}</TableCell>
+                    <TableCell>{wc.goodPercent.toFixed(2)}</TableCell>
+                    <TableCell>{wc.machineDowntime.toFixed(2)}</TableCell>
+                    <TableCell>{wc.currentShift}</TableCell>
+                    <TableCell>{format(new Date(wc.timeLoaded as Date), 'MM/dd HH:mm')}</TableCell>
+                    <TableCell>{format(new Date(wc.calcCompleteTime as Date), 'M/d/yy HH:mm')}</TableCell>
+                    <TableCell>
+                      <Badge className="bg-green-200 text-green-800 hover:bg-green-300">
+                        {wc.status}
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </div>
