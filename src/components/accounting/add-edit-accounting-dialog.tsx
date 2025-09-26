@@ -40,7 +40,7 @@ const formSchema = z.object({
   status: z.enum(['Paid', 'Pending', 'Overdue']),
 });
 
-interface AddEditInvoiceDialogProps {
+interface AddEditAccountingDialogProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
   onSave: (invoice: Omit<Invoice, 'id'>) => void;
@@ -48,7 +48,7 @@ interface AddEditInvoiceDialogProps {
   type: 'payable' | 'receivable';
 }
 
-export function AddEditInvoiceDialog({ isOpen, setIsOpen, onSave, invoice, type }: AddEditInvoiceDialogProps) {
+export function AddEditAccountingDialog({ isOpen, setIsOpen, onSave, invoice, type }: AddEditAccountingDialogProps) {
   const { toast } = useToast();
   
   const form = useForm<z.infer<typeof formSchema>>({
