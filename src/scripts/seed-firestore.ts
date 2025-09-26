@@ -1,6 +1,6 @@
 
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, writeBatch } from 'firebase/firestore';
+import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
 
 // Your web app's Firebase configuration
@@ -26,16 +26,16 @@ async function seedDatabase() {
   // Seed Regions
   const regionsCol = collection(db, 'regions');
   regions.forEach(region => {
-    const docRef = collection(regionsCol, region.id);
-    // batch.set(docRef, region); // This is incorrect, should be doc()
+    const docRef = doc(regionsCol, region.id);
+    batch.set(docRef, region);
   });
   console.log('Regions prepared for batch.');
 
   // Seed Plants
   const plantsCol = collection(db, 'plants');
   plants.forEach(plant => {
-    const docRef = collection(plantsCol, plant.id);
-    // batch.set(docRef, plant); // This is incorrect, should be doc()
+    const docRef = doc(plantsCol, plant.id);
+    batch.set(docRef, plant);
   });
   console.log('Plants prepared for batch.');
 
@@ -48,8 +48,8 @@ async function seedDatabase() {
         ...machine,
         // Convert dates in sensors to Timestamps if needed, but they are strings in mock data
     };
-    const docRef = collection(machinesCol, machine.id);
-    // batch.set(docRef, machineData); // This is incorrect, should be doc()
+    const docRef = doc(machinesCol, machine.id);
+    batch.set(docRef, machineData);
   });
   console.log('Machines prepared for batch.');
   
@@ -61,18 +61,14 @@ async function seedDatabase() {
         ...alert,
         timestamp: alert.timestamp
     };
-    const docRef = collection(alertsCol, alert.id);
-    // batch.set(docRef, alertData); // This is incorrect, should be doc()
+    const docRef = doc(alertsCol, alert.id);
+    batch.set(docRef, alertData);
   });
   console.log('Alerts prepared for batch.');
 
   try {
-    // This script is for demonstration. The batch write is commented out 
-    // to prevent accidental writes during development.
-    // To execute, you would uncomment the batch.set() lines and the commit line.
-    // await batch.commit();
-    console.log('Database seeding prepared. Uncomment batch operations in script to execute.');
-    console.log('To run this script use: `npx tsx src/scripts/seed-firestore.ts`');
+    await batch.commit();
+    console.log('Database seeded successfully!');
   } catch (error) {
     console.error("Error seeding database: ", error);
   }
