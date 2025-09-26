@@ -112,3 +112,5 @@ export function SelectVariableDialog({ isOpen, setIsOpen, onSelect }: SelectVari
     </Dialog>
   );
 }
+
+    

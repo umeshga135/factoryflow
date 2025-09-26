@@ -114,3 +114,5 @@ export function AddWidgetDialog({ isOpen, setIsOpen, onAddWidget }: AddWidgetDia
     </>
   );
 }
+
+    

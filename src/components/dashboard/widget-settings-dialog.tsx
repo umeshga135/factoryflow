@@ -255,3 +255,5 @@ export function WidgetSettingsDialog({ isOpen, setIsOpen, widget, onSave }: Widg
     </>
   );
 }
+
+    
