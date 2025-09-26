@@ -21,7 +21,7 @@ import {
     ArrowRight,
     ArrowLeftRight,
     Monitor,
-    MailLock,
+    Shield,
     UserSearch,
     Newspaper
 } from 'lucide-react';
@@ -37,7 +37,7 @@ const menuItems = [
     { title: 'Allocations', icon: ArrowLeftRight, description: "Manage allocations", href: '#' },
     { title: 'Accounting Reports', icon: FileText, description: "View accounting reports", href: '#' },
     { title: 'xPCN Accounting Functions', icon: Monitor, description: "xPCN specific functions", href: '#' },
-    { title: 'Administration', icon: MailLock, description: "Administer accounting settings", href: '#' },
+    { title: 'Administration', icon: Shield, description: "Administer accounting settings", href: '#' },
     { title: 'Costing Menu', icon: Building, description: "Manage product costing", href: '#' },
     { title: 'Fixed Asset Management', icon: Landmark, description: "Track fixed assets", href: '#' },
     { title: 'Settlement Process', icon: UserSearch, description: "Metals, Alloys, Hides", href: '#' },
