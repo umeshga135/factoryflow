@@ -13,6 +13,9 @@ import { RealtimeStatusTimeline } from "@/components/areas/RealtimeStatusTimelin
 import { mixerWorkcenterData } from "@/lib/workcenter-data";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Home } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Whiteboard } from "@/components/areas/Whiteboard";
+import { whiteboardData } from "@/lib/whiteboard-data";
 
 export default function WorkcenterPage({ params }: { params: { areaId: string, workcenterId: string } }) {
     const data = mixerWorkcenterData;
@@ -34,24 +37,39 @@ export default function WorkcenterPage({ params }: { params: { areaId: string, w
                     </BreadcrumbItem>
                 </BreadcrumbList>
             </Breadcrumb>
-            <h1 className="text-2xl font-bold">Operation</h1>
             
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div className="lg:col-span-3 space-y-4">
-                    <OeeChart value={data.oeeDay} />
-                    <TargetVsActual data={data.targetVsActual} />
+            <Tabs defaultValue="graph">
+                <div className="flex items-center justify-between">
+                    <h1 className="text-2xl font-bold">Operation</h1>
+                    <TabsList>
+                        <TabsTrigger value="graph">Graph</TabsTrigger>
+                        <TabsTrigger value="whiteboard">Whiteboard</TabsTrigger>
+                    </TabsList>
                 </div>
-                <div className="lg:col-span-3">
-                    <OperationActions status={data.workcenterStatus} />
-                </div>
-                <div className="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <PartsPerHourChart data={data.partsPerHour} />
-                    <PartsPerDayChart data={data.partsPerDay} />
-                    <CurrentSetup data={data.currentSetup} />
-                    <OeeDetails data={data.oeeDetails} />
-                </div>
-            </div>
-            <RealtimeStatusTimeline data={data.realtimeStatusTimeline} />
+
+                <TabsContent value="graph">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+                        <div className="lg:col-span-3 space-y-4">
+                            <OeeChart value={data.oeeDay} />
+                            <TargetVsActual data={data.targetVsActual} />
+                        </div>
+                        <div className="lg:col-span-3">
+                            <OperationActions status={data.workcenterStatus} />
+                        </div>
+                        <div className="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <PartsPerHourChart data={data.partsPerHour} />
+                            <PartsPerDayChart data={data.partsPerDay} />
+                            <CurrentSetup data={data.currentSetup} />
+                            <OeeDetails data={data.oeeDetails} />
+                        </div>
+                    </div>
+                    <RealtimeStatusTimeline data={data.realtimeStatusTimeline} />
+                </TabsContent>
+
+                <TabsContent value="whiteboard">
+                    <Whiteboard data={whiteboardData} />
+                </TabsContent>
+            </Tabs>
         </div>
     );
 }

@@ -4,6 +4,7 @@
 
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -354,4 +355,25 @@ export interface WorkcenterData {
         production: number;
         setup: number;
     }[];
+}
+
+export interface HourlyProduction {
+  hour: {
+    hour: number;
+    plan: number;
+    actual: number;
+  };
+  cumulative: {
+    plan: number;
+    actual: number;
+  };
+  downMins: number;
+  scrap: number;
+}
+
+export interface WhiteboardData {
+  jobNo: string;
+  partNumber: string;
+  status: string;
+  hourlyProduction: HourlyProduction[];
 }
