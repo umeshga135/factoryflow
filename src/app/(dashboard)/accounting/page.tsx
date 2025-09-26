@@ -18,17 +18,31 @@ import {
     Building,
     FilePieChart,
     Banknote,
-    ArrowRight
+    ArrowRight,
+    ArrowLeftRight,
+    Monitor,
+    MailLock,
+    UserSearch,
+    Newspaper
 } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
     { title: 'General Ledger', icon: BookText, description: "Core accounting records", href: '#' },
-    { title: 'Accounts Payable', icon: DollarSign, description: "Manage supplier invoices", href: '/accounting/payable' },
-    { title: 'Accounts Receivable', icon: Landmark, description: "Manage customer invoices", href: '/accounting/receivable' },
+    { title: 'Accounts Payable', icon: Receipt, description: "Manage supplier invoices", href: '/accounting/payable' },
+    { title: 'Accounts Receivable', icon: DollarSign, description: "Manage customer invoices", href: '/accounting/receivable' },
     { title: 'Cash Management', icon: Banknote, description: "Manage bank accounts", href: '#' },
     { title: 'Financial Reports', icon: FilePieChart, description: "Generate financial statements", href: '#' },
     { title: 'Budgets', icon: TrendingUp, description: "Track budgets and spending", href: '#' },
+    { title: 'Allocations', icon: ArrowLeftRight, description: "Manage allocations", href: '#' },
+    { title: 'Accounting Reports', icon: FileText, description: "View accounting reports", href: '#' },
+    { title: 'xPCN Accounting Functions', icon: Monitor, description: "xPCN specific functions", href: '#' },
+    { title: 'Administration', icon: MailLock, description: "Administer accounting settings", href: '#' },
+    { title: 'Costing Menu', icon: Building, description: "Manage product costing", href: '#' },
+    { title: 'Fixed Asset Management', icon: Landmark, description: "Track fixed assets", href: '#' },
+    { title: 'Settlement Process', icon: UserSearch, description: "Metals, Alloys, Hides", href: '#' },
+    { title: 'Accounting Jobs Menu', icon: Newspaper, description: "Project Accounting", href: '#' },
+    { title: 'Plex Community', icon: Users, description: "Access the Plex Community", href: '#' },
 ];
 
 export default function AccountingPage() {
