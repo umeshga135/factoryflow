@@ -3,8 +3,13 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 
 export function OperationActions({ status }: { status: string }) {
+    const params = useParams();
+    const { areaId, workcenterId } = params;
+
     return (
         <div className="space-y-4">
             <Card>
@@ -12,7 +17,9 @@ export function OperationActions({ status }: { status: string }) {
                     <CardTitle className="text-base">Workcenter Status</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                    <Button variant="outline" size="sm">Change Status</Button>
+                    <Link href={`/areas/${areaId}/${workcenterId}/change-status`}>
+                        <Button variant="outline" size="sm" className="w-full">Change Status</Button>
+                    </Link>
                     <div className="bg-green-200 text-green-900 font-semibold p-2 rounded-md text-center">{status}</div>
                     <p className="text-xs text-muted-foreground">Last Status: Production</p>
                     <p className="text-xs text-muted-foreground">Response:</p>
