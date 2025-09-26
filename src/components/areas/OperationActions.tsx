@@ -5,13 +5,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useState } from "react";
+import { RecordScrapDialog } from "./RecordScrapDialog";
 
 export function OperationActions({ status }: { status: string }) {
     const params = useParams();
     const { areaId, workcenterId } = params;
+    const [isScrapDialogOpen, setIsScrapDialogOpen] = useState(false);
 
     return (
         <div className="space-y-4">
+            <RecordScrapDialog isOpen={isScrapDialogOpen} setIsOpen={setIsScrapDialogOpen} />
             <Card>
                 <CardHeader>
                     <CardTitle className="text-base">Workcenter Status</CardTitle>
@@ -39,7 +43,7 @@ export function OperationActions({ status }: { status: string }) {
                     <CardTitle className="text-base">Scrap A Part</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Button>Record Scrap</Button>
+                    <Button onClick={() => setIsScrapDialogOpen(true)}>Record Scrap</Button>
                 </CardContent>
             </Card>
         </div>
