@@ -3,6 +3,7 @@
 
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -321,4 +322,36 @@ export interface AreaWorkcenter {
     timeLoaded: string;
     calcCompleteTime: string;
     status: string;
+}
+
+export interface WorkcenterData {
+    oeeDay: number;
+    targetVsActual: {
+        change: number;
+        target: number;
+        actual: number;
+    };
+    workcenterStatus: string;
+    partsPerHour: { hour: number; produced: number; target: number }[];
+    partsPerDay: { date: string; value: number; target: number }[];
+    currentSetup: {
+        partNumber: string;
+        operation: string;
+        targetRate: string;
+        pcsProduced: number;
+        pcsScrapped: number;
+    };
+    oeeDetails: {
+        availability: { actual: string; target: string };
+        quality: { actual: string; target: string };
+        performance: { actual: string; target: string };
+        avgCycleTime: { actual: string; target: string };
+    };
+    realtimeStatusTimeline: {
+        time: number;
+        downtime: number;
+        slow: number;
+        production: number;
+        setup: number;
+    }[];
 }

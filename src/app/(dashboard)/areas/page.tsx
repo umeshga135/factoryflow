@@ -75,7 +75,7 @@ export default function AreasPage() {
               {areaWorkcenters.map((wc) => (
                 <TableRow key={wc.workcenterCode}>
                   <TableCell>
-                    <Link href="#" className="text-primary underline font-medium">
+                    <Link href={`/areas/CookieDemo/${wc.workcenter.toLowerCase()}`} className="text-primary underline font-medium">
                       {wc.workcenter}
                     </Link>
                   </TableCell>

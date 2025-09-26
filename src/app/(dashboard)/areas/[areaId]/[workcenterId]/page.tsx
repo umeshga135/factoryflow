@@ -1,0 +1,57 @@
+
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { OeeChart } from "@/components/areas/OeeChart";
+import { OperationActions } from "@/components/areas/OperationActions";
+import { PartsPerHourChart } from "@/components/areas/PartsPerHourChart";
+import { PartsPerDayChart } from "@/components/areas/PartsPerDayChart";
+import { TargetVsActual } from "@/components/areas/TargetVsActual";
+import { CurrentSetup } from "@/components/areas/CurrentSetup";
+import { OeeDetails } from "@/components/areas/OeeDetails";
+import { RealtimeStatusTimeline } from "@/components/areas/RealtimeStatusTimeline";
+import { mixerWorkcenterData } from "@/lib/workcenter-data";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { Home } from "lucide-react";
+
+export default function WorkcenterPage({ params }: { params: { areaId: string, workcenterId: string } }) {
+    const data = mixerWorkcenterData;
+
+    return (
+        <div className="space-y-4">
+            <Breadcrumb>
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink href="/dashboard"><Home className="h-4 w-4" /></BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink href="/areas">{decodeURIComponent(params.areaId)}</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <span className="font-medium text-foreground">{decodeURIComponent(params.workcenterId).toUpperCase()}</span>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </Breadcrumb>
+            <h1 className="text-2xl font-bold">Operation</h1>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div className="lg:col-span-3 space-y-4">
+                    <OeeChart value={data.oeeDay} />
+                    <TargetVsActual data={data.targetVsActual} />
+                </div>
+                <div className="lg:col-span-3">
+                    <OperationActions status={data.workcenterStatus} />
+                </div>
+                <div className="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <PartsPerHourChart data={data.partsPerHour} />
+                    <PartsPerDayChart data={data.partsPerDay} />
+                    <CurrentSetup data={data.currentSetup} />
+                    <OeeDetails data={data.oeeDetails} />
+                </div>
+            </div>
+            <RealtimeStatusTimeline data={data.realtimeStatusTimeline} />
+        </div>
+    );
+}
