@@ -28,7 +28,7 @@ import {
 import Link from 'next/link';
 
 const menuItems = [
-    { title: 'General Ledger', icon: BookText, description: "Core accounting records", href: '#' },
+    { title: 'General Ledger', icon: BookText, description: "Core accounting records", href: '/accounting/general-ledger' },
     { title: 'Accounts Payable', icon: Receipt, description: "Manage supplier invoices", href: '/accounting/payable' },
     { title: 'Accounts Receivable', icon: DollarSign, description: "Manage customer invoices", href: '/accounting/receivable' },
     { title: 'Cash Management', icon: Banknote, description: "Manage bank accounts", href: '#' },
