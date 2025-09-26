@@ -35,7 +35,7 @@ const menuItems = [
     { title: 'Financial Reports', icon: FilePieChart, description: "Generate financial statements", href: '#' },
     { title: 'Budgets', icon: TrendingUp, description: "Track budgets and spending", href: '#' },
     { title: 'Allocations', icon: ArrowLeftRight, description: "Manage allocations", href: '#' },
-    { title: 'Accounting Reports', icon: FileText, description: "View accounting reports", href: '#' },
+    { title: 'Accounting Reports', icon: FileText, description: "View accounting reports", href: '/accounting/accounting-reports' },
     { title: 'xPCN Accounting Functions', icon: Monitor, description: "xPCN specific functions", href: '#' },
     { title: 'Administration', icon: Shield, description: "Administer accounting settings", href: '#' },
     { title: 'Costing Menu', icon: Building, description: "Manage product costing", href: '#' },
