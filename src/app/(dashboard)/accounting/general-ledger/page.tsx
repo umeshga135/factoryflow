@@ -12,7 +12,7 @@ import { BookMarked, CalendarDays, BookCopy, Repeat, BarChart3, ArrowLeft } from
 import Link from 'next/link';
 
 const menuItems = [
-    { title: 'Journal Entries', icon: BookMarked, description: "Create and manage journal entries.", href: '#' },
+    { title: 'Journal Entries', icon: BookMarked, description: "Create and manage journal entries.", href: '/accounting/general-ledger/journal-entries' },
     { title: 'Account Activity by Period', icon: CalendarDays, description: "View account activity by period.", href: '#' },
     { title: 'Journal Entries - Vision Plex', icon: BookMarked, description: "Manage Vision Plex journal entries.", href: '#' },
     { title: 'Recurring Journal Entries', icon: Repeat, description: "Set up and manage recurring entries.", href: '#' },
