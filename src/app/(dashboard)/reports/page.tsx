@@ -10,8 +10,9 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, Clock } from 'lucide-react';
 import { CreateReportDialog } from '@/components/reports/create-report-dialog';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const reportCategories = [
   {
@@ -136,6 +137,23 @@ const reportCategories = [
   },
 ];
 
+const favoriteReports = [
+    'OEE Report',
+    'Scrap by Parts',
+    'Scrap by Parts Pareto',
+    'Scrap by Scrap Reasons Pareto',
+];
+
+const historyReports = [
+    'OEE Report',
+    'Launch Page',
+    'Scrap by Scrap Reasons Pareto',
+    'Reports',
+    'Scrap by Parts Pareto',
+    'Production and Scrap by Month',
+    'Production Summary By Operator',
+];
+
 export default function ReportsPage() {
   const [isCreateReportOpen, setIsCreateReportOpen] = useState(false);
   const router = useRouter();
@@ -161,31 +179,68 @@ export default function ReportsPage() {
         </Button>
       </div>
 
-      <Accordion type="single" collapsible className="w-full">
-        {reportCategories.map((category, index) => (
-          <AccordionItem value={`item-${index}`} key={category.title}>
-            <AccordionTrigger>
-              <div className="text-left">
-                <h3 className="font-semibold">{category.title}</h3>
-                <p className="text-sm text-muted-foreground font-normal">
-                  {category.description}
-                </p>
-              </div>
-            </AccordionTrigger>
-            <AccordionContent>
-              <div className="space-y-4 pl-4 border-l">
-                {category.reports.map((report) => (
-                  <div key={report.title} className="relative">
-                    <div className="absolute -left-[18px] top-2.5 h-1.5 w-1.5 rounded-full bg-primary"></div>
-                    <h4 className="font-medium">{report.title}</h4>
-                    <p className="text-muted-foreground">{report.description}</p>
-                  </div>
+      <div className="grid md:grid-cols-[300px_1fr] gap-8">
+        <div className="space-y-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-base font-semibold">FAVORITES</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-2">
+                        {favoriteReports.map(report => (
+                            <li key={report}>
+                                <Button variant="link" className="p-0 h-auto text-foreground font-normal">{report}</Button>
+                            </li>
+                        ))}
+                    </ul>
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle className="text-base font-semibold">HISTORY</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-2">
+                        {historyReports.map(report => (
+                            <li key={report}>
+                                <Button variant="link" className="p-0 h-auto text-foreground font-normal flex items-center gap-2">
+                                    <Clock className="h-4 w-4 text-cyan-500" />
+                                    {report}
+                                </Button>
+                            </li>
+                        ))}
+                    </ul>
+                </CardContent>
+            </Card>
+        </div>
+        <div>
+            <Accordion type="single" collapsible className="w-full">
+                {reportCategories.map((category, index) => (
+                <AccordionItem value={`item-${index}`} key={category.title}>
+                    <AccordionTrigger>
+                    <div className="text-left">
+                        <h3 className="font-semibold">{category.title}</h3>
+                        <p className="text-sm text-muted-foreground font-normal">
+                        {category.description}
+                        </p>
+                    </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                    <div className="space-y-4 pl-4 border-l">
+                        {category.reports.map((report) => (
+                        <div key={report.title} className="relative">
+                            <div className="absolute -left-[18px] top-2.5 h-1.5 w-1.5 rounded-full bg-primary"></div>
+                            <h4 className="font-medium">{report.title}</h4>
+                            <p className="text-muted-foreground">{report.description}</p>
+                        </div>
+                        ))}
+                    </div>
+                    </AccordionContent>
+                </AccordionItem>
                 ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+            </Accordion>
+        </div>
+      </div>
     </div>
   );
 }
