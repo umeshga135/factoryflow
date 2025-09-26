@@ -2,6 +2,7 @@
 
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -302,3 +303,22 @@ export type VisionBoardConnector = {
     from: string;
     to: string;
 };
+
+export interface AreaWorkcenter {
+    workcenter: string;
+    workcenterCode: string;
+    partNumber: string;
+    jobNo: string;
+    jobQty: number;
+    targetPcHr: number;
+    produced: number;
+    target: number;
+    oee: number;
+    scrapPcs: number;
+    goodPercent: number;
+    machineDowntime: number;
+    currentShift: string;
+    timeLoaded: string;
+    calcCompleteTime: string;
+    status: string;
+}

@@ -41,6 +41,7 @@ import {
   Shapes,
   Brush,
   Library,
+  Layout
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -49,6 +50,7 @@ const menuItems = [
   { href: '/designer', label: 'Designer', icon: Brush },
   { href: '/devices', label: 'Devices', icon: HardDrive },
   { href: '/machines', label: 'Machines', icon: Factory },
+  { href: '/areas', label: 'Areas', icon: Layout },
   { href: '/recipes', label: 'Recipes', icon: ClipboardList },
   { href: '/production-planning', label: 'Planning', icon: CalendarClock },
   { href: '/job-manager', label: 'Job Manager', icon: GanttChartSquare },
