@@ -88,9 +88,9 @@ export default function FirebaseDemoPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold">Firebase Database Demo</h1>
+        <h1 className="text-2xl font-bold">Firebase Demo</h1>
         <p className="text-muted-foreground">
-          Examples of basic operations for Realtime Database and Cloud Firestore.
+          Examples of basic operations for Realtime Database and Cloud Firestore. I've also included a script to seed your database with the application's mock data.
         </p>
       </div>
 
@@ -188,5 +188,3 @@ export default function FirebaseDemoPage() {
     </div>
   );
 }
-
-    

@@ -73,7 +73,7 @@ const menuItems = [
 
 const portalItems = [
     { href: '/employee-portal', label: 'Employee Portal', icon: User },
-    { href: ' /supplier-portal', label: 'Supplier Portal', icon: Briefcase },
+    { href: '/supplier-portal', label: 'Supplier Portal', icon: Briefcase },
     { href: '/customer-portal', label: 'Customer Portal', icon: Users },
 ]
 
