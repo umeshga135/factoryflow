@@ -151,7 +151,7 @@ export default function JournalEntriesPage() {
                     <TableBody>
                         {searchResults.map((entry, index) => (
                             <TableRow key={index}>
-                                <TableCell><Link href="#" className="text-primary underline">{entry.journalNo}</Link></TableCell>
+                                <TableCell><Link href={`/accounting/general-ledger/journal-entries/${entry.journalNo}`} className="text-primary underline">{entry.journalNo}</Link></TableCell>
                                 <TableCell>{entry.voucherNo}</TableCell>
                                 <TableCell>{entry.postDate}</TableCell>
                                 <TableCell>{entry.period}</TableCell>
