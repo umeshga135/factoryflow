@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -163,6 +162,11 @@ export default function ReportsPage() {
     router.push(`/reports/${reportId}?name=${encodeURIComponent(reportName)}`);
   };
 
+  const handleReportClick = (reportName: string) => {
+    const reportId = reportName.toLowerCase().replace(/\s+/g, '-');
+    router.push(`/reports/${reportId}?name=${encodeURIComponent(reportName)}`);
+  };
+
   return (
     <div className="space-y-8">
       <CreateReportDialog isOpen={isCreateReportOpen} setIsOpen={setIsCreateReportOpen} onReportCreated={handleReportCreated} />
@@ -189,7 +193,7 @@ export default function ReportsPage() {
                     <ul className="space-y-2">
                         {favoriteReports.map(report => (
                             <li key={report}>
-                                <Button variant="link" className="p-0 h-auto text-foreground font-normal">{report}</Button>
+                                <Button variant="link" className="p-0 h-auto text-foreground font-normal" onClick={() => handleReportClick(report)}>{report}</Button>
                             </li>
                         ))}
                     </ul>
@@ -203,7 +207,7 @@ export default function ReportsPage() {
                     <ul className="space-y-2">
                         {historyReports.map(report => (
                             <li key={report}>
-                                <Button variant="link" className="p-0 h-auto text-foreground font-normal flex items-center gap-2">
+                                <Button variant="link" className="p-0 h-auto text-foreground font-normal flex items-center gap-2" onClick={() => handleReportClick(report)}>
                                     <Clock className="h-4 w-4 text-cyan-500" />
                                     {report}
                                 </Button>

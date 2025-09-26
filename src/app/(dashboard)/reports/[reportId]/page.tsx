@@ -18,168 +18,162 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Pencil,
-  Save,
-  MoreVertical,
-  PlusCircle,
-  CalendarIcon,
-  Heading1,
+    Search,
+    ChevronDown,
+    Printer
 } from 'lucide-react';
-import { AddSectionDialog } from '@/components/reports/add-section-dialog';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
+import { DateRangePicker } from '@/components/shared/date-range-picker';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-type Section = {
-  type: 'header';
-  text: string;
-}
-
-function ReportBuilderContent() {
+function ReportContent() {
   const searchParams = useSearchParams();
   const reportName = searchParams.get('name') || 'New Report';
-  const [isAddSectionOpen, setIsAddSectionOpen] = useState(false);
-  const [sections, setSections] = useState<Section[]>([]);
-  const [addingSectionIndex, setAddingSectionIndex] = useState<number | null>(null);
 
-  const handleAddSectionClick = (index: number) => {
-    setAddingSectionIndex(index);
-    setIsAddSectionOpen(true);
-  };
-
-  const handleAddSection = (section: any) => {
-    if (section.type === 'header') {
-      const newSection = { type: 'header', text: section.text };
-      const newSections = [...sections];
-      if (addingSectionIndex !== null) {
-        newSections.splice(addingSectionIndex, 0, newSection);
-      } else {
-        newSections.push(newSection);
-      }
-      setSections(newSections);
-    }
-    setIsAddSectionOpen(false);
-    setAddingSectionIndex(null);
-  }
+  const LabeledInput = ({ label, id }: { label: string, id: string }) => (
+      <div className="space-y-1">
+          <Label htmlFor={id}>{label}</Label>
+          <div className="flex">
+              <Input id={id} />
+              <Button variant="outline" size="icon" className="ml-1">
+                  <Search className="h-4 w-4"/>
+              </Button>
+          </div>
+      </div>
+  )
 
   return (
-    <div className="flex flex-col h-full">
-      <AddSectionDialog isOpen={isAddSectionOpen} setIsOpen={setIsAddSectionOpen} onAddSection={handleAddSection} />
-      <div className="flex items-center justify-between p-4 border-b bg-background">
+    <div className="flex flex-col h-full space-y-4">
         <div className="flex items-center gap-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="text-xl font-bold p-2">
-                {reportName}
-                <ChevronDown className="h-5 w-5 ml-2" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>Switch Report</DropdownMenuItem>
-              <DropdownMenuItem>Manage Reports</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-              <Pencil className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon">
-              <Save className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon">
-              <MoreVertical className="h-5 w-5" />
-            </Button>
-          </div>
-        </div>
-        <div className="absolute top-4 right-4">
-            <Button size="icon" className="rounded-full h-12 w-12 bg-cyan-500 hover:bg-cyan-600" onClick={() => handleAddSectionClick(sections.length)}>
-                <PlusCircle className="h-6 w-6"/>
-            </Button>
-        </div>
-      </div>
-      <div className="flex items-center gap-4 p-4 border-b bg-muted/40">
-        <Button variant="ghost" size="icon">
-          <ChevronLeft className="h-5 w-5" />
-        </Button>
-        <Button variant="ghost" size="icon">
-          <ChevronRight className="h-5 w-5" />
-        </Button>
-        <Button variant="outline" className="flex items-center gap-2">
-          <CalendarIcon className="h-4 w-4" />
-          Today
-        </Button>
-        <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-muted-foreground">Aggregation</label>
-            <Select defaultValue="average">
-                <SelectTrigger className="w-[150px]">
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="average">Average</SelectItem>
-                    <SelectItem value="sum">Sum</SelectItem>
-                    <SelectItem value="min">Minimum</SelectItem>
-                    <SelectItem value="max">Maximum</SelectItem>
-                </SelectContent>
-            </Select>
-        </div>
-        <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-muted-foreground">Sample Period</label>
-            <Select defaultValue="1m">
-                <SelectTrigger className="w-[150px]">
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="1m">1 minute</SelectItem>
-                    <SelectItem value="5m">5 minutes</SelectItem>
-                    <SelectItem value="15m">15 minutes</SelectItem>
-                    <SelectItem value="1h">1 hour</SelectItem>
-                </SelectContent>
-            </Select>
-        </div>
-      </div>
-      <div className="flex-1 bg-gray-50 p-8">
-        {sections.length === 0 ? (
-            <div className="flex items-center justify-center h-full">
-                <Button variant="outline" className="text-muted-foreground border-dashed" onClick={() => handleAddSectionClick(0)}>
-                    <PlusCircle className="mr-2"/>
-                    Add Section
+             <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="text-xl font-bold p-2">
+                    {reportName}
+                    <ChevronDown className="h-5 w-5 ml-2" />
                 </Button>
-            </div>
-        ) : (
-            <div className="space-y-4">
-                <div className="group relative">
-                    <Button variant="outline" className="w-full text-muted-foreground border-dashed h-8 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleAddSectionClick(0)}>
-                        <PlusCircle className="mr-2 h-4 w-4"/> Add Section
-                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                <DropdownMenuItem>Switch Report</DropdownMenuItem>
+                <DropdownMenuItem>Manage Reports</DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        </div>
+
+        <Card>
+            <CardContent className="p-4 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="space-y-1">
+                        <Label>Date *</Label>
+                        <DateRangePicker />
+                    </div>
+                    <LabeledInput label="Workcenter Group" id="workcenter-group"/>
+                    <LabeledInput label="Workcenter" id="workcenter"/>
+                    <LabeledInput label="Building" id="building"/>
+                    <LabeledInput label="Workcenter Type" id="workcenter-type"/>
+                    <LabeledInput label="Department" id="department"/>
+                    <LabeledInput label="Part Status" id="part-status"/>
+                    <LabeledInput label="Shift" id="shift"/>
+                    <LabeledInput label="Part No" id="part-no"/>
+                    <LabeledInput label="Area" id="area"/>
+                    <LabeledInput label="Master" id="master"/>
+                    <div className="space-y-1">
+                         <Label htmlFor="sort">Sort</Label>
+                         <Select defaultValue="workcenter">
+                            <SelectTrigger id="sort">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="workcenter">Workcenter</SelectItem>
+                                <SelectItem value="part">Part</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </div>
-                {sections.map((section, index) => (
-                    <div key={index} className="space-y-4">
-                        <div className="p-4 bg-white border rounded-lg shadow-sm">
-                            {section.type === 'header' && (
-                                <div className="flex items-center gap-2">
-                                    <Heading1 className="h-5 w-5 text-muted-foreground"/>
-                                    <h2 className="text-2xl font-bold">{section.text}</h2>
-                                </div>
-                            )}
+                 <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-8">
+                        <div className="flex items-center space-x-2">
+                            <Checkbox id="standard-rate" />
+                            <Label htmlFor="standard-rate" className="font-normal">Standard Rate</Label>
                         </div>
-                        <div className="group relative">
-                            <Button variant="outline" className="w-full text-muted-foreground border-dashed h-8 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleAddSectionClick(index + 1)}>
-                                <PlusCircle className="mr-2 h-4 w-4"/> Add Section
-                            </Button>
+                        <div className="flex items-center space-x-2">
+                            <Checkbox id="show-part-data" defaultChecked />
+                            <Label htmlFor="show-part-data" className="font-normal">Show Part Data</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <Checkbox id="group-by-shift" />
+                            <Label htmlFor="group-by-shift" className="font-normal">Group By Shift</Label>
                         </div>
                     </div>
-                ))}
-            </div>
-        )}
-      </div>
+                     <div className="flex items-center gap-2">
+                        <Button variant="link" size="sm">Hide Filters</Button>
+                        <Button variant="link" size="sm">Save As Default</Button>
+                        <Button>Search</Button>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm"><Printer className="h-4 w-4 mr-2"/>Print</Button>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="outline" size="sm">
+                                Export As
+                                <ChevronDown className="h-4 w-4 ml-2"/>
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            <DropdownMenuItem>PDF</DropdownMenuItem>
+                            <DropdownMenuItem>Excel</DropdownMenuItem>
+                            <DropdownMenuItem>CSV</DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
+            </CardHeader>
+            <CardContent>
+                 <div className="overflow-x-auto border rounded-md">
+                    <Table>
+                        <TableHeader>
+                            <TableRow className="bg-muted">
+                                <TableHead>Part</TableHead>
+                                <TableHead>Workcenter</TableHead>
+                                <TableHead>Good Qty</TableHead>
+                                <TableHead>Rejected Qty</TableHead>
+                                <TableHead>Scrap Qty</TableHead>
+                                <TableHead>Operating Hrs</TableHead>
+                                <TableHead>Plan Hrs</TableHead>
+                                <TableHead>Availability</TableHead>
+                                <TableHead>Performance</TableHead>
+                                <TableHead>Quality</TableHead>
+                                <TableHead>OEE</TableHead>
+                                <TableHead>Downtime Reasons</TableHead>
+                                <TableHead>Downtime</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            <TableRow>
+                                <TableCell colSpan={13} className="text-center text-muted-foreground py-12">
+                                    Type your search criteria above, then press Search to find matching items.
+                                </TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                </div>
+            </CardContent>
+        </Card>
     </div>
   );
 }
 
-export default function ReportBuilderPage() {
+export default function ReportPage() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <ReportBuilderContent />
+            <ReportContent />
         </Suspense>
     )
 }
