@@ -2,18 +2,31 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { database, firestore } from '@/lib/firebase';
+import { database, firestore, app } from '@/lib/firebase';
 import { ref, set, update, push, get, onValue, off } from 'firebase/database';
-import { doc, setDoc, updateDoc, addDoc, getDoc, onSnapshot, collection } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, addDoc, getDoc, onSnapshot, collection, getDocs, deleteDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Code, Database, Server, Signal, Flame } from 'lucide-react';
+import { Code, Database, Server, Signal, Flame, Cloudy } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+import { getDataConnect, connectDataConnectEmulator } from 'firebase/data-connect';
+import { listActiveAccounts, createAccount } from '@dataconnect/generated';
+import { connectorConfig } from '@dataconnect/generated';
+import { ListActiveAccountsData } from '@dataconnect/generated';
+
 
 const RTDB_DEMO_PATH = 'demo/rtdb-test';
 const FIRESTORE_DOC_PATH = 'demo/firestore-test';
 const FIRESTORE_COLLECTION_PATH = 'demo/firestore-collection';
+
+const dataConnect = getDataConnect(connectorConfig, { app });
+if (process.env.NODE_ENV === 'development') {
+    connectDataConnectEmulator(dataConnect, 'localhost', 9399);
+}
 
 export default function FirebaseDemoPage() {
   const { toast } = useToast();
@@ -27,6 +40,12 @@ export default function FirebaseDemoPage() {
   const [firestoreDocData, setFirestoreDocData] = useState<any>(null);
   const [firestoreLiveData, setFirestoreLiveData] = useState<any>(null);
   const [firestoreDocId, setFirestoreDocId] = useState<string | null>(null);
+
+  // Data Connect State
+  const [dataConnectAccounts, setDataConnectAccounts] = useState<ListActiveAccountsData['accounts']>([]);
+  const [newAccountName, setNewAccountName] = useState('');
+  const [newAccountNumber, setNewAccountNumber] = useState('');
+
 
   // Realtime Database Listener
   useEffect(() => {
@@ -85,19 +104,43 @@ export default function FirebaseDemoPage() {
     setFirestoreDocData(docSnap.exists() ? docSnap.data() : { message: 'No data available.' });
   }, 'Document was fetched successfully with getDoc().');
 
+  // Data Connect Handlers
+  const handleDataConnectList = async () => await handleOperation(async () => {
+    const { data } = await listActiveAccounts(dataConnect);
+    setDataConnectAccounts(data.accounts);
+  }, 'Accounts fetched successfully from Cloud SQL.');
+
+  const handleDataConnectCreate = async () => {
+    if (!newAccountName || !newAccountNumber) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Account Name and Number are required.'});
+        return;
+    }
+    await handleOperation(async () => {
+        await createAccount(dataConnect, {
+            accountName: newAccountName,
+            accountNumber: newAccountNumber,
+            accountType: 'Asset', // Defaulting for simplicity
+        });
+        setNewAccountName('');
+        setNewAccountNumber('');
+        await handleDataConnectList();
+    }, 'New account created in Cloud SQL.');
+  }
+
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold">Firebase Demo</h1>
         <p className="text-muted-foreground">
-          Examples of basic operations for Realtime Database and Cloud Firestore. I've also included a script to seed your database with the application's mock data.
+          Examples of basic operations for Realtime Database, Cloud Firestore, and Cloud SQL with Data Connect.
         </p>
       </div>
 
       <Tabs defaultValue="rtdb">
-        <TabsList className="grid w-full grid-cols-2">
+        <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="rtdb" className="flex items-center gap-2"><Database className="h-5 w-5"/> Realtime Database</TabsTrigger>
             <TabsTrigger value="firestore" className="flex items-center gap-2"><Flame className="h-5 w-5"/> Cloud Firestore</TabsTrigger>
+            <TabsTrigger value="dataconnect" className="flex items-center gap-2"><Cloudy className="h-5 w-5"/> Cloud SQL (Data Connect)</TabsTrigger>
         </TabsList>
 
         <TabsContent value="rtdb">
@@ -180,6 +223,38 @@ export default function FirebaseDemoPage() {
                                 <pre className="text-xs bg-muted p-2 rounded-md h-24 overflow-auto">{firestoreLiveData ? JSON.stringify(firestoreLiveData, null, 2) : 'Listening...'}</pre>
                             </CardContent>
                         </Card>
+                    </CardContent>
+                </Card>
+            </div>
+        </TabsContent>
+         <TabsContent value="dataconnect">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Chart of Accounts</CardTitle>
+                        <CardDescription>Read and write account data from Cloud SQL.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="space-y-2">
+                            <Label>New Account Name</Label>
+                            <Input value={newAccountName} onChange={e => setNewAccountName(e.target.value)} placeholder="e.g., Accounts Receivable" />
+                        </div>
+                         <div className="space-y-2">
+                            <Label>New Account Number</Label>
+                            <Input value={newAccountNumber} onChange={e => setNewAccountNumber(e.target.value)} placeholder="e.g., 12100" />
+                        </div>
+                        <Button onClick={handleDataConnectCreate} className="w-full">Create Account</Button>
+                    </CardContent>
+                </Card>
+                <Card>
+                     <CardHeader>
+                        <CardTitle>Accounts from Cloud SQL</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <Button onClick={handleDataConnectList} className="w-full">List Active Accounts</Button>
+                        <pre className="text-xs bg-muted p-2 rounded-md h-48 overflow-auto">
+                            {dataConnectAccounts.length > 0 ? JSON.stringify(dataConnectAccounts, null, 2) : 'Click to fetch accounts.'}
+                        </pre>
                     </CardContent>
                 </Card>
             </div>
