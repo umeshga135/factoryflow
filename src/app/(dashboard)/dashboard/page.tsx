@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Activity, AlertTriangle, CheckCircle, Factory, Gauge, Package, DollarSign, Percent, Target, Edit, PlusCircle } from 'lucide-react';
-import { machines as allMachines, regions, plants as allPlants } from '@/lib/data';
-import type { Machine } from '@/lib/types';
+import { plants as allPlants, regions as allRegions } from '@/lib/data';
+import type { Machine, Plant, Region, Alert } from '@/lib/types';
 import StatsCard from '@/components/dashboard/stats-card';
 import OEETrendsChart from '@/components/dashboard/oee-trends-chart';
 import MachineStatusChart from '@/components/dashboard/machine-status-chart';
@@ -22,6 +22,9 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import DowntimeReasonChart from '@/components/dashboard/downtime-reason-chart';
 import { AddWidgetDialog } from '@/components/dashboard/add-widget-dialog';
+import { firestore } from '@/lib/firebase';
+import { collection, onSnapshot } from 'firebase/firestore';
+import { deleteAlert } from '@/app/actions/machines';
 
 
 const TargetActualChart = ({ target }: { target: number }) => {
@@ -53,6 +56,11 @@ const TargetActualChart = ({ target }: { target: number }) => {
 
 
 export default function DashboardPage() {
+  const [regions, setRegions] = useState<Region[]>([]);
+  const [plants, setPlants] = useState<Plant[]>([]);
+  const [machines, setMachines] = useState<Machine[]>([]);
+  const [alerts, setAlerts] = useState<Alert[]>([]);
+
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
   const [selectedPlant, setSelectedPlant] = useState<string>('all');
   const [selectedMachine, setSelectedMachine] = useState<string>('all');
@@ -62,31 +70,80 @@ export default function DashboardPage() {
   const [newTarget, setNewTarget] = useState(target);
   const { toast } = useToast();
   const [isAddWidgetDialogOpen, setIsAddWidgetDialogOpen] = useState(false);
-  
-  const plants = useMemo(() => {
-    if (selectedRegion === 'all') return allPlants;
-    return allPlants.filter(p => p.regionId === selectedRegion);
-  }, [selectedRegion]);
 
-  const machines = useMemo(() => {
-    let filteredMachines = allMachines;
+  useEffect(() => {
+    const unsubRegions = onSnapshot(collection(firestore, 'regions'), (snap) => {
+        setRegions(snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Region)));
+    });
+    const unsubPlants = onSnapshot(collection(firestore, 'plants'), (snap) => {
+        setPlants(snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Plant)));
+    });
+    const unsubMachines = onSnapshot(collection(firestore, 'machines'), (snap) => {
+        setMachines(snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Machine)));
+    });
+     const unsubAlerts = onSnapshot(collection(firestore, 'alerts'), (snap) => {
+      setAlerts(snap.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          timestamp: data.timestamp.toDate(), // Convert Firestore Timestamp to Date
+        } as Alert;
+      }));
+    });
+
+    return () => {
+        unsubRegions();
+        unsubPlants();
+        unsubMachines();
+        unsubAlerts();
+    }
+  }, []);
+  
+  const filteredPlants = useMemo(() => {
+    if (selectedRegion === 'all') return plants;
+    return plants.filter(p => p.regionId === selectedRegion);
+  }, [selectedRegion, plants]);
+
+  const filteredMachines = useMemo(() => {
+    let currentMachines = machines;
     if (selectedRegion !== 'all') {
-      const plantIds = plants.map(p => p.id);
-      filteredMachines = filteredMachines.filter(m => plantIds.includes(m.plantId));
+      const plantIdsInRegion = plants.filter(p => p.regionId === selectedRegion).map(p => p.id);
+      currentMachines = currentMachines.filter(m => plantIdsInRegion.includes(m.plantId));
     }
     if (selectedPlant !== 'all') {
-      filteredMachines = filteredMachines.filter(m => m.plantId === selectedPlant);
+      currentMachines = currentMachines.filter(m => m.plantId === selectedPlant);
     }
     if (selectedMachine !== 'all') {
-      filteredMachines = filteredMachines.filter(m => m.id === selectedMachine);
+      currentMachines = currentMachines.filter(m => m.id === selectedMachine);
     }
-    return filteredMachines;
-  }, [selectedRegion, selectedPlant, selectedMachine, plants]);
+    return currentMachines;
+  }, [selectedRegion, selectedPlant, selectedMachine, machines, plants]);
   
-  const totalMachines = machines.length;
-  const runningMachines = machines.filter(m => m.status === 'Running').length;
-  const avgOEE = totalMachines > 0 ? (machines.reduce((acc, m) => acc + m.oee.overall, 0) / totalMachines * 100).toFixed(1) : '0.0';
-  const highAlerts = machines.flatMap(m => m.sensors).filter(s => s.status === 'Critical').length;
+  const totalMachines = filteredMachines.length;
+  const runningMachines = filteredMachines.filter(m => m.status === 'Running').length;
+  const avgOEE = totalMachines > 0 ? (filteredMachines.reduce((acc, m) => acc + m.oee.overall, 0) / totalMachines * 100).toFixed(1) : '0.0';
+  
+  const highAlerts = alerts.filter(a => {
+    const machine = machines.find(m => m.id === a.machineId);
+    if (!machine) return false;
+
+    let inFilter = true;
+    if (selectedRegion !== 'all' && machine.plantId) {
+        const plant = plants.find(p => p.id === machine.plantId);
+        if (!plant || plant.regionId !== selectedRegion) {
+            inFilter = false;
+        }
+    }
+    if (selectedPlant !== 'all' && machine.plantId !== selectedPlant) {
+        inFilter = false;
+    }
+     if (selectedMachine !== 'all' && machine.id !== selectedMachine) {
+        inFilter = false;
+    }
+
+    return a.severity === 'High' && inFilter;
+  }).length;
   
   const handleSaveTarget = () => {
     setTarget(newTarget);
@@ -115,6 +172,22 @@ export default function DashboardPage() {
     })
   }
 
+  const handleDismissAlert = async (alertId: string) => {
+    try {
+        await deleteAlert(alertId);
+        toast({
+            title: 'Alert Dismissed',
+            description: 'The alert has been removed from the list.',
+        });
+    } catch (error) {
+         toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Failed to dismiss the alert.',
+        });
+    }
+  }
+
   return (
     <div className="grid gap-4 md:gap-8 relative">
         <AddWidgetDialog isOpen={isAddWidgetDialogOpen} setIsOpen={setIsAddWidgetDialogOpen} onAddWidget={handleAddWidget} />
@@ -136,13 +209,13 @@ export default function DashboardPage() {
                 </div>
                  <div className="flex items-center gap-2">
                     <label className="text-sm font-medium">Plant</label>
-                    <Select value={selectedPlant} onValueChange={handlePlantChange}>
+                    <Select value={selectedPlant} onValueChange={handlePlantChange} disabled={selectedRegion === 'all' && plants.length === 0}>
                         <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Select Plant" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">All Plants</SelectItem>
-                            {plants.map(plant => (
+                            {filteredPlants.map(plant => (
                                 <SelectItem key={plant.id} value={plant.id}>{plant.name}</SelectItem>
                             ))}
                         </SelectContent>
@@ -156,7 +229,7 @@ export default function DashboardPage() {
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">All Machines</SelectItem>
-                            {machines.map(machine => (
+                            {filteredMachines.map(machine => (
                                 <SelectItem key={machine.id} value={machine.id}>{machine.name}</SelectItem>
                             ))}
                         </SelectContent>
@@ -236,7 +309,7 @@ export default function DashboardPage() {
             <CardTitle>OEE Trends</CardTitle>
           </CardHeader>
           <CardContent>
-            <OEETrendsChart />
+            <OEETrendsChart machines={filteredMachines}/>
           </CardContent>
         </Card>
         <Card className="lg:col-span-2">
@@ -244,7 +317,7 @@ export default function DashboardPage() {
             <CardTitle>Machine Status</CardTitle>
           </CardHeader>
           <CardContent>
-            <MachineStatusChart />
+            <MachineStatusChart machines={filteredMachines} />
           </CardContent>
         </Card>
       </div>
@@ -255,7 +328,7 @@ export default function DashboardPage() {
             <CardTitle>Machine Overview</CardTitle>
           </CardHeader>
           <CardContent>
-            <MachineOverviewTable />
+            <MachineOverviewTable machines={filteredMachines} />
           </CardContent>
         </Card>
         <Card className="lg:col-span-2">
@@ -273,7 +346,7 @@ export default function DashboardPage() {
             <CardTitle>Machine Overview</CardTitle>
           </CardHeader>
           <CardContent>
-            <MachineOverviewTable />
+            <MachineOverviewTable machines={filteredMachines} />
           </CardContent>
         </Card>
         <Card className="lg:col-span-2">
@@ -281,7 +354,7 @@ export default function DashboardPage() {
             <CardTitle>Active Alerts</CardTitle>
           </CardHeader>
           <CardContent>
-            <AlertsList />
+            <AlertsList alerts={alerts} onDismiss={handleDismissAlert} />
           </CardContent>
         </Card>
       </div>
@@ -293,5 +366,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    

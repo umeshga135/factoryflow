@@ -1,17 +1,10 @@
+
 "use client"
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts"
-import { machines } from "@/lib/data"
+import type { Machine } from "@/lib/types"
 import { Card } from "../ui/card"
 import { ChartContainer, ChartTooltipContent } from "../ui/chart"
-
-const chartData = machines.map(m => ({
-  name: m.name.split(' ')[0] + ' ' + m.name.split(' ')[1],
-  availability: m.oee.availability * 100,
-  performance: m.oee.performance * 100,
-  quality: m.oee.quality * 100,
-  overall: m.oee.overall * 100,
-}));
 
 const chartConfig = {
   availability: {
@@ -32,7 +25,15 @@ const chartConfig = {
   },
 }
 
-export default function OEETrendsChart() {
+export default function OEETrendsChart({ machines }: { machines: Machine[] }) {
+  const chartData = machines.map(m => ({
+    name: m.name.split(' ')[0] + ' ' + m.name.split(' ')[1],
+    availability: m.oee.availability * 100,
+    performance: m.oee.performance * 100,
+    quality: m.oee.quality * 100,
+    overall: m.oee.overall * 100,
+  }));
+
   return (
     <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
       <ResponsiveContainer width="100%" height={250}>

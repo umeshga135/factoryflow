@@ -1,25 +1,15 @@
+
 "use client"
 
 import * as React from "react"
 import { Label, Pie, PieChart, Sector } from "recharts"
 import { PieSectorDataItem } from "recharts/types/polar/Pie"
-import { machines } from "@/lib/data"
+import type { Machine } from "@/lib/types"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-
-const statusCounts = machines.reduce((acc, machine) => {
-  acc[machine.status] = (acc[machine.status] || 0) + 1
-  return acc
-}, {} as Record<string, number>)
-
-const chartData = Object.entries(statusCounts).map(([status, count]) => ({
-  status,
-  count,
-  fill: `var(--color-${status.toLowerCase()})`,
-}))
 
 const chartConfig = {
   count: {
@@ -43,10 +33,22 @@ const chartConfig = {
   },
 }
 
-export default function MachineStatusChart() {
+export default function MachineStatusChart({ machines }: { machines: Machine[] }) {
+  const statusCounts = machines.reduce((acc, machine) => {
+    acc[machine.status] = (acc[machine.status] || 0) + 1
+    return acc
+  }, {} as Record<string, number>)
+
+  const chartData = Object.entries(statusCounts).map(([status, count]) => ({
+    status,
+    count,
+    fill: `var(--color-${status.toLowerCase()})`,
+  }))
+
+
   const totalMachines = React.useMemo(() => {
     return chartData.reduce((acc, curr) => acc + curr.count, 0)
-  }, [])
+  }, [chartData])
 
   return (
     <ChartContainer

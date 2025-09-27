@@ -1,5 +1,8 @@
-import { alerts } from '@/lib/data';
+
+import { alerts as mockAlerts } from '@/lib/data';
 import { formatDistanceToNow } from 'date-fns';
+import { Button } from '../ui/button';
+import { Alert, Alert as TAlert } from '@/lib/types';
 
 const severityClasses = {
   High: 'bg-destructive text-destructive-foreground',
@@ -7,7 +10,12 @@ const severityClasses = {
   Low: 'bg-yellow-500 text-white',
 };
 
-export default function AlertsList() {
+interface AlertsListProps {
+  alerts: TAlert[];
+  onDismiss: (alertId: string) => void;
+}
+
+export default function AlertsList({ alerts, onDismiss }: AlertsListProps) {
   const sortedAlerts = [...alerts].sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
 
   return (
@@ -26,6 +34,7 @@ export default function AlertsList() {
               {formatDistanceToNow(alert.timestamp, { addSuffix: true })}
             </p>
           </div>
+           <Button variant="ghost" size="sm" onClick={() => onDismiss(alert.id)}>Dismiss</Button>
         </div>
       ))}
     </div>
