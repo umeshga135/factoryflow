@@ -16,15 +16,19 @@ import { Trash2, PlusSquare, Settings2, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { firestore } from '@/lib/firebase';
-import { collection, onSnapshot, query, where } from 'firebase/firestore';
+import { collection, onSnapshot, query, where, Timestamp } from 'firebase/firestore';
 import type { Area, AreaWorkcenter } from '@/lib/types';
-import { Timestamp } from 'firebase/firestore';
+import { AddAreaDialog } from '@/components/areas/add-area-dialog';
+import { saveArea } from '@/app/actions/areas';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AreasPage() {
   const [areas, setAreas] = useState<Area[]>([]);
   const [workcenters, setWorkcenters] = useState<AreaWorkcenter[]>([]);
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isAddAreaDialogOpen, setIsAddAreaDialogOpen] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     const q = query(collection(firestore, 'areas'));
@@ -34,16 +38,24 @@ export default function AreasPage() {
         areasData.push({ id: doc.id, ...doc.data() } as Area);
       });
       setAreas(areasData);
-      if (areasData.length > 0 && !activeTab) {
+      if (!activeTab && areasData.length > 0) {
         setActiveTab(areasData[0].id);
       }
+      setLoading(false);
+    }, (error) => {
+      console.error("Error fetching areas:", error);
       setLoading(false);
     });
     return () => unsubscribe();
   }, [activeTab]);
 
   useEffect(() => {
-    if (!activeTab) return;
+    if (!activeTab) {
+        if (!loading) {
+            setWorkcenters([]);
+        }
+        return;
+    }
 
     setLoading(true);
     const q = query(collection(firestore, 'workcenters'), where('areaId', '==', activeTab));
@@ -51,7 +63,6 @@ export default function AreasPage() {
       const workcentersData: AreaWorkcenter[] = [];
       querySnapshot.forEach((doc) => {
         const data = doc.data();
-        // Convert Firestore Timestamps to JS Date objects
         if (data.timeLoaded && data.timeLoaded.seconds) {
             data.timeLoaded = new Timestamp(data.timeLoaded.seconds, data.timeLoaded.nanoseconds).toDate();
         }
@@ -62,10 +73,30 @@ export default function AreasPage() {
       });
       setWorkcenters(workcentersData);
       setLoading(false);
+    }, (error) => {
+        console.error(`Error fetching workcenters for area ${activeTab}:`, error);
+        setLoading(false);
     });
     return () => unsubscribe();
-  }, [activeTab]);
+  }, [activeTab, loading]);
   
+  const handleSaveArea = async (areaName: string) => {
+    try {
+      await saveArea(areaName);
+      toast({
+        title: 'Area Added',
+        description: `The area "${areaName}" has been successfully created.`,
+      });
+      setIsAddAreaDialogOpen(false);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to save the new area. Please try again.',
+      });
+    }
+  };
+
   if (loading && areas.length === 0) {
       return (
           <div className="flex items-center justify-center h-full">
@@ -77,6 +108,11 @@ export default function AreasPage() {
 
   return (
     <div className="space-y-4">
+        <AddAreaDialog 
+            isOpen={isAddAreaDialogOpen}
+            setIsOpen={setIsAddAreaDialogOpen}
+            onSave={handleSaveArea}
+        />
       <h1 className="text-2xl font-bold">Areas</h1>
       
       <div className="flex border-b">
@@ -90,7 +126,7 @@ export default function AreasPage() {
                     {area.name}
                 </button>
             ))}
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" onClick={() => setIsAddAreaDialogOpen(true)}>
                 <PlusSquare className="mr-2 h-4 w-4"/>
                 New Area
             </Button>
@@ -99,7 +135,7 @@ export default function AreasPage() {
       
       <div>
         <div className="flex justify-between items-center mb-2">
-            <h2 className="text-lg font-semibold">{activeTab} Overview</h2>
+            <h2 className="text-lg font-semibold">{areas.find(a => a.id === activeTab)?.name} Overview</h2>
             <div className="flex items-center gap-2">
                 <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4"/></Button>
                 <Button variant="ghost" size="icon"><PlusSquare className="h-4 w-4"/></Button>
