@@ -1,5 +1,6 @@
 
 
+
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
@@ -24,7 +25,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const areas: Area[] = [
-    { id: 'CookieDemo', name: 'CookieDemo' }
+    { id: 'cookiedemo', name: 'CookieDemo' }
 ];
 
 const workcenters: Omit<AreaWorkcenter, 'id' | 'areaId'>[] = mockWorkcenters;
@@ -93,7 +94,7 @@ async function seedDatabase() {
       const docRef = doc(workcentersCol, workcenter.workcenter.toLowerCase());
       const dataToSet = {
           ...rest,
-          areaId: 'CookieDemo', // Hard-coded for this example
+          areaId: 'cookiedemo', // Hard-coded for this example
           workcenterCode,
           timeLoaded: new Date(workcenter.timeLoaded),
           calcCompleteTime: new Date(workcenter.calcCompleteTime)
