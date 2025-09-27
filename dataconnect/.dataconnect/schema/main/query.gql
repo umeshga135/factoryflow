@@ -1,0 +1,4083 @@
+extend type Query {
+  """
+  ✨ Look up a single `Account` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  account(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Account_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Account_FirstRow
+  ): Account @fdc_generated(from: "Account", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `AccountsPayableCheck` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  accountsPayableCheck(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: AccountsPayableCheck_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: AccountsPayableCheck_FirstRow
+  ): AccountsPayableCheck @fdc_generated(from: "AccountsPayableCheck", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `AccountsPayableInvoice` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  accountsPayableInvoice(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: AccountsPayableInvoice_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: AccountsPayableInvoice_FirstRow
+  ): AccountsPayableInvoice @fdc_generated(from: "AccountsPayableInvoice", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `AccountsReceivableInvoice` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  accountsReceivableInvoice(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: AccountsReceivableInvoice_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: AccountsReceivableInvoice_FirstRow
+  ): AccountsReceivableInvoice @fdc_generated(from: "AccountsReceivableInvoice", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `AccountsReceivablePayment` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  accountsReceivablePayment(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: AccountsReceivablePayment_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: AccountsReceivablePayment_FirstRow
+  ): AccountsReceivablePayment @fdc_generated(from: "AccountsReceivablePayment", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `BOMComponent` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  bOMComponent(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BOMComponent_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BOMComponent_FirstRow
+  ): BOMComponent @fdc_generated(from: "BOMComponent", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Bank` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  bank(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Bank_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Bank_FirstRow
+  ): Bank @fdc_generated(from: "Bank", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `BankCheck` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  bankCheck(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BankCheck_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BankCheck_FirstRow
+  ): BankCheck @fdc_generated(from: "BankCheck", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `BankDeposit` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  bankDeposit(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BankDeposit_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BankDeposit_FirstRow
+  ): BankDeposit @fdc_generated(from: "BankDeposit", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `BankTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  bankTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BankTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BankTransaction_FirstRow
+  ): BankTransaction @fdc_generated(from: "BankTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `BillOfMaterials` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  billOfMaterials(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BillOfMaterials_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BillOfMaterials_FirstRow
+  ): BillOfMaterials @fdc_generated(from: "BillOfMaterials", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Bondholder` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  bondholder(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Bondholder_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Bondholder_FirstRow
+  ): Bondholder @fdc_generated(from: "Bondholder", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `BondholderTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  bondholderTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BondholderTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BondholderTransaction_FirstRow
+  ): BondholderTransaction @fdc_generated(from: "BondholderTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Budget` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  budget(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Budget_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Budget_FirstRow
+  ): Budget @fdc_generated(from: "Budget", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `ChartOfAccounts` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  chartOfAccounts(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ChartOfAccounts_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ChartOfAccounts_FirstRow
+  ): ChartOfAccounts @fdc_generated(from: "ChartOfAccounts", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Contact` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  contact(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Contact_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Contact_FirstRow
+  ): Contact @fdc_generated(from: "Contact", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `CostingRecord` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  costingRecord(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: CostingRecord_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: CostingRecord_FirstRow
+  ): CostingRecord @fdc_generated(from: "CostingRecord", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Currency` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  currency(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Currency_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Currency_FirstRow
+  ): Currency @fdc_generated(from: "Currency", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Customer` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  customer(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Customer_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Customer_FirstRow
+  ): Customer @fdc_generated(from: "Customer", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Department` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  department(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Department_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Department_FirstRow
+  ): Department @fdc_generated(from: "Department", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Employee` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  employee(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Employee_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Employee_FirstRow
+  ): Employee @fdc_generated(from: "Employee", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `EmployeeCheck` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  employeeCheck(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: EmployeeCheck_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: EmployeeCheck_FirstRow
+  ): EmployeeCheck @fdc_generated(from: "EmployeeCheck", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `EmployeeTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  employeeTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: EmployeeTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: EmployeeTransaction_FirstRow
+  ): EmployeeTransaction @fdc_generated(from: "EmployeeTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `FixedAsset` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  fixedAsset(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: FixedAsset_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: FixedAsset_FirstRow
+  ): FixedAsset @fdc_generated(from: "FixedAsset", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `FixedAssetTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  fixedAssetTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: FixedAssetTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: FixedAssetTransaction_FirstRow
+  ): FixedAssetTransaction @fdc_generated(from: "FixedAssetTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `GeneralLedgerAccountBalance` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  generalLedgerAccountBalance(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: GeneralLedgerAccountBalance_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: GeneralLedgerAccountBalance_FirstRow
+  ): GeneralLedgerAccountBalance @fdc_generated(from: "GeneralLedgerAccountBalance", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `GeneralLedgerBudget` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  generalLedgerBudget(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: GeneralLedgerBudget_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: GeneralLedgerBudget_FirstRow
+  ): GeneralLedgerBudget @fdc_generated(from: "GeneralLedgerBudget", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `GeneralLedgerReport` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  generalLedgerReport(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: GeneralLedgerReport_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: GeneralLedgerReport_FirstRow
+  ): GeneralLedgerReport @fdc_generated(from: "GeneralLedgerReport", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `GeneralLedgerTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  generalLedgerTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: GeneralLedgerTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: GeneralLedgerTransaction_FirstRow
+  ): GeneralLedgerTransaction @fdc_generated(from: "GeneralLedgerTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `HRBenefit` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  hRBenefit(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: HRBenefit_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: HRBenefit_FirstRow
+  ): HRBenefit @fdc_generated(from: "HRBenefit", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `HRDeduction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  hRDeduction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: HRDeduction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: HRDeduction_FirstRow
+  ): HRDeduction @fdc_generated(from: "HRDeduction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `HRHiring` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  hRHiring(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: HRHiring_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: HRHiring_FirstRow
+  ): HRHiring @fdc_generated(from: "HRHiring", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `HRPlannedDaysOff` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  hRPlannedDaysOff(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: HRPlannedDaysOff_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: HRPlannedDaysOff_FirstRow
+  ): HRPlannedDaysOff @fdc_generated(from: "HRPlannedDaysOff", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `HRQualification` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  hRQualification(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: HRQualification_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: HRQualification_FirstRow
+  ): HRQualification @fdc_generated(from: "HRQualification", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `HRReview` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  hRReview(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: HRReview_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: HRReview_FirstRow
+  ): HRReview @fdc_generated(from: "HRReview", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `InventoryItem` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  inventoryItem(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: InventoryItem_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: InventoryItem_FirstRow
+  ): InventoryItem @fdc_generated(from: "InventoryItem", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Item` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  item(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Item_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Item_FirstRow
+  ): Item @fdc_generated(from: "Item", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `ItemAnalysis` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  itemAnalysis(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ItemAnalysis_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ItemAnalysis_FirstRow
+  ): ItemAnalysis @fdc_generated(from: "ItemAnalysis", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `ItemTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  itemTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ItemTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ItemTransaction_FirstRow
+  ): ItemTransaction @fdc_generated(from: "ItemTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Job` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  job(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Job_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Job_FirstRow
+  ): Job @fdc_generated(from: "Job", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `JobTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  jobTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: JobTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: JobTransaction_FirstRow
+  ): JobTransaction @fdc_generated(from: "JobTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Location` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  location(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Location_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Location_FirstRow
+  ): Location @fdc_generated(from: "Location", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `MRPRun` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  mRPRun(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: MRPRun_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: MRPRun_FirstRow
+  ): MRPRun @fdc_generated(from: "MRPRun", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Machine` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  machine(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Machine_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Machine_FirstRow
+  ): Machine @fdc_generated(from: "Machine", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `MachineDataPoint` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  machineDataPoint(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: MachineDataPoint_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: MachineDataPoint_FirstRow
+  ): MachineDataPoint @fdc_generated(from: "MachineDataPoint", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Maintenance` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  maintenance(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Maintenance_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Maintenance_FirstRow
+  ): Maintenance @fdc_generated(from: "Maintenance", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `MasterProductionSchedule` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  masterProductionSchedule(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: MasterProductionSchedule_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: MasterProductionSchedule_FirstRow
+  ): MasterProductionSchedule @fdc_generated(from: "MasterProductionSchedule", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `MaterialRequirements` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  materialRequirements(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: MaterialRequirements_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: MaterialRequirements_FirstRow
+  ): MaterialRequirements @fdc_generated(from: "MaterialRequirements", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Opportunity` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  opportunity(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Opportunity_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Opportunity_FirstRow
+  ): Opportunity @fdc_generated(from: "Opportunity", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `PayPeriod` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  payPeriod(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: PayPeriod_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: PayPeriod_FirstRow
+  ): PayPeriod @fdc_generated(from: "PayPeriod", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `PlanningSchedule` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  planningSchedule(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: PlanningSchedule_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: PlanningSchedule_FirstRow
+  ): PlanningSchedule @fdc_generated(from: "PlanningSchedule", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `PlanningTask` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  planningTask(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: PlanningTask_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: PlanningTask_FirstRow
+  ): PlanningTask @fdc_generated(from: "PlanningTask", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Procedure` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  procedure(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Procedure_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Procedure_FirstRow
+  ): Procedure @fdc_generated(from: "Procedure", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Product` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  product(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Product_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Product_FirstRow
+  ): Product @fdc_generated(from: "Product", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `ProductionSchedule` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  productionSchedule(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ProductionSchedule_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ProductionSchedule_FirstRow
+  ): ProductionSchedule @fdc_generated(from: "ProductionSchedule", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `PurchaseOrder` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  purchaseOrder(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: PurchaseOrder_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: PurchaseOrder_FirstRow
+  ): PurchaseOrder @fdc_generated(from: "PurchaseOrder", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `QualityControlRecord` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  qualityControlRecord(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: QualityControlRecord_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: QualityControlRecord_FirstRow
+  ): QualityControlRecord @fdc_generated(from: "QualityControlRecord", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Quotation` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  quotation(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Quotation_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Quotation_FirstRow
+  ): Quotation @fdc_generated(from: "Quotation", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `QuotationLineItem` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  quotationLineItem(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: QuotationLineItem_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: QuotationLineItem_FirstRow
+  ): QuotationLineItem @fdc_generated(from: "QuotationLineItem", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Recipe` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  recipe(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Recipe_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Recipe_FirstRow
+  ): Recipe @fdc_generated(from: "Recipe", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `RecipeIngredient` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  recipeIngredient(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: RecipeIngredient_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: RecipeIngredient_FirstRow
+  ): RecipeIngredient @fdc_generated(from: "RecipeIngredient", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Resource` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  resource(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Resource_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Resource_FirstRow
+  ): Resource @fdc_generated(from: "Resource", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `SalesAnalysis` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  salesAnalysis(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: SalesAnalysis_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: SalesAnalysis_FirstRow
+  ): SalesAnalysis @fdc_generated(from: "SalesAnalysis", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `SalesCompensation` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  salesCompensation(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: SalesCompensation_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: SalesCompensation_FirstRow
+  ): SalesCompensation @fdc_generated(from: "SalesCompensation", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `SalesOrder` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  salesOrder(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: SalesOrder_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: SalesOrder_FirstRow
+  ): SalesOrder @fdc_generated(from: "SalesOrder", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `SalesOrderItem` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  salesOrderItem(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: SalesOrderItem_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: SalesOrderItem_FirstRow
+  ): SalesOrderItem @fdc_generated(from: "SalesOrderItem", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `SalesRepresentative` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  salesRepresentative(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: SalesRepresentative_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: SalesRepresentative_FirstRow
+  ): SalesRepresentative @fdc_generated(from: "SalesRepresentative", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `ServiceContract` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  serviceContract(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ServiceContract_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ServiceContract_FirstRow
+  ): ServiceContract @fdc_generated(from: "ServiceContract", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Shareholder` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  shareholder(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Shareholder_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Shareholder_FirstRow
+  ): Shareholder @fdc_generated(from: "Shareholder", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `ShareholderTransaction` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  shareholderTransaction(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ShareholderTransaction_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ShareholderTransaction_FirstRow
+  ): ShareholderTransaction @fdc_generated(from: "ShareholderTransaction", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Supplier` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  supplier(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Supplier_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Supplier_FirstRow
+  ): Supplier @fdc_generated(from: "Supplier", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Time` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  time(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Time_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Time_FirstRow
+  ): Time @fdc_generated(from: "Time", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Unit` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  unit(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Unit_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Unit_FirstRow
+  ): Unit @fdc_generated(from: "Unit", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `User` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  user(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+  ): User @fdc_generated(from: "User", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `WorkCenter` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  workCenter(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: WorkCenter_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: WorkCenter_FirstRow
+  ): WorkCenter @fdc_generated(from: "WorkCenter", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `WorkOrder` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  workOrder(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: WorkOrder_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: WorkOrder_FirstRow
+  ): WorkOrder @fdc_generated(from: "WorkOrder", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Workstation` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  workstation(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Workstation_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Workstation_FirstRow
+  ): Workstation @fdc_generated(from: "Workstation", purpose: QUERY_SINGLE)
+  """
+  ✨ List `Account` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  accounts(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Account_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Account_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Account_Having
+  ): [Account!]! @fdc_generated(from: "Account", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `AccountsPayableCheck` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  accountsPayableChecks(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AccountsPayableCheck_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AccountsPayableCheck_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AccountsPayableCheck_Having
+  ): [AccountsPayableCheck!]! @fdc_generated(from: "AccountsPayableCheck", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `AccountsPayableInvoice` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  accountsPayableInvoices(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AccountsPayableInvoice_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AccountsPayableInvoice_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AccountsPayableInvoice_Having
+  ): [AccountsPayableInvoice!]! @fdc_generated(from: "AccountsPayableInvoice", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `AccountsReceivableInvoice` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  accountsReceivableInvoices(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AccountsReceivableInvoice_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AccountsReceivableInvoice_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AccountsReceivableInvoice_Having
+  ): [AccountsReceivableInvoice!]! @fdc_generated(from: "AccountsReceivableInvoice", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `AccountsReceivablePayment` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  accountsReceivablePayments(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AccountsReceivablePayment_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AccountsReceivablePayment_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AccountsReceivablePayment_Having
+  ): [AccountsReceivablePayment!]! @fdc_generated(from: "AccountsReceivablePayment", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `BOMComponent` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  bOMComponents(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BOMComponent_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BOMComponent_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BOMComponent_Having
+  ): [BOMComponent!]! @fdc_generated(from: "BOMComponent", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Bank` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  banks(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Bank_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Bank_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Bank_Having
+  ): [Bank!]! @fdc_generated(from: "Bank", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `BankCheck` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  bankChecks(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BankCheck_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BankCheck_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BankCheck_Having
+  ): [BankCheck!]! @fdc_generated(from: "BankCheck", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `BankDeposit` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  bankDeposits(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BankDeposit_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BankDeposit_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BankDeposit_Having
+  ): [BankDeposit!]! @fdc_generated(from: "BankDeposit", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `BankTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  bankTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BankTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BankTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BankTransaction_Having
+  ): [BankTransaction!]! @fdc_generated(from: "BankTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `BillOfMaterials` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  billOfMaterialss(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BillOfMaterials_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BillOfMaterials_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BillOfMaterials_Having
+  ): [BillOfMaterials!]! @fdc_generated(from: "BillOfMaterials", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Bondholder` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  bondholders(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Bondholder_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Bondholder_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Bondholder_Having
+  ): [Bondholder!]! @fdc_generated(from: "Bondholder", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `BondholderTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  bondholderTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BondholderTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BondholderTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BondholderTransaction_Having
+  ): [BondholderTransaction!]! @fdc_generated(from: "BondholderTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Budget` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  budgets(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Budget_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Budget_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Budget_Having
+  ): [Budget!]! @fdc_generated(from: "Budget", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `ChartOfAccounts` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  chartOfAccountss(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ChartOfAccounts_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ChartOfAccounts_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ChartOfAccounts_Having
+  ): [ChartOfAccounts!]! @fdc_generated(from: "ChartOfAccounts", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Contact` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  contacts(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Contact_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Contact_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Contact_Having
+  ): [Contact!]! @fdc_generated(from: "Contact", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `CostingRecord` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  costingRecords(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: CostingRecord_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [CostingRecord_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: CostingRecord_Having
+  ): [CostingRecord!]! @fdc_generated(from: "CostingRecord", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Currency` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  currencies(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Currency_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Currency_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Currency_Having
+  ): [Currency!]! @fdc_generated(from: "Currency", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Customer` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  customers(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Customer_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Customer_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Customer_Having
+  ): [Customer!]! @fdc_generated(from: "Customer", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Department` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  departments(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Department_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Department_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Department_Having
+  ): [Department!]! @fdc_generated(from: "Department", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Employee` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  employees(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Employee_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Employee_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Employee_Having
+  ): [Employee!]! @fdc_generated(from: "Employee", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `EmployeeCheck` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  employeeChecks(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: EmployeeCheck_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [EmployeeCheck_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: EmployeeCheck_Having
+  ): [EmployeeCheck!]! @fdc_generated(from: "EmployeeCheck", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `EmployeeTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  employeeTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: EmployeeTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [EmployeeTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: EmployeeTransaction_Having
+  ): [EmployeeTransaction!]! @fdc_generated(from: "EmployeeTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `FixedAsset` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  fixedAssets(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: FixedAsset_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [FixedAsset_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: FixedAsset_Having
+  ): [FixedAsset!]! @fdc_generated(from: "FixedAsset", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `FixedAssetTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  fixedAssetTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: FixedAssetTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [FixedAssetTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: FixedAssetTransaction_Having
+  ): [FixedAssetTransaction!]! @fdc_generated(from: "FixedAssetTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `GeneralLedgerAccountBalance` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  generalLedgerAccountBalances(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: GeneralLedgerAccountBalance_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [GeneralLedgerAccountBalance_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: GeneralLedgerAccountBalance_Having
+  ): [GeneralLedgerAccountBalance!]! @fdc_generated(from: "GeneralLedgerAccountBalance", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `GeneralLedgerBudget` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  generalLedgerBudgets(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: GeneralLedgerBudget_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [GeneralLedgerBudget_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: GeneralLedgerBudget_Having
+  ): [GeneralLedgerBudget!]! @fdc_generated(from: "GeneralLedgerBudget", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `GeneralLedgerReport` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  generalLedgerReports(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: GeneralLedgerReport_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [GeneralLedgerReport_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: GeneralLedgerReport_Having
+  ): [GeneralLedgerReport!]! @fdc_generated(from: "GeneralLedgerReport", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `GeneralLedgerTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  generalLedgerTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: GeneralLedgerTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [GeneralLedgerTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: GeneralLedgerTransaction_Having
+  ): [GeneralLedgerTransaction!]! @fdc_generated(from: "GeneralLedgerTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `HRBenefit` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  hRBenefits(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: HRBenefit_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [HRBenefit_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: HRBenefit_Having
+  ): [HRBenefit!]! @fdc_generated(from: "HRBenefit", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `HRDeduction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  hRDeductions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: HRDeduction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [HRDeduction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: HRDeduction_Having
+  ): [HRDeduction!]! @fdc_generated(from: "HRDeduction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `HRHiring` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  hRHirings(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: HRHiring_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [HRHiring_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: HRHiring_Having
+  ): [HRHiring!]! @fdc_generated(from: "HRHiring", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `HRPlannedDaysOff` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  hRPlannedDaysOffs(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: HRPlannedDaysOff_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [HRPlannedDaysOff_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: HRPlannedDaysOff_Having
+  ): [HRPlannedDaysOff!]! @fdc_generated(from: "HRPlannedDaysOff", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `HRQualification` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  hRQualifications(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: HRQualification_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [HRQualification_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: HRQualification_Having
+  ): [HRQualification!]! @fdc_generated(from: "HRQualification", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `HRReview` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  hRReviews(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: HRReview_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [HRReview_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: HRReview_Having
+  ): [HRReview!]! @fdc_generated(from: "HRReview", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `InventoryItem` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  inventoryItems(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: InventoryItem_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [InventoryItem_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: InventoryItem_Having
+  ): [InventoryItem!]! @fdc_generated(from: "InventoryItem", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Item` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  items(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Item_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Item_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Item_Having
+  ): [Item!]! @fdc_generated(from: "Item", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `ItemAnalysis` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  itemAnalyses(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ItemAnalysis_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ItemAnalysis_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ItemAnalysis_Having
+  ): [ItemAnalysis!]! @fdc_generated(from: "ItemAnalysis", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `ItemTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  itemTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ItemTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ItemTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ItemTransaction_Having
+  ): [ItemTransaction!]! @fdc_generated(from: "ItemTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Job` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  jobs(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Job_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Job_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Job_Having
+  ): [Job!]! @fdc_generated(from: "Job", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `JobTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  jobTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: JobTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [JobTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: JobTransaction_Having
+  ): [JobTransaction!]! @fdc_generated(from: "JobTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Location` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  locations(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Location_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Location_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Location_Having
+  ): [Location!]! @fdc_generated(from: "Location", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `MRPRun` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  mRPRuns(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: MRPRun_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [MRPRun_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: MRPRun_Having
+  ): [MRPRun!]! @fdc_generated(from: "MRPRun", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Machine` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  machines(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Machine_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Machine_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Machine_Having
+  ): [Machine!]! @fdc_generated(from: "Machine", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `MachineDataPoint` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  machineDataPoints(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: MachineDataPoint_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [MachineDataPoint_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: MachineDataPoint_Having
+  ): [MachineDataPoint!]! @fdc_generated(from: "MachineDataPoint", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Maintenance` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  maintenances(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Maintenance_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Maintenance_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Maintenance_Having
+  ): [Maintenance!]! @fdc_generated(from: "Maintenance", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `MasterProductionSchedule` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  masterProductionSchedules(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: MasterProductionSchedule_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [MasterProductionSchedule_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: MasterProductionSchedule_Having
+  ): [MasterProductionSchedule!]! @fdc_generated(from: "MasterProductionSchedule", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `MaterialRequirements` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  materialRequirementss(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: MaterialRequirements_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [MaterialRequirements_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: MaterialRequirements_Having
+  ): [MaterialRequirements!]! @fdc_generated(from: "MaterialRequirements", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Opportunity` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  opportunities(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Opportunity_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Opportunity_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Opportunity_Having
+  ): [Opportunity!]! @fdc_generated(from: "Opportunity", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `PayPeriod` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  payPeriods(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: PayPeriod_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [PayPeriod_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: PayPeriod_Having
+  ): [PayPeriod!]! @fdc_generated(from: "PayPeriod", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `PlanningSchedule` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  planningSchedules(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: PlanningSchedule_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [PlanningSchedule_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: PlanningSchedule_Having
+  ): [PlanningSchedule!]! @fdc_generated(from: "PlanningSchedule", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `PlanningTask` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  planningTasks(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: PlanningTask_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [PlanningTask_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: PlanningTask_Having
+  ): [PlanningTask!]! @fdc_generated(from: "PlanningTask", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Procedure` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  procedures(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Procedure_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Procedure_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Procedure_Having
+  ): [Procedure!]! @fdc_generated(from: "Procedure", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Product` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  products(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Product_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Product_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Product_Having
+  ): [Product!]! @fdc_generated(from: "Product", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `ProductionSchedule` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  productionSchedules(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ProductionSchedule_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ProductionSchedule_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ProductionSchedule_Having
+  ): [ProductionSchedule!]! @fdc_generated(from: "ProductionSchedule", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `PurchaseOrder` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  purchaseOrders(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: PurchaseOrder_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [PurchaseOrder_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: PurchaseOrder_Having
+  ): [PurchaseOrder!]! @fdc_generated(from: "PurchaseOrder", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `QualityControlRecord` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  qualityControlRecords(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: QualityControlRecord_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [QualityControlRecord_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: QualityControlRecord_Having
+  ): [QualityControlRecord!]! @fdc_generated(from: "QualityControlRecord", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Quotation` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  quotations(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Quotation_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Quotation_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Quotation_Having
+  ): [Quotation!]! @fdc_generated(from: "Quotation", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `QuotationLineItem` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  quotationLineItems(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: QuotationLineItem_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [QuotationLineItem_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: QuotationLineItem_Having
+  ): [QuotationLineItem!]! @fdc_generated(from: "QuotationLineItem", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Recipe` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  recipes(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Recipe_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Recipe_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Recipe_Having
+  ): [Recipe!]! @fdc_generated(from: "Recipe", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `RecipeIngredient` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  recipeIngredients(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: RecipeIngredient_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [RecipeIngredient_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: RecipeIngredient_Having
+  ): [RecipeIngredient!]! @fdc_generated(from: "RecipeIngredient", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Resource` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  resources(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Resource_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Resource_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Resource_Having
+  ): [Resource!]! @fdc_generated(from: "Resource", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `SalesAnalysis` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  salesAnalyses(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SalesAnalysis_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SalesAnalysis_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SalesAnalysis_Having
+  ): [SalesAnalysis!]! @fdc_generated(from: "SalesAnalysis", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `SalesCompensation` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  salesCompensations(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SalesCompensation_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SalesCompensation_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SalesCompensation_Having
+  ): [SalesCompensation!]! @fdc_generated(from: "SalesCompensation", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `SalesOrder` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  salesOrders(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SalesOrder_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SalesOrder_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SalesOrder_Having
+  ): [SalesOrder!]! @fdc_generated(from: "SalesOrder", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `SalesOrderItem` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  salesOrderItems(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SalesOrderItem_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SalesOrderItem_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SalesOrderItem_Having
+  ): [SalesOrderItem!]! @fdc_generated(from: "SalesOrderItem", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `SalesRepresentative` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  salesRepresentatives(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SalesRepresentative_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SalesRepresentative_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SalesRepresentative_Having
+  ): [SalesRepresentative!]! @fdc_generated(from: "SalesRepresentative", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `ServiceContract` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  serviceContracts(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ServiceContract_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ServiceContract_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ServiceContract_Having
+  ): [ServiceContract!]! @fdc_generated(from: "ServiceContract", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Shareholder` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  shareholders(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Shareholder_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Shareholder_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Shareholder_Having
+  ): [Shareholder!]! @fdc_generated(from: "Shareholder", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `ShareholderTransaction` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  shareholderTransactions(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ShareholderTransaction_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ShareholderTransaction_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ShareholderTransaction_Having
+  ): [ShareholderTransaction!]! @fdc_generated(from: "ShareholderTransaction", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Supplier` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  suppliers(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Supplier_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Supplier_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Supplier_Having
+  ): [Supplier!]! @fdc_generated(from: "Supplier", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Time` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  times(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Time_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Time_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Time_Having
+  ): [Time!]! @fdc_generated(from: "Time", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Unit` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  units(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Unit_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Unit_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Unit_Having
+  ): [Unit!]! @fdc_generated(from: "Unit", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `User` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  users(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: User_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [User_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: User_Having
+  ): [User!]! @fdc_generated(from: "User", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `WorkCenter` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  workCenters(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: WorkCenter_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [WorkCenter_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: WorkCenter_Having
+  ): [WorkCenter!]! @fdc_generated(from: "WorkCenter", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `WorkOrder` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  workOrders(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: WorkOrder_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [WorkOrder_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: WorkOrder_Having
+  ): [WorkOrder!]! @fdc_generated(from: "WorkOrder", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Workstation` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  workstations(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Workstation_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Workstation_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Workstation_Having
+  ): [Workstation!]! @fdc_generated(from: "Workstation", purpose: QUERY_MULTIPLE)
+}
