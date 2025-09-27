@@ -31,7 +31,7 @@ import { connectorConfig } from '@dataconnect/generated';
 import { app } from '@/lib/firebase';
 import { Loader2 } from 'lucide-react';
 
-const dataConnect = getDataConnect(connectorConfig);
+const dataConnect = getDataConnect(connectorConfig, { app });
 if (process.env.NODE_ENV === 'development') {
     connectDataConnectEmulator(dataConnect, 'localhost', 9399);
 }
