@@ -24,9 +24,6 @@ const actions = [
     { label: 'Item Manufacturers', variant: 'default' },
     { label: 'Item Content', variant: 'secondary' },
     { label: 'Material Use Up Report', variant: 'default' },
-    { label: 'Copy Items', variant: 'destructive' },
-    { label: 'Process Manufacturing', variant: 'destructive' },
-    { label: 'Purchase Contracts', variant: 'destructive' },
 ] as const;
 
 
@@ -41,13 +38,6 @@ export function ItemMasterActions() {
                         variant={
                             action.variant === 'default' ? 'default' :
                             action.variant === 'secondary' ? 'secondary' : 'outline'
-                        }
-                        style={
-                            action.variant === 'destructive' ? { 
-                                backgroundColor: 'hsl(var(--muted))', 
-                                color: 'hsl(var(--foreground))',
-                                border: '1px solid hsl(var(--border))'
-                            } : {}
                         }
                     >
                         {action.label}

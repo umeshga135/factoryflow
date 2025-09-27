@@ -2,7 +2,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -65,7 +64,6 @@ export default function InventoryPage() {
   const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
   const [itemToEdit, setItemToEdit] = useState<InventoryItem | null>(null);
   const [itemToView, setItemToView] = useState<InventoryItem | null>(null);
-  const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -159,9 +157,11 @@ export default function InventoryPage() {
             Track and manage stock levels of raw materials and finished goods.
           </p>
         </div>
-        <Button onClick={handleAdd}>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add Item
+         <Button asChild>
+          <Link href="/inventory/item-master/new">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add Item
+          </Link>
         </Button>
       </div>
 
@@ -192,7 +192,7 @@ export default function InventoryPage() {
                 {items.map((item) => (
                   <TableRow key={item.id}>
                     <TableCell className="font-medium">
-                        <Link href="/inventory/item-master" className="text-primary hover:underline">
+                        <Link href={`/inventory/item-master/${item.id}`} className="text-primary hover:underline">
                             {item.sku}
                         </Link>
                     </TableCell>
