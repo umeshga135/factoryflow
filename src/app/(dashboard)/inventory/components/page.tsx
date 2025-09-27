@@ -74,8 +74,13 @@ export default function ComponentsPage() {
     const unsubscribe = onSnapshot(collection(firestore, 'inventory'), (snapshot) => {
       const itemsData = snapshot.docs.map(doc => {
         const data = doc.data();
-        let lastUpdated = data.lastUpdated instanceof Timestamp ? data.lastUpdated.toDate() : new Date();
-        return { id: doc.id, ...data, lastUpdated } as InventoryItem;
+        return {
+          id: doc.id,
+          ...data,
+          lastUpdated: data.lastUpdated instanceof Timestamp ? data.lastUpdated.toDate() : new Date(),
+          createdDate: data.createdDate instanceof Timestamp ? data.createdDate.toDate() : new Date(),
+          approvedDate: data.approvedDate instanceof Timestamp ? data.approvedDate.toDate() : undefined,
+        } as InventoryItem;
       });
       setItems(itemsData);
       setLoading(false);
