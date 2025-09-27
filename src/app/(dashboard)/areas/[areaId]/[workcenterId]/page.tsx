@@ -10,7 +10,7 @@ import { TargetVsActual } from "@/components/areas/TargetVsActual";
 import { CurrentSetup } from "@/components/areas/CurrentSetup";
 import { OeeDetails } from "@/components/areas/OeeDetails";
 import { RealtimeStatusTimeline } from "@/components/areas/RealtimeStatusTimeline";
-import { mixerWorkcenterData } from "@/lib/workcenter-data";
+import { allWorkcenterData, mixerWorkcenterData } from "@/lib/workcenter-data";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Home } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -18,7 +18,8 @@ import { Whiteboard } from "@/components/areas/Whiteboard";
 import { whiteboardData } from "@/lib/whiteboard-data";
 
 export default function WorkcenterPage({ params }: { params: { areaId: string, workcenterId: string } }) {
-    const data = mixerWorkcenterData;
+    const workcenterId = decodeURIComponent(params.workcenterId);
+    const data = allWorkcenterData[workcenterId] || mixerWorkcenterData;
 
     return (
         <div className="space-y-4">
@@ -33,7 +34,7 @@ export default function WorkcenterPage({ params }: { params: { areaId: string, w
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
-                        <span className="font-medium text-foreground">{decodeURIComponent(params.workcenterId).toUpperCase()}</span>
+                        <span className="font-medium text-foreground">{workcenterId.toUpperCase()}</span>
                     </BreadcrumbItem>
                 </BreadcrumbList>
             </Breadcrumb>
