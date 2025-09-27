@@ -125,3 +125,46 @@ I0927 16:09:18.220203    5519 dev.go:102] Listening on address (HTTP + gRPC): 12
 [debug] [2025-09-27T16:09:19.926Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
 [info] [Firebase Plugin] Stopping Data Connect toolkit
 [warn] ⚠  Data Connect Emulator has exited upon receiving signal: SIGINT 
+[debug] [2025-09-27T19:18:22.892Z] [Firebase Plugin] Activating Firebase extension.
+[debug] [2025-09-27T19:18:45.486Z] [Firebase Plugin] requireAuthWrapper
+[debug] [2025-09-27T19:18:45.489Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-27T19:18:45.520Z] [Firebase Plugin] VSCode notification server listening on port 40001
+[info] [Firebase Plugin] Starting Data Connect toolkit (version 2.13.0) on port 50001
+[debug] [2025-09-27T19:18:51.529Z] I0927 19:18:50.696183     807 control.go:94] [/emulator/studio-9928651282-ef8ea-service 3870] UpdateResources(): done
+Schema: sources: schema/schema.gql [21597B] 
+Connector "default": sources: example/default.gql [824B] 
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:50.696183     807 control.go:94] [/emulator/studio-9928651282-ef8ea-service 3870] UpdateResources(): done\nSchema: sources: schema/schema.gql [21597B] \nConnector \"default\": sources: example/default.gql [824B] \n"}}
+[debug] [2025-09-27T19:18:51.535Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"dataconnect"},"message":"Ignoring unsupported arg: auto_download"}}
+[debug] [2025-09-27T19:18:51.538Z] Ignoring unsupported arg: port {"metadata":{"emulator":{"name":"dataconnect"},"message":"Ignoring unsupported arg: port"}}
+[debug] [2025-09-27T19:18:51.539Z] Starting Data Connect Emulator with command {"binary":"/home/user/.cache/firebase/emulators/dataconnect-emulator-2.13.0","args":["--logtostderr","-v=2","dev","--listen=localhost:50001","--config_dir=/home/user/studio/dataconnect","--enable_output_schema_extensions=true","--enable_output_generated_sdk=true"],"optionalArgs":["listen","config_dir","enable_output_schema_extensions","enable_output_generated_sdk"],"joinArgs":true,"shell":false,"port":9399} {"metadata":{"emulator":{"name":"dataconnect"},"message":"Starting Data Connect Emulator with command {\"binary\":\"/home/user/.cache/firebase/emulators/dataconnect-emulator-2.13.0\",\"args\":[\"--logtostderr\",\"-v=2\",\"dev\",\"--listen=localhost:50001\",\"--config_dir=/home/user/studio/dataconnect\",\"--enable_output_schema_extensions=true\",\"--enable_output_generated_sdk=true\"],\"optionalArgs\":[\"listen\",\"config_dir\",\"enable_output_schema_extensions\",\"enable_output_generated_sdk\"],\"joinArgs\":true,\"shell\":false,\"port\":9399}"}}
+[info] i  dataconnect: Data Connect Emulator logging to dataconnect-debug.log {"metadata":{"emulator":{"name":"dataconnect"},"message":"Data Connect Emulator logging to dataconnect-debug.log"}}
+[debug] [2025-09-27T19:18:52.323Z] I0927 19:18:51.646710     814 load.go:31] Reloading schema and connectors...
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:51.646710     814 load.go:31] Reloading schema and connectors...\n"}}
+[debug] [2025-09-27T19:18:55.521Z] I0927 19:18:55.519567     814 control.go:94] [/emulator/studio-9928651282-ef8ea-service 3a74] UpdateResources(): done
+Schema: sources: schema/schema.gql [21597B] 
+Connector "default": sources: example/default.gql [824B] 
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:55.519567     814 control.go:94] [/emulator/studio-9928651282-ef8ea-service 3a74] UpdateResources(): done\nSchema: sources: schema/schema.gql [21597B] \nConnector \"default\": sources: example/default.gql [824B] \n"}}
+[debug] [2025-09-27T19:18:58.518Z] I0927 19:18:58.517675     814 codegen.go:82] [connector "default" javascriptSdk] Generating sources into "/home/user/studio/src/dataconnect-generated"
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:58.517675     814 codegen.go:82] [connector \"default\" javascriptSdk] Generating sources into \"/home/user/studio/src/dataconnect-generated\"\n"}}
+[debug] [2025-09-27T19:18:58.613Z] I0927 19:18:58.612001     814 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: prelude.gql [73251B] main/implicit.gql [77628B] main/input.gql [1372671B] main/relation.gql [781611B] main/query.gql [102455B] main/mutation.gql [280740B] 
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:58.612001     814 collector.go:107] schema extensions wrote into \"/home/user/studio/dataconnect/.dataconnect/schema\"\nGenerated sources: prelude.gql [73251B] main/implicit.gql [77628B] main/input.gql [1372671B] main/relation.gql [781611B] main/query.gql [102455B] main/mutation.gql [280740B] \n"}}
+[debug] [2025-09-27T19:18:58.621Z] I0927 19:18:58.619982     814 collector.go:107] connector "default" javascriptSdk wrote into "/home/user/studio/src/dataconnect-generated"
+Generated sources: index.cjs.js [2118B] package.json [863B] README.md [22027B] react/index.d.ts [2142B] react/package.json [460B] react/index.cjs.js [1747B] react/esm/index.esm.js [1653B] index.d.ts [11066B] esm/index.esm.js [1836B] esm/package.json [17B] react/esm/package.json [17B] react/README.md [28311B] 
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:58.619982     814 collector.go:107] connector \"default\" javascriptSdk wrote into \"/home/user/studio/src/dataconnect-generated\"\nGenerated sources: index.cjs.js [2118B] package.json [863B] README.md [22027B] react/index.d.ts [2142B] react/package.json [460B] react/index.cjs.js [1747B] react/esm/index.esm.js [1653B] index.d.ts [11066B] esm/index.esm.js [1836B] esm/package.json [17B] react/esm/package.json [17B] react/README.md [28311B] \n"}}
+[debug] [2025-09-27T19:18:58.631Z] I0927 19:18:58.631532     814 installsdk.go:55] Package @dataconnect/generated is already installed. Skipping installation
+I0927 19:18:58.631598     814 load.go:109] Finished reloading
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:58.631532     814 installsdk.go:55] Package @dataconnect/generated is already installed. Skipping installation\nI0927 19:18:58.631598     814 load.go:109] Finished reloading\n"}}
+[debug] [2025-09-27T19:18:58.655Z] I0927 19:18:58.655657     814 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:50001
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:58.655657     814 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:50001\n"}}
+[debug] [2025-09-27T19:18:59.834Z] I0927 19:18:59.830930     814 engine.go:169] [/emulator/studio-9928651282-ef8ea-service 3a74] ExecuteGraphqlRead IntrospectionQuery: succeeded. 
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 19:18:59.830930     814 engine.go:169] [/emulator/studio-9928651282-ef8ea-service 3a74] ExecuteGraphqlRead IntrospectionQuery: succeeded. \n"}}
+[error] [Firebase Plugin] error:  {}
+[debug] [2025-09-27T19:19:13.158Z] Running auto auth
+[debug] [2025-09-27T19:19:13.189Z] No OAuth tokens found
+[debug] [2025-09-27T19:19:13.190Z] [Firebase Plugin] User found:  umeshga135@gmail.com
+[info] [Firebase Plugin] (Core:Project) New user detected, fetching projects
+[debug] [2025-09-27T19:19:13.193Z] No OAuth tokens found
+[debug] [2025-09-27T19:19:13.197Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=1000
+[debug] [2025-09-27T19:19:13.606Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-09-27T19:19:13.607Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]

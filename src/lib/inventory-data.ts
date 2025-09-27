@@ -68,4 +68,17 @@ export const inventoryItems: InventoryItem[] = [
     imageUrl: 'https://picsum.photos/seed/inv-bearing/600/400',
     description: 'Standard bearing set for rotating assemblies.',
   },
+  {
+    id: 'ele-con-122',
+    name: '6 PIN MALE CONNECTOR W/STRAIN RELIEF',
+    sku: 'ELE-CON-122',
+    category: 'Raw Material',
+    quantity: 100,
+    location: 'Warehouse C, Bin 42',
+    unitCost: 3.25,
+    supplier: 'Connectors Inc.',
+    lastUpdated: subDays(now, 3),
+    imageUrl: 'https://picsum.photos/seed/ele-con-122/600/400',
+    description: '6-pin male connector with included strain relief hardware.',
+  },
 ];
