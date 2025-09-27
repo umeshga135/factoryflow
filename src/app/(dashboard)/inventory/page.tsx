@@ -78,6 +78,10 @@ export default function InventoryPage() {
       });
       setItems(itemsData);
       setLoading(false);
+    },
+    (error) => {
+      console.error("Error fetching inventory: ", error);
+      setLoading(false); // Ensure loading is turned off on error
     });
     return () => unsubscribe();
   }, []);
