@@ -1,6 +1,9 @@
 
 'use client';
 
+import { useState, useEffect } from 'react';
+import { doc, onSnapshot } from 'firebase/firestore';
+import { firestore } from '@/lib/firebase';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { OeeChart } from "@/components/areas/OeeChart";
 import { OperationActions } from "@/components/areas/OperationActions";
@@ -10,16 +13,49 @@ import { TargetVsActual } from "@/components/areas/TargetVsActual";
 import { CurrentSetup } from "@/components/areas/CurrentSetup";
 import { OeeDetails } from "@/components/areas/OeeDetails";
 import { RealtimeStatusTimeline } from "@/components/areas/RealtimeStatusTimeline";
-import { allWorkcenterData, mixerWorkcenterData } from "@/lib/workcenter-data";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { Home } from "lucide-react";
+import { Home, Loader2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Whiteboard } from "@/components/areas/Whiteboard";
 import { whiteboardData } from "@/lib/whiteboard-data";
+import type { WorkcenterData } from '@/lib/types';
+import { mixerWorkcenterData } from '@/lib/workcenter-data'; // For default/fallback data
 
 export default function WorkcenterPage({ params }: { params: { areaId: string, workcenterId: string } }) {
     const workcenterId = decodeURIComponent(params.workcenterId);
-    const data = allWorkcenterData[workcenterId] || mixerWorkcenterData;
+    const [data, setData] = useState<WorkcenterData | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        if (!workcenterId) return;
+
+        setLoading(true);
+        const docRef = doc(firestore, 'workcenter_operations', workcenterId);
+        const unsubscribe = onSnapshot(docRef, (docSnap) => {
+            if (docSnap.exists()) {
+                setData(docSnap.data() as WorkcenterData);
+            } else {
+                console.warn(`No data found for workcenter: ${workcenterId}. Using default.`);
+                setData(mixerWorkcenterData); // Fallback to default data
+            }
+            setLoading(false);
+        }, (error) => {
+            console.error(`Error fetching workcenter data for ${workcenterId}:`, error);
+            setData(mixerWorkcenterData); // Fallback on error
+            setLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, [workcenterId]);
+
+    if (loading || !data) {
+        return (
+            <div className="flex items-center justify-center h-full">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <span className="ml-2">Loading Workcenter Data...</span>
+            </div>
+        )
+    }
 
     return (
         <div className="space-y-4">

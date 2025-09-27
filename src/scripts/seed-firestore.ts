@@ -1,8 +1,10 @@
 
+
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
 import { areaWorkcenters as mockWorkcenters } from '../lib/areas-data';
+import { allWorkcenterData } from '../lib/workcenter-data';
 import type { Area, AreaWorkcenter } from '../lib/types';
 
 
@@ -88,7 +90,7 @@ async function seedDatabase() {
   const workcentersCol = collection(db, 'workcenters');
   workcenters.forEach(workcenter => {
       const { workcenterCode, ...rest } = workcenter;
-      const docRef = doc(workcentersCol, workcenterCode);
+      const docRef = doc(workcentersCol, workcenter.workcenter.toLowerCase());
       const dataToSet = {
           ...rest,
           areaId: 'CookieDemo', // Hard-coded for this example
@@ -99,6 +101,14 @@ async function seedDatabase() {
       batch.set(docRef, dataToSet);
   });
   console.log('Workcenters prepared for batch.');
+
+  // Seed Workcenter Operations data
+  const workcenterOpsCol = collection(db, 'workcenter_operations');
+  Object.entries(allWorkcenterData).forEach(([id, data]) => {
+      const docRef = doc(workcenterOpsCol, id);
+      batch.set(docRef, data);
+  });
+  console.log('Workcenter operations data prepared for batch.');
 
 
   try {

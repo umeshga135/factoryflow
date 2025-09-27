@@ -1,4 +1,5 @@
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -329,6 +330,7 @@ export interface AreaWorkcenter {
 
 
 export interface WorkcenterData {
+    id?: string;
     oeeDay: number;
     targetVsActual: {
         change: number;
