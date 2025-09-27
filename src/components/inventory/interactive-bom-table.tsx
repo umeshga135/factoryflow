@@ -20,6 +20,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 import { saveBom, deleteBomComponent } from '@/app/actions/inventory';
@@ -33,11 +34,12 @@ interface BomRowProps {
   onDelete: (id: string) => void;
   onEdit: (item: BomItem) => void;
   onCopy: (item: BomItem) => void;
+  onAddSubItem: (parentId: string) => void;
   onToggle: (id: string) => void;
   isExpanded: boolean;
 }
 
-const BomRow: React.FC<BomRowProps> = ({ item, level, onUpdate, onDelete, onEdit, onCopy, onToggle, isExpanded }) => {
+const BomRow: React.FC<BomRowProps> = ({ item, level, onUpdate, onDelete, onEdit, onCopy, onAddSubItem, onToggle, isExpanded }) => {
   const [quantity, setQuantity] = useState(item.quantity || 0);
   const hasChildren = item.children && item.children.length > 0;
 
@@ -64,10 +66,19 @@ const BomRow: React.FC<BomRowProps> = ({ item, level, onUpdate, onDelete, onEdit
                     {isExpanded ? <MinusSquare className="h-4 w-4" /> : <PlusSquare className="h-4 w-4" />}
                 </Button>
             )}
-            <span className={!hasChildren ? 'ml-7' : ''}>{item.id}</span>
+             {!hasChildren && item.children !== undefined && ( // Show expander for folders with no children yet
+                 <Button variant="ghost" size="icon" className="h-6 w-6 mr-1" onClick={() => onToggle(item.id)}>
+                    {isExpanded ? <MinusSquare className="h-4 w-4" /> : <PlusSquare className="h-4 w-4" />}
+                </Button>
+            )}
+             {!hasChildren && item.children === undefined && (
+                <div className="w-7 mr-1"></div>
+             )}
+            <span className="font-semibold">{item.id}</span>
         </div>
       </TableCell>
       <TableCell>{item.description}</TableCell>
+       <TableCell>{level}</TableCell>
       <TableCell>
         <Input 
             type="number"
@@ -85,6 +96,8 @@ const BomRow: React.FC<BomRowProps> = ({ item, level, onUpdate, onDelete, onEdit
                 <Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
+                <DropdownMenuItem onClick={() => onAddSubItem(item.id)}><Plus className="mr-2 h-4 w-4"/>Add Sub-component</DropdownMenuItem>
+                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => onEdit(item)}><Edit className="mr-2 h-4 w-4"/>Edit</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => onCopy(item)}><Copy className="mr-2 h-4 w-4"/>Copy</DropdownMenuItem>
                 <AlertDialog>
@@ -137,7 +150,7 @@ export function InteractiveBomTable({ initialBoms }: { initialBoms: BomItem[] })
 
   const handleDelete = async (componentId: string) => {
        try {
-            await deleteBomComponent(componentId);
+            await deleteBomComponent(initialBoms[0].id, componentId);
             toast({ title: 'Component Deleted', description: 'The BOM component has been removed.' });
             router.refresh();
         } catch (error) {
@@ -151,7 +164,6 @@ export function InteractiveBomTable({ initialBoms }: { initialBoms: BomItem[] })
         return nodes.map(node => {
           if (node.id === id) {
             const updatedNode = { ...node, quantity: newQty };
-            handleSave(findAndModifyRoot(node.id, updatedNode));
             return updatedNode;
           }
           if (node.children) {
@@ -160,24 +172,9 @@ export function InteractiveBomTable({ initialBoms }: { initialBoms: BomItem[] })
           return node;
         });
     };
-    const findAndModifyRoot = (targetId: string, updatedNode: BomItem): BomItem => {
-        let rootBom = boms.find(bom => bom.id === targetId || (bom.children && bom.children.some(child => child.id === targetId)));
-        if (!rootBom) throw new Error("Could not find root BOM for update");
-        
-        if (rootBom.id === targetId) {
-            return updatedNode;
-        }
-
-        const updateChildren = (nodes: BomItem[]): BomItem[] => {
-            return nodes.map(n => {
-                if (n.id === targetId) return updatedNode;
-                if (n.children) return {...n, children: updateChildren(n.children)};
-                return n;
-            })
-        }
-        return {...rootBom, children: updateChildren(rootBom.children || [])};
-    }
-    setBoms(findAndModify);
+    const newBoms = findAndModify(boms);
+    setBoms(newBoms);
+    handleSave(newBoms[0]);
   };
 
   const handleEdit = (item: BomItem) => {
@@ -195,14 +192,56 @@ export function InteractiveBomTable({ initialBoms }: { initialBoms: BomItem[] })
     setItemToEdit(null);
     setIsDialogOpen(true);
   }
+  
+  const handleAddSubItem = (parentId: string) => {
+    setEditParentId(parentId);
+    setItemToEdit(null);
+    setIsDialogOpen(true);
+  };
 
   const handleSaveItem = (itemData: BomItem) => {
-    // This logic is complex because we need to find the root BOM to save.
-    // A better implementation would have parent IDs and a flatter structure in Firestore.
-    // For now, we will just show a success toast and refresh the page to show server changes.
-    toast({ title: 'Action not fully implemented', description: 'Saving new/edited sub-items requires a more complex data structure. Refreshing data from server.' });
+    const newItem: BomItem = { ...itemData, children: itemData.children || [] };
+
+    const findAndAdd = (nodes: BomItem[]): BomItem[] => {
+        return nodes.map(node => {
+          if (node.id === editParentId) {
+              const newChildren = [...(node.children || []), newItem];
+              return { ...node, children: newChildren };
+          }
+          if (node.children) {
+            return { ...node, children: findAndAdd(node.children) };
+          }
+          return node;
+        });
+    };
+
+    let newBoms;
+    if (editParentId) { // Adding a sub-item
+        newBoms = findAndAdd(boms);
+    } else if (itemToEdit) { // Editing an item
+         // A more complex implementation is needed to find and replace
+         toast({ title: 'Action not fully implemented', description: 'Editing items requires a more complex data structure. Refreshing data from server.' });
+         router.refresh();
+         newBoms = boms;
+    } else { // Adding a new top-level item
+        newBoms = [...boms, newItem];
+    }
+    
+    setBoms(newBoms);
+    if(newBoms.length > 0) {
+        const rootBomToSave = newBoms.find(b => {
+            const hasChild = (nodes: BomItem[]): boolean => {
+                return nodes.some(n => n.id === (editParentId || itemData.id) || (n.children && hasChild(n.children)));
+            };
+            return b.id === (editParentId || itemData.id) || (b.children && hasChild(b.children));
+        });
+        if(rootBomToSave) {
+            handleSave(rootBomToSave);
+        }
+    }
     setIsDialogOpen(false);
-    router.refresh();
+    setEditParentId(null);
+    setItemToEdit(null);
   }
 
    const toggleExpand = (id: string) => {
@@ -229,6 +268,7 @@ export function InteractiveBomTable({ initialBoms }: { initialBoms: BomItem[] })
                 onDelete={() => handleDelete(item.id)}
                 onEdit={handleEdit}
                 onCopy={handleCopy}
+                onAddSubItem={handleAddSubItem}
                 onToggle={toggleExpand}
                 isExpanded={isExpanded}
             />
@@ -254,8 +294,9 @@ export function InteractiveBomTable({ initialBoms }: { initialBoms: BomItem[] })
         <Table>
             <TableHeader>
             <TableRow>
-                <TableHead>ID</TableHead>
+                <TableHead className="w-[350px]">ID</TableHead>
                 <TableHead>Description</TableHead>
+                <TableHead>Level</TableHead>
                 <TableHead>Quantity</TableHead>
                 <TableHead>Unit</TableHead>
                 <TableHead>Flags</TableHead>
@@ -263,7 +304,7 @@ export function InteractiveBomTable({ initialBoms }: { initialBoms: BomItem[] })
             </TableRow>
             </TableHeader>
             <TableBody>
-                {renderRows(boms, 0)}
+                {renderRows(boms, 1)}
             </TableBody>
         </Table>
         </div>
