@@ -1,3 +1,4 @@
+
 import { ItemMaster } from './types';
 
 export const itemMasterData: ItemMaster = {
@@ -90,6 +91,9 @@ export const itemMasterData: ItemMaster = {
         warehouse: 'MAIN',
         warehouseName: 'Ossid LLC',
         safetyStock: 0.0,
+        lotTracked: true,
+        snTracked: false,
+        issueBy: 'lot',
         quantities: {
             onHand: 0.0,
             onOrder: 0.0,
@@ -103,6 +107,11 @@ export const itemMasterData: ItemMaster = {
         costs: {
             unitCost: 0.0,
             currentUnitCost: 0.0,
+            materialCost: 0.0,
+            laborCost: 0.0,
+            fixOvhdCost: 0.0,
+            varOvhdCost: 0.0,
+            outsideCost: 0.0,
         },
         stats: {
             purchasedYtd: 0.0,

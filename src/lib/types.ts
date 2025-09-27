@@ -1,5 +1,4 @@
 
-
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -238,6 +237,9 @@ export interface ItemMaster extends InventoryItem {
         warehouse: string;
         warehouseName: string;
         safetyStock: number;
+        lotTracked: boolean;
+        snTracked: boolean;
+        issueBy: string;
         quantities: {
             onHand: number;
             onOrder: number;
@@ -251,6 +253,11 @@ export interface ItemMaster extends InventoryItem {
         costs: {
             unitCost: number;
             currentUnitCost: number;
+            materialCost?: number;
+            laborCost?: number;
+            fixOvhdCost?: number;
+            varOvhdCost?: number;
+            outsideCost?: number;
         };
         stats: {
             purchasedYtd: number;
