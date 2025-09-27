@@ -106,6 +106,12 @@ export default function DocumentControlPage() {
     setDisplayedDocuments(filtered);
     setExpandedFolders(new Set(filtered.filter(d => d.isFolder).map(d => d.id)));
   };
+  
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileSelect = () => {
+    fileInputRef.current?.click();
+  };
 
   const handleAddDocument = (newDocument: Omit<Document, 'id' | 'isFolder' | 'parentId' | 'revision' | 'revisionDate'> & { file: File }) => {
     const docToAdd: Document = {
@@ -224,6 +230,20 @@ export default function DocumentControlPage() {
     toast({
       title: "Items Deleted",
       description: `${toDelete.size} items have been deleted.`
+    });
+  };
+
+  const handleDownload = () => {
+    selectedIds.forEach(id => {
+      const doc = documents.find(d => d.id === id);
+      if (doc && !doc.isFolder && doc.url) {
+        const link = document.createElement('a');
+        link.href = doc.url;
+        link.download = doc.name || 'download';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
     });
   };
 
@@ -414,7 +434,7 @@ export default function DocumentControlPage() {
             </AlertDialog>
 
             <Button variant="ghost" size="sm">Properties</Button>
-            <Button variant="ghost" size="sm"><FileDown className="h-4 w-4 mr-2" />Download</Button>
+            <Button variant="ghost" size="sm" onClick={handleDownload} disabled={selectedIds.size === 0}><FileDown className="h-4 w-4 mr-2" />Download</Button>
             <Button variant="ghost" size="sm"><Mail className="h-4 w-4 mr-2" />Email</Button>
             <Button variant="ghost" size="sm"><History className="h-4 w-4 mr-2" />Revision History</Button>
             <Button variant="ghost" size="sm"><ListTree className="h-4 w-4 mr-2" />Distribution Log</Button>
