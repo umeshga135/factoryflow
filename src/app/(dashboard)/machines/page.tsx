@@ -16,6 +16,7 @@ import { collection, onSnapshot, doc, deleteDoc } from 'firebase/firestore';
 import type { Machine } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { saveMachine, deleteMachine } from '@/app/actions/machines';
+import { Button } from '@/components/ui/button';
 
 export default function MachinesPage() {
   const [machines, setMachines] = useState<Machine[]>([]);
