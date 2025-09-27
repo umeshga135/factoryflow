@@ -30,6 +30,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/fbdataconnect/:path*',
+        destination: 'http://localhost:9399/:path*', // Proxy to Emulator
+      },
+    ]
+  },
 };
 
 export default nextConfig;
