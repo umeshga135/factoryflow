@@ -27,6 +27,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Document } from '@/lib/document-data';
 import { useToast } from '@/hooks/use-toast';
 import { Upload } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Document name is required.'),
@@ -45,7 +46,6 @@ interface AddDocumentDialogProps {
 
 export function AddDocumentDialog({ isOpen, setIsOpen, onSave, folders }: AddDocumentDialogProps) {
   const { toast } = useToast();
-  const fileInputRef = useRef<HTMLInputElement>(null);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -69,10 +69,6 @@ export function AddDocumentDialog({ isOpen, setIsOpen, onSave, folders }: AddDoc
     onSave(values);
   }
 
-  const handleFileSelect = () => {
-    fileInputRef.current?.click();
-  }
-
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent className="sm:max-w-md">
@@ -89,23 +85,20 @@ export function AddDocumentDialog({ isOpen, setIsOpen, onSave, folders }: AddDoc
                 <FormItem>
                   <FormLabel>File</FormLabel>
                   <FormControl>
-                    <>
-                      <Input 
-                        type="file" 
-                        className="hidden" 
-                        ref={fileInputRef}
-                        onChange={(e) => {
-                            if(e.target.files?.[0]) {
-                                onChange(e.target.files[0])
-                            }
-                        }}
-                        {...rest}
-                      />
-                      <Button type="button" variant="outline" className="w-full" onClick={handleFileSelect}>
-                          <Upload className="mr-2 h-4 w-4" />
-                          {selectedFile ? `Selected: ${selectedFile.name}` : 'Choose a file...'}
-                      </Button>
-                    </>
+                    <label className={cn("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 w-full cursor-pointer")}>
+                        <Upload className="mr-2 h-4 w-4" />
+                        <span>{selectedFile ? `Selected: ${selectedFile.name}` : 'Choose a file...'}</span>
+                        <Input 
+                            type="file" 
+                            className="sr-only" 
+                            onChange={(e) => {
+                                if(e.target.files?.[0]) {
+                                    onChange(e.target.files[0])
+                                }
+                            }}
+                            {...rest}
+                        />
+                    </label>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
