@@ -13,6 +13,7 @@ import { bomData } from '@/lib/bom-data';
 import { accountsPayable, accountsReceivable } from '@/lib/accounting-data';
 import { employees } from '@/lib/hr-data';
 import { salesOrders } from '@/lib/sales-data';
+import { processes as sampleProcesses } from '@/lib/processes-data';
 import type { Area, AreaWorkcenter, BomItem, InventoryItem } from '@/lib/types';
 
 // Your web app's Firebase configuration
@@ -178,6 +179,13 @@ async function performSeed() {
   salesOrders.forEach(order => {
     const docRef = doc(salesOrdersCol, order.id);
     batch.set(docRef, order);
+  });
+
+  // Seed Processes
+  const processesCol = collection(db, 'processes');
+  sampleProcesses.forEach(process => {
+    const docRef = doc(processesCol);
+    batch.set(docRef, process);
   });
 
   await batch.commit();
