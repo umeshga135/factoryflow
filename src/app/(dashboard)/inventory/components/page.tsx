@@ -192,8 +192,12 @@ export default function ComponentsPage() {
                     <TableHead className="text-right">Safety Stock</TableHead>
                     <TableHead>Created By</TableHead>
                     <TableHead>Created Date</TableHead>
+                    <TableHead>Approved By</TableHead>
+                    <TableHead>Approved Date</TableHead>
                     <TableHead>Manufacturer</TableHead>
+                    <TableHead>Mfr. Part #</TableHead>
                     <TableHead>Lead Time</TableHead>
+                    <TableHead>Quotation ID</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -216,8 +220,12 @@ export default function ComponentsPage() {
                       <TableCell className="text-right">{item.safetyStock}</TableCell>
                       <TableCell>{item.createdBy}</TableCell>
                       <TableCell>{format(new Date(item.createdDate), 'P')}</TableCell>
+                      <TableCell>{item.approvedBy}</TableCell>
+                      <TableCell>{item.approvedDate ? format(new Date(item.approvedDate), 'P') : 'N/A'}</TableCell>
                       <TableCell>{item.manufacturer}</TableCell>
+                      <TableCell>{item.manufacturerPartNumber}</TableCell>
                       <TableCell>{item.leadTime} days</TableCell>
+                      <TableCell>{item.quotationId}</TableCell>
                       <TableCell className="text-right">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
