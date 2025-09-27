@@ -26,6 +26,7 @@ export async function saveInventoryItem(itemData: Omit<InventoryItem, 'id' | 'la
             await addDoc(inventoryCollection, dataToSave);
         }
         revalidatePath('/inventory');
+        revalidatePath('/inventory/components');
     } catch (error) {
         console.error('Error saving inventory item:', error);
         throw new Error('Could not save inventory item.');
@@ -37,6 +38,7 @@ export async function deleteInventoryItem(id: string) {
         const itemRef = doc(firestore, 'inventory', id);
         await deleteDoc(itemRef);
         revalidatePath('/inventory');
+        revalidatePath('/inventory/components');
     } catch (error) {
         console.error('Error deleting inventory item:', error);
         throw new Error('Could not delete inventory item.');
@@ -118,28 +120,19 @@ export async function deleteBomComponent(itemId: string, componentId: string): P
 export async function searchInventoryItems(searchTerm: string): Promise<InventoryItem[]> {
   try {
     const inventoryRef = collection(firestore, 'inventory');
-    const q = query(
-      inventoryRef,
-      or(
-        where('name', '>=', searchTerm),
-        where('name', '<=', searchTerm + '\uf8ff'),
-        where('sku', '>=', searchTerm),
-        where('sku', '<=', searchTerm + '\uf8ff')
-      )
-    );
+    const querySnapshot = await getDocs(inventoryRef);
     
-    const querySnapshot = await getDocs(q);
     const items = querySnapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data(),
       lastUpdated: (doc.data().lastUpdated as any).toDate(),
     } as InventoryItem));
 
-    // Client-side filtering as Firestore doesn't support complex text search well
+    // Perform case-insensitive filtering on the server
     const lowerCaseSearchTerm = searchTerm.toLowerCase();
     return items.filter(item => 
-        item.name.toLowerCase().includes(lowerCaseSearchTerm) || 
-        item.sku.toLowerCase().includes(lowerCaseSearchTerm)
+        (item.name && item.name.toLowerCase().includes(lowerCaseSearchTerm)) || 
+        (item.sku && item.sku.toLowerCase().includes(lowerCaseSearchTerm))
     );
     
   } catch (error) {
