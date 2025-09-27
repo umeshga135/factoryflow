@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import {
   Card,
   CardContent,
@@ -45,16 +45,73 @@ import {
 import { documents as initialDocuments, type Document } from '@/lib/document-data';
 import { AddDocumentDialog } from '@/components/document-control/add-document-dialog';
 import { useToast } from '@/hooks/use-toast';
-import Link from 'next/link';
+import { cn } from '@/lib/utils';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 export default function DocumentControlPage() {
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
+  const [displayedDocuments, setDisplayedDocuments] = useState<Document[]>(initialDocuments);
+
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const { toast } = useToast();
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
     new Set(documents.filter(d => d.isFolder).map(d => d.id))
   );
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+
+  // Filter states
+  const [nameFilter, setNameFilter] = useState('');
+  const [idFilter, setIdFilter] = useState('');
+  const [noteFilter, setNoteFilter] = useState('');
+  
+  const handleSearch = () => {
+    let filtered = initialDocuments.filter(doc => {
+        const nameMatch = nameFilter ? doc.name?.toLowerCase().includes(nameFilter.toLowerCase()) : true;
+        const idMatch = idFilter ? doc.docId?.toLowerCase().includes(idFilter.toLowerCase()) : true;
+        const noteMatch = noteFilter ? doc.note?.toLowerCase().includes(noteFilter.toLowerCase()) : true;
+        
+        // If it's a child, we also check if its parent matches
+        if (doc.parentId) {
+             if (nameMatch || idMatch || noteMatch) return true;
+        }
+
+        return nameMatch && idMatch && noteMatch;
+    });
+
+    // include parents of filtered documents
+    const allIds = new Set(filtered.map(d => d.id));
+    filtered.forEach(doc => {
+      let parentId = doc.parentId;
+      while(parentId) {
+        if (!allIds.has(parentId)) {
+          const parent = initialDocuments.find(d => d.id === parentId);
+          if (parent) {
+            filtered.push(parent);
+            allIds.add(parent.id);
+          }
+          parentId = parent?.parentId || null;
+        } else {
+          parentId = null;
+        }
+      }
+    })
+    
+    setDisplayedDocuments(filtered);
+    // Expand all folders to show search results
+    setExpandedFolders(new Set(filtered.filter(d => d.isFolder).map(d => d.id)));
+  };
 
   const handleAddDocument = (newDocument: Omit<Document, 'id' | 'isFolder' | 'parentId' | 'revision' | 'revisionDate'> & {file: File}) => {
     const docToAdd: Document = {
@@ -69,7 +126,9 @@ export default function DocumentControlPage() {
       parentId: newDocument.folderId,
       url: URL.createObjectURL(newDocument.file),
     }
-    setDocuments(prev => [...prev, docToAdd]);
+    const newDocs = [...documents, docToAdd];
+    setDocuments(newDocs);
+    setDisplayedDocuments(newDocs);
     toast({
         title: 'Document Uploaded',
         description: `"${newDocument.name}" has been successfully uploaded.`
@@ -89,16 +148,96 @@ export default function DocumentControlPage() {
     });
   };
 
-  const renderRows = (parentId: string | null = null, level = 0) => {
-    return documents
+  const handleSelect = (docId: string, isSelected: boolean) => {
+    setSelectedIds(prev => {
+        const newSet = new Set(prev);
+        const doc = displayedDocuments.find(d => d.id === docId);
+        if (!doc) return newSet;
+
+        const allChildren: string[] = [];
+        const getChildren = (id: string) => {
+            const children = displayedDocuments.filter(d => d.parentId === id);
+            children.forEach(c => {
+                allChildren.push(c.id);
+                if (c.isFolder) getChildren(c.id);
+            });
+        };
+        if(doc.isFolder) getChildren(docId);
+
+        if (isSelected) {
+            newSet.add(docId);
+            allChildren.forEach(childId => newSet.add(childId));
+        } else {
+            newSet.delete(docId);
+            allChildren.forEach(childId => newSet.delete(childId));
+        }
+        return newSet;
+    });
+  };
+
+ const handleSelectAll = (isSelected: boolean) => {
+    if (isSelected) {
+      setSelectedIds(new Set(displayedDocuments.map(d => d.id)));
+    } else {
+      setSelectedIds(new Set());
+    }
+  };
+
+  const isAllSelected = useMemo(() => {
+    if (displayedDocuments.length === 0) return false;
+    return displayedDocuments.every(d => selectedIds.has(d.id));
+  }, [selectedIds, displayedDocuments]);
+
+  const handleDelete = () => {
+    if (selectedIds.size === 0) return;
+
+    let toDelete = new Set(selectedIds);
+    let allDocs = [...documents];
+
+    // Cascade delete for folders
+    selectedIds.forEach(id => {
+      const doc = documents.find(d => d.id === id);
+      if(doc && doc.isFolder) {
+        const getChildrenRecursive = (pid: string) => {
+          documents.forEach(d => {
+            if (d.parentId === pid) {
+              toDelete.add(d.id);
+              if (d.isFolder) {
+                getChildrenRecursive(d.id);
+              }
+            }
+          });
+        };
+        getChildrenRecursive(id);
+      }
+    });
+
+    const newDocs = allDocs.filter(doc => !toDelete.has(doc.id));
+    setDocuments(newDocs);
+    setDisplayedDocuments(newDocs);
+    setSelectedIds(new Set());
+    toast({
+        title: "Items Deleted",
+        description: `${toDelete.size} items have been deleted.`
+    });
+  }
+
+  const renderRows = (parentId: string | null = null, level = 0): JSX.Element[] => {
+    return displayedDocuments
       .filter(doc => doc.parentId === parentId)
       .flatMap(doc => {
         const isExpanded = expandedFolders.has(doc.id);
-        const hasChildren = documents.some(child => child.parentId === doc.id);
+        const hasChildren = displayedDocuments.some(child => child.parentId === doc.id);
+        const isSelected = selectedIds.has(doc.id);
 
         const row = (
-          <TableRow key={doc.id}>
-            <TableCell><Checkbox /></TableCell>
+          <TableRow key={doc.id} data-state={isSelected ? "selected" : ""}>
+            <TableCell>
+                 <Checkbox 
+                    checked={isSelected} 
+                    onCheckedChange={(checked) => handleSelect(doc.id, !!checked)}
+                />
+            </TableCell>
             <TableCell style={{ paddingLeft: `${level * 20 + 16}px` }}>
               <div className="flex items-center gap-2">
                 {doc.isFolder ? (
@@ -113,7 +252,7 @@ export default function DocumentControlPage() {
                   </button>
                 ) : (
                   <>
-                    <div className="w-4"></div>
+                    <div className="w-4 ml-1 mr-1"></div>
                     <FileIcon className="h-5 w-5 text-muted-foreground"/>
                     {doc.url ? (
                       <a href={doc.url} target="_blank" rel="noopener noreferrer" download={doc.name} className="text-primary hover:underline">
@@ -138,7 +277,6 @@ export default function DocumentControlPage() {
         return [row, ...children];
       });
   };
-
 
   return (
     <div className="space-y-4">
@@ -169,11 +307,11 @@ export default function DocumentControlPage() {
             </div>
              <div className="space-y-2">
                 <label className="text-sm font-medium">Document Name</label>
-                <Input placeholder="Document name..." />
+                <Input placeholder="Document name..." value={nameFilter} onChange={e => setNameFilter(e.target.value)} />
             </div>
              <div className="space-y-2">
                 <label className="text-sm font-medium">Doc ID</label>
-                <Input placeholder="Document ID..." />
+                <Input placeholder="Document ID..." value={idFilter} onChange={e => setIdFilter(e.target.value)} />
             </div>
             <div className="space-y-2">
                 <label className="text-sm font-medium">Type</label>
@@ -194,7 +332,7 @@ export default function DocumentControlPage() {
                 <div className="flex items-center gap-2">
                      <Button variant="link" className="p-0 h-auto">Hide Filters</Button>
                      <Button variant="link" className="p-0 h-auto">Save As Default</Button>
-                     <Button>Search</Button>
+                     <Button onClick={handleSearch}>Search</Button>
                 </div>
             </div>
              <div className="space-y-2">
@@ -213,7 +351,7 @@ export default function DocumentControlPage() {
             </div>
             <div className="space-y-2">
                 <label className="text-sm font-medium">Note</label>
-                <Input placeholder="Note..." />
+                <Input placeholder="Note..." value={noteFilter} onChange={e => setNoteFilter(e.target.value)} />
             </div>
             <div className="space-y-2">
                 <label className="text-sm font-medium">Group</label>
@@ -240,7 +378,24 @@ export default function DocumentControlPage() {
                     </DropdownMenuContent>
                 </DropdownMenu>
                 <Button variant="ghost" size="sm"><Pencil className="h-4 w-4 mr-2"/>Edit</Button>
-                <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4 mr-2"/>Delete</Button>
+                <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" disabled={selectedIds.size === 0}><Trash2 className="h-4 w-4 mr-2"/>Delete</Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This will permanently delete the selected {selectedIds.size} item(s). This action cannot be undone.
+                        </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+
                 <Button variant="ghost" size="sm">Properties</Button>
                 <Button variant="ghost" size="sm"><FileDown className="h-4 w-4 mr-2"/>Download</Button>
                 <Button variant="ghost" size="sm"><Mail className="h-4 w-4 mr-2"/>Email</Button>
@@ -265,7 +420,12 @@ export default function DocumentControlPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[50px]"><Checkbox /></TableHead>
+                <TableHead className="w-[50px]">
+                    <Checkbox
+                        checked={isAllSelected}
+                        onCheckedChange={handleSelectAll}
+                    />
+                </TableHead>
                 <TableHead>Document Name</TableHead>
                 <TableHead>Doc ID</TableHead>
                 <TableHead>Note</TableHead>
