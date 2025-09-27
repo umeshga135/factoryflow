@@ -133,7 +133,7 @@ export default function InventoryPage() {
 
 
   const handleRowClick = (item: InventoryItem) => {
-    router.push('/inventory/item-master');
+    handleViewDetails(item);
   }
 
   return (
