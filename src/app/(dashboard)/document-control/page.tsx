@@ -116,7 +116,7 @@ export default function DocumentControlPage() {
                     <div className="w-4"></div>
                     <FileIcon className="h-5 w-5 text-muted-foreground"/>
                     {doc.url ? (
-                      <a href={doc.url} target="_blank" rel="noopener noreferrer" download className="text-primary hover:underline">
+                      <a href={doc.url} target="_blank" rel="noopener noreferrer" download={doc.name} className="text-primary hover:underline">
                         {doc.name}
                       </a>
                     ) : (
