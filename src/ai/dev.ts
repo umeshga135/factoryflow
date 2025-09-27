@@ -10,6 +10,9 @@ import { express } from 'genkit/plugins';
 import * as z from 'zod';
 import cors from 'cors';
 
+// Important: Data Connect requires its flows to be imported to be registered.
+import '../dataconnect/example/accounts';
+
 const helloFlow = defineFlow(
   {
     name: 'helloFlow',
