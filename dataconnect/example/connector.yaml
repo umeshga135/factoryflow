@@ -4,5 +4,5 @@ generate:
     - outputDir: ../../src/dataconnect-generated
       package: "@dataconnect/generated"
       packageJsonDir: ../..
-      react: false
+      react: true
       angular: false
