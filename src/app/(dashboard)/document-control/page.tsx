@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import {
   Card,
   CardContent,
@@ -54,6 +54,7 @@ export default function DocumentControlPage() {
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
     new Set(documents.filter(d => d.isFolder).map(d => d.id))
   );
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleAddDocument = (newDocument: Omit<Document, 'id' | 'isFolder' | 'parentId' | 'revision' | 'revisionDate'> & {file: File}) => {
     const docToAdd: Document = {
@@ -115,9 +116,9 @@ export default function DocumentControlPage() {
                     <div className="w-4"></div>
                     <FileIcon className="h-5 w-5 text-muted-foreground"/>
                     {doc.url ? (
-                      <Link href={doc.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                      <a href={doc.url} target="_blank" rel="noopener noreferrer" download className="text-primary hover:underline">
                         {doc.name}
-                      </Link>
+                      </a>
                     ) : (
                       <span>{doc.name}</span>
                     )}
