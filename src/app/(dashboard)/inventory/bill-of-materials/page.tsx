@@ -1,55 +1,14 @@
 
-'use client';
 
-import { useState, useEffect } from 'react';
-import { getBomForItem, saveBom, deleteBomComponent } from '@/app/actions/inventory';
-import { InteractiveBomTable } from '@/components/inventory/interactive-bom-table';
+import { getAllBoms } from '@/app/actions/inventory';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ArrowLeft, ChevronsRight } from 'lucide-react';
 import Link from 'next/link';
-import type { BomItem } from '@/lib/types';
-import { useToast } from '@/hooks/use-toast';
 
-export default function BillOfMaterialsPage() {
-    const [bomData, setBomData] = useState<BomItem | null>(null);
-    const [loading, setLoading] = useState(true);
-    const { toast } = useToast();
-
-    const itemId = 'ele-con-122'; // Default item for now
-
-    const fetchBom = async () => {
-        setLoading(true);
-        const data = await getBomForItem(itemId);
-        setBomData(data);
-        setLoading(false);
-    };
-
-    useEffect(() => {
-        fetchBom();
-    }, []);
-
-    const handleSave = async (updatedBom: BomItem) => {
-        try {
-            await saveBom(itemId, updatedBom);
-            toast({ title: 'BOM Saved', description: 'The Bill of Materials has been updated.' });
-            fetchBom(); // Re-fetch to show updated data
-        } catch (error) {
-            toast({ variant: 'destructive', title: 'Error', description: 'Failed to save BOM.' });
-        }
-    };
-    
-    const handleDelete = async (componentId: string, parentId: string | null) => {
-        if (!bomData) return;
-        try {
-            await deleteBomComponent(itemId, componentId);
-            toast({ title: 'Component Deleted', description: 'The BOM component has been removed.' });
-            fetchBom(); // Re-fetch to show updated data
-        } catch (error) {
-            toast({ variant: 'destructive', title: 'Error', description: 'Failed to delete component.' });
-        }
-    };
-
+export default async function BillOfMaterialsListPage() {
+    const boms = await getAllBoms();
 
     return (
         <div className="space-y-4">
@@ -62,26 +21,47 @@ export default function BillOfMaterialsPage() {
                 <div>
                     <h1 className="text-2xl font-bold">Bill of Materials</h1>
                     <p className="text-muted-foreground">
-                        Manage the hierarchical bill of materials for an item.
+                        Select a Bill of Materials to view its components.
                     </p>
                 </div>
             </div>
             
             <Card>
                 <CardHeader>
-                    <CardTitle>Item: {itemId.toUpperCase()}</CardTitle>
-                    <CardDescription>6 PIN MALE CONNECTOR W/STRAIN RELIEF</CardDescription>
+                    <CardTitle>Top-Level Assemblies</CardTitle>
+                    <CardDescription>This is a list of all main assemblies with a Bill of Materials.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {loading ? (
-                        <div className="flex justify-center items-center h-64">
-                            <Loader2 className="h-8 w-8 animate-spin" />
-                        </div>
-                    ) : bomData ? (
-                        <InteractiveBomTable bom={bomData} onSave={handleSave} onDelete={handleDelete} />
-                    ) : (
-                        <p>Could not find the Bill of Materials for item "{itemId}". Please run the seed script to populate data.</p>
-                    )}
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Item ID</TableHead>
+                                <TableHead>Description</TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {boms.length === 0 ? (
+                                <TableRow>
+                                    <TableCell colSpan={3} className="text-center h-24">No Bill of Materials found. Please run the seed script.</TableCell>
+                                </TableRow>
+                            ) : (
+                                boms.map(bom => (
+                                    <TableRow key={bom.id}>
+                                        <TableCell className="font-medium">{bom.id.toUpperCase()}</TableCell>
+                                        <TableCell>{bom.description}</TableCell>
+                                        <TableCell className="text-right">
+                                            <Button asChild variant="outline" size="sm">
+                                                <Link href={`/inventory/bill-of-materials/${bom.id}`}>
+                                                    View Components <ChevronsRight className="ml-2 h-4 w-4" />
+                                                </Link>
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            )}
+                        </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
         </div>

@@ -2,7 +2,7 @@
 'use server';
 
 import { firestore } from '@/lib/firebase';
-import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp, getDoc } from 'firebase/firestore';
+import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp, getDoc, getDocs } from 'firebase/firestore';
 import type { InventoryItem, BomItem } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
@@ -43,6 +43,20 @@ export async function deleteInventoryItem(id: string) {
     }
 }
 
+export async function getAllBoms(): Promise<BomItem[]> {
+    try {
+        const bomsSnapshot = await getDocs(collection(firestore, 'boms'));
+        if (bomsSnapshot.empty) {
+            console.log('No BOMs found.');
+            return [];
+        }
+        return bomsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as BomItem));
+    } catch (error) {
+        console.error('Error fetching all BOMs:', error);
+        throw new Error('Could not fetch Bills of Materials.');
+    }
+}
+
 export async function getBomForItem(itemId: string): Promise<BomItem | null> {
   try {
     const bomDoc = await getDoc(doc(firestore, 'boms', itemId));
@@ -62,6 +76,7 @@ export async function saveBom(itemId: string, bomData: BomItem): Promise<void> {
         const bomDocRef = doc(firestore, 'boms', itemId);
         await setDoc(bomDocRef, bomData, { merge: true });
         revalidatePath(`/inventory/bill-of-materials`);
+        revalidatePath(`/inventory/bill-of-materials/${itemId}`);
     } catch (error) {
         console.error('Error saving BOM:', error);
         throw new Error('Could not save Bill of Materials.');
@@ -93,6 +108,7 @@ export async function deleteBomComponent(itemId: string, componentId: string): P
 
         await setDoc(bomDocRef, bomData);
         revalidatePath(`/inventory/bill-of-materials`);
+        revalidatePath(`/inventory/bill-of-materials/${itemId}`);
     } catch (error) {
         console.error('Error deleting BOM component:', error);
         throw new Error('Could not delete BOM component.');

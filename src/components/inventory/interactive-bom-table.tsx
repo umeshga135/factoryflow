@@ -52,8 +52,8 @@ const BomRow: React.FC<BomRowProps> = ({ item, level, onUpdate, onDelete, onEdit
 
   return (
     <TableRow>
-      <TableCell className="text-center">{level + 1}</TableCell>
-      <TableCell style={{ paddingLeft: `${level * 24 + 16}px` }}>
+      <TableCell className="text-center">{level}</TableCell>
+      <TableCell style={{ paddingLeft: `${level * 24 + 16 - 24}px` }}>
         {item.id}
       </TableCell>
       <TableCell>{item.description}</TableCell>
@@ -101,7 +101,7 @@ const BomRow: React.FC<BomRowProps> = ({ item, level, onUpdate, onDelete, onEdit
 };
 
 
-export function InteractiveBomTable({ bom, onSave, onDelete: performDelete }: { bom: BomItem, onSave: (bom: BomItem) => void, onDelete: (id: string, parentId: string | null) => void }) {
+export function InteractiveBomTable({ bom, onSave, onDelete: performDelete }: { bom: BomItem, onSave: (bom: BomItem) => void, onDelete: (id: string) => void }) {
   const [bomData, setBomData] = useState(bom);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [itemToEdit, setItemToEdit] = useState<Partial<BomItem> | null>(null);
@@ -187,7 +187,7 @@ export function InteractiveBomTable({ bom, onSave, onDelete: performDelete }: { 
         item={item} 
         level={level} 
         onUpdate={handleUpdateQuantity}
-        onDelete={performDelete}
+        onDelete={() => performDelete(item.id)}
         onEdit={handleEdit}
         onCopy={handleCopy}
        />,
@@ -220,7 +220,7 @@ export function InteractiveBomTable({ bom, onSave, onDelete: performDelete }: { 
             </TableRow>
             </TableHeader>
             <TableBody>
-            {bomData.children && renderRows(bomData.children, 0)}
+            {bomData.children && renderRows(bomData.children, 1)}
             </TableBody>
         </Table>
         </div>
