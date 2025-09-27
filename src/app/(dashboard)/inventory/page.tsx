@@ -47,6 +47,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import Link from 'next/link';
 
 
 const categoryVariants: {
@@ -189,18 +190,22 @@ export default function InventoryPage() {
               </TableHeader>
               <TableBody>
                 {items.map((item) => (
-                  <TableRow key={item.id} className="cursor-pointer" onClick={() => handleRowClick(item)}>
-                    <TableCell className="font-medium">{item.sku}</TableCell>
-                    <TableCell>{item.name}</TableCell>
-                    <TableCell>
+                  <TableRow key={item.id}>
+                    <TableCell className="font-medium">
+                        <Link href="/inventory/item-master" className="text-primary hover:underline">
+                            {item.sku}
+                        </Link>
+                    </TableCell>
+                    <TableCell onClick={() => handleRowClick(item)} className="cursor-pointer">{item.name}</TableCell>
+                    <TableCell onClick={() => handleRowClick(item)} className="cursor-pointer">
                       <Badge variant={categoryVariants[item.category]}>
                         {item.category}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right">{item.quantity}</TableCell>
-                    <TableCell className="text-right">${item.unitCost.toFixed(2)}</TableCell>
-                    <TableCell>{item.location}</TableCell>
-                    <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
+                    <TableCell onClick={() => handleRowClick(item)} className="cursor-pointer text-right">{item.quantity}</TableCell>
+                    <TableCell onClick={() => handleRowClick(item)} className="cursor-pointer text-right">${item.unitCost.toFixed(2)}</TableCell>
+                    <TableCell onClick={() => handleRowClick(item)} className="cursor-pointer">{item.location}</TableCell>
+                    <TableCell className="text-right">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" className="h-8 w-8 p-0">
