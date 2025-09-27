@@ -1,0 +1,242 @@
+
+'use client';
+
+import { useState, useEffect } from 'react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { MoreHorizontal, PlusCircle, Loader2, Copy, Pencil, Trash2 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import type { InventoryItem } from '@/lib/types';
+import { AddEditInventoryItemDialog } from '@/components/inventory/add-edit-inventory-item-dialog';
+import { firestore } from '@/lib/firebase';
+import { collection, onSnapshot, Timestamp } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
+import { saveInventoryItem, deleteInventoryItem } from '@/app/actions/inventory';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
+const categoryVariants: {
+  [key: string]: 'default' | 'secondary' | 'outline';
+} = {
+  'Raw Material': 'secondary',
+  'Finished Good': 'default',
+  'Work in Progress': 'outline',
+};
+
+export default function ComponentsPage() {
+  const [items, setItems] = useState<InventoryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [itemToEdit, setItemToEdit] = useState<InventoryItem | null>(null);
+  const [isCopying, setIsCopying] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const unsubscribe = onSnapshot(collection(firestore, 'inventory'), (snapshot) => {
+      const itemsData = snapshot.docs.map(doc => {
+        const data = doc.data();
+        let lastUpdated = data.lastUpdated instanceof Timestamp ? data.lastUpdated.toDate() : new Date();
+        return { id: doc.id, ...data, lastUpdated } as InventoryItem;
+      });
+      setItems(itemsData);
+      setLoading(false);
+    }, (error) => {
+      console.error("Error fetching inventory components:", error);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const handleAdd = () => {
+    setItemToEdit(null);
+    setIsCopying(false);
+    setIsDialogOpen(true);
+  };
+
+  const handleEdit = (item: InventoryItem) => {
+    setItemToEdit(item);
+    setIsCopying(false);
+    setIsDialogOpen(true);
+  };
+  
+  const handleCopy = (item: InventoryItem) => {
+    setItemToEdit({ ...item, sku: `${item.sku}-COPY` });
+    setIsCopying(true);
+    setIsDialogOpen(true);
+  };
+
+  const handleDelete = async (itemId: string) => {
+    try {
+      await deleteInventoryItem(itemId);
+      toast({
+        title: 'Component Deleted',
+        description: 'The inventory component has been successfully deleted.',
+      });
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to delete the component.',
+      });
+    }
+  };
+
+  const handleSave = async (itemData: Omit<InventoryItem, 'id' | 'lastUpdated' | 'imageUrl' | 'description'>) => {
+    try {
+      const idToSave = isCopying ? undefined : itemToEdit?.id;
+      await saveInventoryItem(itemData, idToSave);
+      toast({
+        title: itemToEdit && !isCopying ? 'Component Updated' : 'Component Added',
+        description: `The component "${itemData.name}" has been saved.`,
+      });
+      setIsDialogOpen(false);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to save the component.',
+      });
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      <AddEditInventoryItemDialog
+        isOpen={isDialogOpen}
+        setIsOpen={setIsDialogOpen}
+        onSave={handleSave}
+        inventoryItem={itemToEdit}
+      />
+      
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">Component Management</h1>
+          <p className="text-muted-foreground">
+            Browse, add, and manage all inventory components.
+          </p>
+        </div>
+        <Button onClick={handleAdd}>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Add Component
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>All Components</CardTitle>
+          <CardDescription>A comprehensive list of all components in your inventory.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {loading ? (
+             <div className="flex items-center justify-center h-48">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>SKU</TableHead>
+                  <TableHead>Item Name</TableHead>
+                  <TableHead>Category</TableHead>
+                  <TableHead className="text-right">Quantity</TableHead>
+                  <TableHead className="text-right">Unit Cost</TableHead>
+                  <TableHead>Location</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {items.map((item) => (
+                  <TableRow key={item.id}>
+                    <TableCell className="font-medium">{item.sku}</TableCell>
+                    <TableCell>{item.name}</TableCell>
+                    <TableCell>
+                      <Badge variant={categoryVariants[item.category]}>
+                        {item.category}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">{item.quantity}</TableCell>
+                    <TableCell className="text-right">${item.unitCost.toFixed(2)}</TableCell>
+                    <TableCell>{item.location}</TableCell>
+                    <TableCell className="text-right">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" className="h-8 w-8 p-0">
+                            <span className="sr-only">Open menu</span>
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                          <DropdownMenuItem onClick={() => handleEdit(item)}>
+                            <Pencil className="mr-2 h-4 w-4" />
+                            Edit
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleCopy(item)}>
+                            <Copy className="mr-2 h-4 w-4" />
+                            Copy
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                           <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                  <div className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors text-destructive focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50">
+                                      <Trash2 className="mr-2 h-4 w-4" />
+                                      Delete
+                                  </div>
+                              </AlertDialogTrigger>
+                               <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                      This action cannot be undone. This will permanently delete this component.
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleDelete(item.id)}>Delete</AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

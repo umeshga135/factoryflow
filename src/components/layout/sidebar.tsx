@@ -42,6 +42,7 @@ import {
   Brush,
   Layout,
   GitMerge,
+  Component
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -63,6 +64,7 @@ const menuItems = [
   { href: '/purchasing', label: 'Purchasing', icon: Truck },
   { href: '/products', label: 'Products', icon: Package },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
+  { href: '/inventory/components', label: 'Components', icon: Component },
   { href: '/inventory/bill-of-materials', label: 'BOM', icon: GitMerge },
   { href: '/quality', label: 'Quality', icon: ShieldCheck },
   { href: '/control-plan', label: 'Control Plan', icon: FileCheck },
