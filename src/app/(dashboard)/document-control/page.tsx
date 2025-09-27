@@ -5,9 +5,7 @@ import { useState } from 'react';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import {
   Table,
@@ -38,8 +36,9 @@ import {
   Mail,
   History,
   ListTree,
-  ShieldAlert,
-  Settings2,
+  File as FileIcon,
+  PlusSquare,
+  MinusSquare,
   FileUp,
   FolderPlus,
 } from 'lucide-react';
@@ -51,6 +50,9 @@ export default function DocumentControlPage() {
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const { toast } = useToast();
+  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
+    new Set(documents.filter(d => d.isFolder).map(d => d.id))
+  );
 
   const handleAddDocument = (newDocument: Omit<Document, 'id' | 'isFolder' | 'parentId' | 'revision' | 'revisionDate'> & {file: File}) => {
     const docToAdd: Document = {
@@ -62,7 +64,7 @@ export default function DocumentControlPage() {
       revisionDate: new Date().toLocaleDateString(),
       size: Math.round(newDocument.file.size / 1024),
       isFolder: false,
-      parentId: null, // This would be set to the selected folder's ID
+      parentId: newDocument.folderId,
     }
     setDocuments(prev => [...prev, docToAdd]);
     toast({
@@ -71,6 +73,63 @@ export default function DocumentControlPage() {
     })
     setIsAddDialogOpen(false);
   }
+
+  const toggleFolder = (folderId: string) => {
+    setExpandedFolders(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(folderId)) {
+        newSet.delete(folderId);
+      } else {
+        newSet.add(folderId);
+      }
+      return newSet;
+    });
+  };
+
+  const renderRows = (parentId: string | null = null, level = 0) => {
+    return documents
+      .filter(doc => doc.parentId === parentId)
+      .flatMap(doc => {
+        const isExpanded = expandedFolders.has(doc.id);
+        const hasChildren = documents.some(child => child.parentId === doc.id);
+
+        const row = (
+          <TableRow key={doc.id}>
+            <TableCell><Checkbox /></TableCell>
+            <TableCell style={{ paddingLeft: `${level * 20 + 16}px` }}>
+              <div className="flex items-center gap-2">
+                {doc.isFolder ? (
+                  <button onClick={() => toggleFolder(doc.id)} className="flex items-center gap-2">
+                    {hasChildren ? (
+                      isExpanded ? <MinusSquare className="h-4 w-4" /> : <PlusSquare className="h-4 w-4" />
+                    ) : (
+                      <div className="w-4"></div>
+                    )}
+                    <Folder className="h-5 w-5 text-muted-foreground"/>
+                    <span className="font-medium">{doc.name}</span>
+                  </button>
+                ) : (
+                  <>
+                    <div className="w-4"></div>
+                    <FileIcon className="h-5 w-5 text-muted-foreground"/>
+                    <span>{doc.name}</span>
+                  </>
+                )}
+              </div>
+            </TableCell>
+            <TableCell>{doc.docId}</TableCell>
+            <TableCell>{doc.note}</TableCell>
+            <TableCell>{doc.revision}</TableCell>
+            <TableCell>{doc.revisionDate}</TableCell>
+            <TableCell>{doc.size}</TableCell>
+          </TableRow>
+        );
+
+        const children = doc.isFolder && isExpanded ? renderRows(doc.id, level + 1) : [];
+        return [row, ...children];
+      });
+  };
+
 
   return (
     <div className="space-y-4">
@@ -190,7 +249,7 @@ export default function DocumentControlPage() {
                 </DropdownMenu>
             </div>
              <div className="pt-2">
-                <p className="text-sm text-muted-foreground">Documents > Standard Operating Procedures</p>
+                <p className="text-sm text-muted-foreground">Documents</p>
              </div>
         </CardHeader>
         <CardContent>
@@ -207,20 +266,7 @@ export default function DocumentControlPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {documents.map((doc) => (
-                <TableRow key={doc.id} className="cursor-pointer">
-                  <TableCell><Checkbox /></TableCell>
-                  <TableCell className="font-medium flex items-center gap-2">
-                    <Folder className="h-5 w-5 text-muted-foreground"/>
-                    {doc.name}
-                  </TableCell>
-                  <TableCell>{doc.docId}</TableCell>
-                  <TableCell>{doc.note}</TableCell>
-                  <TableCell>{doc.revision}</TableCell>
-                  <TableCell>{doc.revisionDate}</TableCell>
-                  <TableCell>{doc.size}</TableCell>
-                </TableRow>
-              ))}
+              {renderRows()}
             </TableBody>
           </Table>
         </CardContent>
