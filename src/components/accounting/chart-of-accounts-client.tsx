@@ -24,7 +24,7 @@ import { useListActiveAccounts } from '@dataconnect/generated/react';
 
 export function ChartOfAccountsClient() {
   const [isAddAccountOpen, setIsAddAccountOpen] = useState(false);
-  const { data: accounts, isLoading, isError } = useListActiveAccounts();
+  const { data: accountsData, isLoading, isError } = useListActiveAccounts();
 
   const handleSaveAccount = (newAccount: any) => {
     // This would typically involve a mutation call and re-fetching the data.
@@ -50,6 +50,8 @@ export function ChartOfAccountsClient() {
           </Card>
       )
   }
+
+  const accounts = accountsData?.accounts || [];
 
   return (
     <>
@@ -78,7 +80,7 @@ export function ChartOfAccountsClient() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {accounts?.accounts.map((account) => (
+              {accounts.map((account) => (
                 <TableRow key={account.id}>
                   <TableCell>{account.accountNumber}</TableCell>
                   <TableCell>{account.accountName}</TableCell>

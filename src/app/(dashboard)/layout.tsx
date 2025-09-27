@@ -7,6 +7,7 @@ import Header from '@/components/layout/header';
 import { auth } from '@/lib/firebase';
 import { signInAnonymously } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
+import { Providers } from '@/components/shared/providers';
 
 export default function DashboardLayout({
   children,
@@ -34,14 +35,16 @@ export default function DashboardLayout({
   }, [toast]);
 
   return (
-    <SidebarProvider>
-      <div className="flex min-h-screen">
-        <AppSidebar />
-        <SidebarInset className="flex flex-1 flex-col">
-          <Header />
-          <main className="flex-1 p-4 md:p-6 lg:p-8 relative">{children}</main>
-        </SidebarInset>
-      </div>
-    </SidebarProvider>
+    <Providers>
+      <SidebarProvider>
+        <div className="flex min-h-screen">
+          <AppSidebar />
+          <SidebarInset className="flex flex-1 flex-col">
+            <Header />
+            <main className="flex-1 p-4 md:p-6 lg:p-8 relative">{children}</main>
+          </SidebarInset>
+        </div>
+      </SidebarProvider>
+    </Providers>
   );
 }
