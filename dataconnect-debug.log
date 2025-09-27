@@ -1,13 +1,8 @@
-I0927 15:59:34.381429    4489 load.go:31] Reloading schema and connectors...
-E0927 15:59:34.392218    4489 load.go:63] Could not generate extensions: rpc error: code = NotFound desc = no schema found for service "studio-9928651282-ef8ea-service". No service has a schema.
-E0927 15:59:34.392276    4489 load.go:73] Could not load sources: 
+I0927 16:09:18.174816    5519 load.go:31] Reloading schema and connectors...
+E0927 16:09:18.189005    5519 load.go:63] Could not generate extensions: rpc error: code = NotFound desc = no schema found for service "studio-9928651282-ef8ea-service". No service has a schema.
+E0927 16:09:18.189100    5519 load.go:73] Could not load sources: 
 Errors: schema/mutations.gql:2:1: Unexpected Name "mutation"
-I0927 15:59:34.398703    4489 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+I0927 16:09:18.197137    5519 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
 Generated sources: prelude.gql [73251B] 
-I0927 15:59:34.398859    4489 collector.go:114] schema extensions deleted obsolete file "/home/user/studio/dataconnect/.dataconnect/schema/main/implicit.gql"
-I0927 15:59:34.399271    4489 collector.go:114] schema extensions deleted obsolete file "/home/user/studio/dataconnect/.dataconnect/schema/main/input.gql"
-I0927 15:59:34.399401    4489 collector.go:114] schema extensions deleted obsolete file "/home/user/studio/dataconnect/.dataconnect/schema/main/mutation.gql"
-I0927 15:59:34.399465    4489 collector.go:114] schema extensions deleted obsolete file "/home/user/studio/dataconnect/.dataconnect/schema/main/query.gql"
-I0927 15:59:34.399686    4489 collector.go:114] schema extensions deleted obsolete file "/home/user/studio/dataconnect/.dataconnect/schema/main/relation.gql"
-I0927 15:59:34.399726    4489 load.go:74] Finished reloading
-I0927 15:59:34.418113    4489 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:50001
+I0927 16:09:18.197243    5519 load.go:74] Finished reloading
+I0927 16:09:18.220203    5519 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:50001

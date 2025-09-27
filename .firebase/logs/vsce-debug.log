@@ -64,3 +64,64 @@ I0927 15:59:34.418113    4489 dev.go:102] Listening on address (HTTP + gRPC): 12
 [error] [Firebase Plugin] error:  {}
 [info] [Firebase Plugin] Stopping Data Connect toolkit
 [warn] ⚠  Data Connect Emulator has exited upon receiving signal: SIGINT 
+[debug] [2025-09-27T16:08:53.304Z] [Firebase Plugin] Activating Firebase extension.
+[debug] [2025-09-27T16:09:14.444Z] [Firebase Plugin] requireAuthWrapper
+[debug] [2025-09-27T16:09:14.447Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-27T16:09:14.448Z] > authorizing via signed-in user (umeshga135@gmail.com)
+[debug] [2025-09-27T16:09:14.456Z] No OAuth tokens found
+[debug] [2025-09-27T16:09:14.458Z] No OAuth tokens found
+[debug] [2025-09-27T16:09:14.459Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-27T16:09:14.460Z] > authorizing via signed-in user (umeshga135@gmail.com)
+[debug] [2025-09-27T16:09:14.460Z] [Firebase Plugin] User found:  umeshga135@gmail.com
+[info] [Firebase Plugin] (Core:Project) New user detected, fetching projects
+[debug] [2025-09-27T16:09:14.469Z] No OAuth tokens found
+[debug] [2025-09-27T16:09:14.477Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=1000
+[debug] [2025-09-27T16:09:14.668Z] [Firebase Plugin] VSCode notification server listening on port 40001
+[info] [Firebase Plugin] Starting Data Connect toolkit (version 2.13.0) on port 50001
+[debug] [2025-09-27T16:09:18.030Z] W0927 16:09:18.024773    5512 build.go:56] Failed to construct deployment metadata: rpc error: code = NotFound desc = no schema found for service "studio-9928651282-ef8ea-service". No service has a schema.
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"W0927 16:09:18.024773    5512 build.go:56] Failed to construct deployment metadata: rpc error: code = NotFound desc = no schema found for service \"studio-9928651282-ef8ea-service\". No service has a schema.\n"}}
+[debug] [2025-09-27T16:09:18.034Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"dataconnect"},"message":"Ignoring unsupported arg: auto_download"}}
+[debug] [2025-09-27T16:09:18.036Z] Ignoring unsupported arg: port {"metadata":{"emulator":{"name":"dataconnect"},"message":"Ignoring unsupported arg: port"}}
+[debug] [2025-09-27T16:09:18.038Z] Starting Data Connect Emulator with command {"binary":"/home/user/.cache/firebase/emulators/dataconnect-emulator-2.13.0","args":["--logtostderr","-v=2","dev","--listen=localhost:50001","--config_dir=/home/user/studio/dataconnect","--enable_output_schema_extensions=true","--enable_output_generated_sdk=true"],"optionalArgs":["listen","config_dir","enable_output_schema_extensions","enable_output_generated_sdk"],"joinArgs":true,"shell":false,"port":9399} {"metadata":{"emulator":{"name":"dataconnect"},"message":"Starting Data Connect Emulator with command {\"binary\":\"/home/user/.cache/firebase/emulators/dataconnect-emulator-2.13.0\",\"args\":[\"--logtostderr\",\"-v=2\",\"dev\",\"--listen=localhost:50001\",\"--config_dir=/home/user/studio/dataconnect\",\"--enable_output_schema_extensions=true\",\"--enable_output_generated_sdk=true\"],\"optionalArgs\":[\"listen\",\"config_dir\",\"enable_output_schema_extensions\",\"enable_output_generated_sdk\"],\"joinArgs\":true,\"shell\":false,\"port\":9399}"}}
+[info] i  dataconnect: Data Connect Emulator logging to dataconnect-debug.log {"metadata":{"emulator":{"name":"dataconnect"},"message":"Data Connect Emulator logging to dataconnect-debug.log"}}
+[debug] [2025-09-27T16:09:18.276Z] [Firebase Plugin] Value of process.env.MONOSPACE_ENV: true
+[debug] [2025-09-27T16:09:18.277Z] [Firebase Plugin] requireAuthWrapper
+[debug] [2025-09-27T16:09:18.280Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-27T16:09:18.281Z] > authorizing via signed-in user (umeshga135@gmail.com)
+[debug] [2025-09-27T16:09:18.284Z] [Firebase Plugin] Value of process.env.MONOSPACE_ENV: true
+[debug] [2025-09-27T16:09:18.285Z] [Firebase Plugin] requireAuthWrapper
+[debug] [2025-09-27T16:09:18.287Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-27T16:09:18.290Z] > authorizing via signed-in user (umeshga135@gmail.com)
+[debug] [2025-09-27T16:09:18.295Z] Emulator locator file path: /tmp/hub-studio-9928651282-ef8ea.json
+[debug] [2025-09-27T16:09:18.296Z] Found emulator locator with different version: {"version":"14.17.0","origins":["http://127.0.0.1:4400"]}, CLI_VERSION: 14.16.0
+[debug] [2025-09-27T16:09:18.297Z] >>> [apiv2][query] GET http://127.0.0.1:4400/emulators [none]
+[debug] [2025-09-27T16:09:18.319Z] No OAuth tokens found
+[debug] [2025-09-27T16:09:18.321Z] No OAuth tokens found
+[debug] [2025-09-27T16:09:18.327Z] [Firebase Plugin] User found:  umeshga135@gmail.com
+[debug] [2025-09-27T16:09:18.331Z] [Firebase Plugin] User found:  umeshga135@gmail.com
+[info] [Firebase Plugin] (Core:Project) New user detected, fetching projects
+[debug] [2025-09-27T16:09:18.334Z] No OAuth tokens found
+[info] [Firebase Plugin] (Core:Project) New user detected, fetching projects
+[debug] [2025-09-27T16:09:18.336Z] No OAuth tokens found
+[debug] [2025-09-27T16:09:18.338Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=1000
+[debug] [2025-09-27T16:09:18.350Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=1000
+[debug] [2025-09-27T16:09:19.416Z] I0927 16:09:18.174816    5519 load.go:31] Reloading schema and connectors...
+E0927 16:09:18.189005    5519 load.go:63] Could not generate extensions: rpc error: code = NotFound desc = no schema found for service "studio-9928651282-ef8ea-service". No service has a schema.
+E0927 16:09:18.189100    5519 load.go:73] Could not load sources: 
+Errors: schema/mutations.gql:2:1: Unexpected Name "mutation"
+I0927 16:09:18.197137    5519 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: prelude.gql [73251B] 
+I0927 16:09:18.197243    5519 load.go:74] Finished reloading
+I0927 16:09:18.220203    5519 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:50001
+ {"metadata":{"emulator":{"name":"dataconnect"},"message":"I0927 16:09:18.174816    5519 load.go:31] Reloading schema and connectors...\nE0927 16:09:18.189005    5519 load.go:63] Could not generate extensions: rpc error: code = NotFound desc = no schema found for service \"studio-9928651282-ef8ea-service\". No service has a schema.\nE0927 16:09:18.189100    5519 load.go:73] Could not load sources: \nErrors: schema/mutations.gql:2:1: Unexpected Name \"mutation\"\nI0927 16:09:18.197137    5519 collector.go:107] schema extensions wrote into \"/home/user/studio/dataconnect/.dataconnect/schema\"\nGenerated sources: prelude.gql [73251B] \nI0927 16:09:18.197243    5519 load.go:74] Finished reloading\nI0927 16:09:18.220203    5519 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:50001\n"}}
+[debug] [2025-09-27T16:09:19.560Z] <<< [apiv2][status] GET http://127.0.0.1:4400/emulators 200
+[debug] [2025-09-27T16:09:19.563Z] <<< [apiv2][body] GET http://127.0.0.1:4400/emulators {"hub":{"listen":[{"address":"127.0.0.1","family":"IPv4","port":4400}],"name":"hub","host":"127.0.0.1","port":4400},"logging":{"listen":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"name":"logging","host":"127.0.0.1","port":4500},"dataconnect":{"listen":[{"address":"127.0.0.1","family":"IPv4","port":9399}],"name":"dataconnect","host":"127.0.0.1","port":9399,"pid":2884,"timeout":10000}}
+[debug] [2025-09-27T16:09:19.783Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-09-27T16:09:19.786Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[debug] [2025-09-27T16:09:19.878Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-09-27T16:09:19.886Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[error] [Firebase Plugin] error:  {}
+[debug] [2025-09-27T16:09:19.923Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-09-27T16:09:19.926Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] [Firebase Plugin] Stopping Data Connect toolkit
+[warn] ⚠  Data Connect Emulator has exited upon receiving signal: SIGINT 
