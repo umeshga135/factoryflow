@@ -4,6 +4,7 @@
 import { firestore } from '@/lib/firebase';
 import { collection, addDoc, doc, setDoc } from 'firebase/firestore';
 import type { AreaWorkcenter } from '@/lib/types';
+import { mixerWorkcenterData } from '@/lib/workcenter-data';
 
 export async function saveArea(areaName: string) {
   if (!areaName) {
@@ -28,16 +29,21 @@ export async function saveWorkcenter(workcenterData: Omit<AreaWorkcenter, 'id' |
 
     try {
         const workcenterId = workcenterData.workcenter.trim().toLowerCase().replace(/\s+/g, '-');
+        
+        // Save to 'workcenters' collection
         const workcenterRef = doc(firestore, 'workcenters', workcenterId);
-
         const dataToSave = {
             ...workcenterData,
             areaId: areaId,
             timeLoaded: new Date(),
             calcCompleteTime: new Date(),
         };
-
         await setDoc(workcenterRef, dataToSave);
+
+        // Also create a default entry in 'workcenter_operations'
+        const workcenterOpsRef = doc(firestore, 'workcenter_operations', workcenterId);
+        await setDoc(workcenterOpsRef, mixerWorkcenterData); // Use mixer data as a template
+
         return { id: workcenterId };
 
     } catch (error) {

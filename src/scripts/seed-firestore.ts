@@ -4,7 +4,7 @@ import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
 import { areaWorkcenters as mockWorkcenters } from '../lib/areas-data';
-import { allWorkcenterData } from '../lib/workcenter-data';
+import { allWorkcenterData, mixerWorkcenterData } from '../lib/workcenter-data';
 import type { Area, AreaWorkcenter } from '../lib/types';
 
 
@@ -107,6 +107,14 @@ async function seedDatabase() {
   Object.entries(allWorkcenterData).forEach(([id, data]) => {
       const docRef = doc(workcenterOpsCol, id);
       batch.set(docRef, data);
+  });
+   // Add default data for other workcenters from the mock list
+  const otherWorkcenters = mockWorkcenters.filter(w => !allWorkcenterData[w.workcenter.toLowerCase()]);
+  otherWorkcenters.forEach(wc => {
+      const wcId = wc.workcenter.toLowerCase();
+      const docRef = doc(workcenterOpsCol, wcId);
+      // Use mixer data as a default template
+      batch.set(docRef, mixerWorkcenterData);
   });
   console.log('Workcenter operations data prepared for batch.');
 
