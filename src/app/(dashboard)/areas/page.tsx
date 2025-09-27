@@ -19,7 +19,8 @@ import { firestore } from '@/lib/firebase';
 import { collection, onSnapshot, query, where, Timestamp } from 'firebase/firestore';
 import type { Area, AreaWorkcenter } from '@/lib/types';
 import { AddAreaDialog } from '@/components/areas/add-area-dialog';
-import { saveArea } from '@/app/actions/areas';
+import { AddWorkcenterDialog } from '@/components/areas/add-workcenter-dialog';
+import { saveArea, saveWorkcenter } from '@/app/actions/areas';
 import { useToast } from '@/hooks/use-toast';
 
 export default function AreasPage() {
@@ -28,6 +29,7 @@ export default function AreasPage() {
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAddAreaDialogOpen, setIsAddAreaDialogOpen] = useState(false);
+  const [isAddWorkcenterDialogOpen, setIsAddWorkcenterDialogOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -41,7 +43,9 @@ export default function AreasPage() {
       if (!activeTab && areasData.length > 0) {
         setActiveTab(areasData[0].id);
       }
-      setLoading(false);
+      if (areasData.length === 0) {
+        setLoading(false);
+      }
     }, (error) => {
       console.error("Error fetching areas:", error);
       setLoading(false);
@@ -51,10 +55,13 @@ export default function AreasPage() {
 
   useEffect(() => {
     if (!activeTab) {
-        if (!loading) {
-            setWorkcenters([]);
-        }
-        return;
+      if (areas.length > 0) { // Only set loading if we expect workcenters
+        setLoading(true);
+      } else { // No areas, so no workcenters to load
+        setWorkcenters([]);
+        setLoading(false);
+      }
+      return;
     }
 
     setLoading(true);
@@ -78,7 +85,7 @@ export default function AreasPage() {
         setLoading(false);
     });
     return () => unsubscribe();
-  }, [activeTab, loading]);
+  }, [activeTab, areas.length]);
   
   const handleSaveArea = async (areaName: string) => {
     try {
@@ -97,6 +104,27 @@ export default function AreasPage() {
     }
   };
 
+  const handleSaveWorkcenter = async (workcenterData: Omit<AreaWorkcenter, 'id' | 'areaId'>) => {
+    if (!activeTab) {
+        toast({ variant: 'destructive', title: 'Error', description: 'No active area selected.' });
+        return;
+    }
+    try {
+      await saveWorkcenter(workcenterData, activeTab);
+      toast({
+        title: 'Workcenter Added',
+        description: `The workcenter "${workcenterData.workcenter}" has been added to the area.`,
+      });
+      setIsAddWorkcenterDialogOpen(false);
+    } catch (error) {
+       toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to save the new workcenter. Please try again.',
+      });
+    }
+  }
+
   if (loading && areas.length === 0) {
       return (
           <div className="flex items-center justify-center h-full">
@@ -112,6 +140,11 @@ export default function AreasPage() {
             isOpen={isAddAreaDialogOpen}
             setIsOpen={setIsAddAreaDialogOpen}
             onSave={handleSaveArea}
+        />
+        <AddWorkcenterDialog
+            isOpen={isAddWorkcenterDialogOpen}
+            setIsOpen={setIsAddWorkcenterDialogOpen}
+            onSave={handleSaveWorkcenter}
         />
       <h1 className="text-2xl font-bold">Areas</h1>
       
@@ -138,7 +171,9 @@ export default function AreasPage() {
             <h2 className="text-lg font-semibold">{areas.find(a => a.id === activeTab)?.name} Overview</h2>
             <div className="flex items-center gap-2">
                 <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4"/></Button>
-                <Button variant="ghost" size="icon"><PlusSquare className="h-4 w-4"/></Button>
+                <Button variant="ghost" size="icon" onClick={() => setIsAddWorkcenterDialogOpen(true)} disabled={!activeTab}>
+                    <PlusSquare className="h-4 w-4"/>
+                </Button>
                 <Button variant="ghost" size="icon"><Settings2 className="h-4 w-4"/></Button>
             </div>
         </div>
