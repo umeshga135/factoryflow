@@ -91,3 +91,9 @@ Step 76: CREATE TABLE "public"."department" ("id" uuid NOT NULL DEFAULT uuid_gen
 I0927 15:46:21.395103    2884 control.go:94] [/emulator/studio-9928651282-ef8ea-service d19f] UpdateResources(): done
 Schema: sources: schema/schema.gql [21597B] 
 Connector "default": sources: example/default.gql [824B] 
+I0927 15:54:02.181266    2884 load.go:31] Reloading schema and connectors...
+E0927 15:54:02.271165    2884 load.go:73] Could not load sources: 
+Errors: schema/mutations.gql:2:1: Unexpected Name "mutation"
+I0927 15:54:02.306917    2884 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: main/implicit.gql [77628B] prelude.gql [73251B] main/input.gql [1372671B] main/relation.gql [781611B] main/query.gql [102455B] main/mutation.gql [280740B] 
+I0927 15:54:02.308000    2884 load.go:74] Finished reloading

@@ -17,7 +17,7 @@ const menuItems = [
     { title: 'Journal Entries - Vision Plex', icon: BookMarked, description: "Manage Vision Plex journal entries.", href: '#' },
     { title: 'Recurring Journal Entries', icon: Repeat, description: "Set up and manage recurring entries.", href: '#' },
     { title: 'Account Activity by Date', icon: BookCopy, description: "View account activity by a specific date.", href: '#' },
-    { title: 'Chart of Accounts - Multi Level', icon: BarChart3, description: "Manage the multi-level chart of accounts.", href: '#' },
+    { title: 'Chart of Accounts', icon: BarChart3, description: "Manage the multi-level chart of accounts.", href: '/accounting/chart-of-accounts' },
 ];
 
 export default function GeneralLedgerPage() {
