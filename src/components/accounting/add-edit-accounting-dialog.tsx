@@ -29,7 +29,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
-import type { Invoice } from '@/lib/types';
+import type { Invoice, InvoiceType } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
@@ -43,9 +43,9 @@ const formSchema = z.object({
 interface AddEditAccountingDialogProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
-  onSave: (invoice: Omit<Invoice, 'id'>) => void;
+  onSave: (invoice: Omit<Invoice, 'id' | 'type'>) => void;
   invoice: Invoice | null;
-  type: 'payable' | 'receivable';
+  type: InvoiceType;
 }
 
 export function AddEditAccountingDialog({ isOpen, setIsOpen, onSave, invoice, type }: AddEditAccountingDialogProps) {
@@ -82,7 +82,6 @@ export function AddEditAccountingDialog({ isOpen, setIsOpen, onSave, invoice, ty
       title: invoice ? 'Invoice Updated' : 'Invoice Added',
       description: `The invoice for "${values.partyName}" has been saved.`,
     });
-    setIsOpen(false);
   }
 
   const partyLabel = type === 'payable' ? 'Supplier' : 'Customer';

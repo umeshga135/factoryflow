@@ -84,7 +84,6 @@ export function AddEditEmployeeDialog({ isOpen, setIsOpen, onSave, employee }: A
       title: employee ? 'Employee Updated' : 'Employee Added',
       description: `The record for ${values.name} has been saved.`,
     });
-    setIsOpen(false);
   }
 
   const title = employee ? `Edit Employee` : `Add New Employee`;

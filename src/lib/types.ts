@@ -106,10 +106,12 @@ export interface ProductionOrder {
   creationDate: Date;
 }
 
+export type InvoiceType = 'payable' | 'receivable';
 export type InvoiceStatus = 'Paid' | 'Pending' | 'Overdue';
 
 export interface Invoice {
     id: string;
+    type: InvoiceType;
     partyName: string; // Customer or Supplier name
     issueDate: Date;
     dueDate: Date;

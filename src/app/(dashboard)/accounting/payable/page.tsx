@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, ArrowLeft } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, ArrowLeft, Loader2 } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,11 +27,24 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { accountsPayable as initialPayable } from '@/lib/accounting-data';
 import type { Invoice } from '@/lib/types';
 import { format } from 'date-fns';
 import { AddEditAccountingDialog } from '@/components/accounting/add-edit-accounting-dialog';
 import Link from 'next/link';
+import { firestore } from '@/lib/firebase';
+import { collection, onSnapshot, query, where, Timestamp } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
+import { saveInvoice, deleteInvoice } from '@/app/actions/accounting';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const statusVariants: {
   [key: string]: 'default' | 'secondary' | 'destructive';
@@ -42,9 +55,29 @@ const statusVariants: {
 };
 
 export default function AccountsPayablePage() {
-  const [payable, setPayable] = useState<Invoice[]>(initialPayable);
+  const [payable, setPayable] = useState<Invoice[]>([]);
+  const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [invoiceToEdit, setInvoiceToEdit] = useState<Invoice | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const q = query(collection(firestore, 'invoices'), where('type', '==', 'payable'));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const invoicesData = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          issueDate: (data.issueDate as Timestamp).toDate(),
+          dueDate: (data.dueDate as Timestamp).toDate(),
+        } as Invoice;
+      });
+      setPayable(invoicesData);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
 
   const handleAdd = () => {
     setInvoiceToEdit(null);
@@ -56,19 +89,29 @@ export default function AccountsPayablePage() {
     setIsDialogOpen(true);
   };
 
-  const handleSave = (invoiceData: Omit<Invoice, 'id'>) => {
-    if (invoiceToEdit) {
-      setPayable(
-        payable.map((i) => (i.id === invoiceToEdit.id ? { ...invoiceToEdit, ...invoiceData } : i))
-      );
-    } else {
-      const newId = `inv-p-${Date.now()}`;
-      setPayable([{ ...invoiceData, id: newId }, ...payable]);
+  const handleSave = async (invoiceData: Omit<Invoice, 'id' | 'type'>) => {
+    try {
+      await saveInvoice(invoiceData, 'payable', invoiceToEdit?.id);
+      setIsDialogOpen(false);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to save the invoice.',
+      });
     }
   };
 
-  const handleDelete = (invoiceId: string) => {
-     setPayable(payable.filter(i => i.id !== invoiceId));
+  const handleDelete = async (invoiceId: string) => {
+     try {
+        await deleteInvoice(invoiceId);
+     } catch (error) {
+        toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Failed to delete the invoice.',
+        });
+     }
   }
 
   return (
@@ -108,6 +151,11 @@ export default function AccountsPayablePage() {
           </Button>
         </CardHeader>
         <CardContent>
+          {loading ? (
+             <div className="flex items-center justify-center h-48">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+          ) : (
            <Table>
             <TableHeader>
                 <TableRow>
@@ -148,12 +196,25 @@ export default function AccountsPayablePage() {
                         <DropdownMenuItem onClick={() => handleEdit(invoice)}>
                             Edit Invoice
                         </DropdownMenuItem>
-                        <DropdownMenuItem
-                            className="text-destructive"
-                            onClick={() => handleDelete(invoice.id)}
-                        >
-                            Delete Invoice
-                        </DropdownMenuItem>
+                        <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                                <div className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-destructive focus:text-destructive">
+                                    Delete Invoice
+                                </div>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete the invoice.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => handleDelete(invoice.id)}>Delete</AlertDialogAction>
+                            </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
                         </DropdownMenuContent>
                     </DropdownMenu>
                     </TableCell>
@@ -161,6 +222,7 @@ export default function AccountsPayablePage() {
                 ))}
             </TableBody>
             </Table>
+          )}
         </CardContent>
       </Card>
     </div>

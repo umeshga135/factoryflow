@@ -1,13 +1,13 @@
 
-
-
-
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
 import { areaWorkcenters as mockWorkcenters } from '../lib/areas-data';
 import { allWorkcenterData, mixerWorkcenterData } from '../lib/workcenter-data';
 import { inventoryItems } from '../lib/inventory-data';
+import { accountsPayable, accountsReceivable } from '../lib/accounting-data';
+import { employees } from '../lib/hr-data';
+import { salesOrders } from '../lib/sales-data';
 import type { Area, AreaWorkcenter } from '../lib/types';
 
 
@@ -57,12 +57,7 @@ async function seedDatabase() {
   // Seed Machines
   const machinesCol = collection(db, 'machines');
   machines.forEach(machine => {
-    // Firestore doesn't store nested arrays of objects well without specific handling.
-    // For simplicity, we'll store them directly. For a real app, consider subcollections.
-    const machineData = {
-        ...machine,
-        // Convert dates in sensors to Timestamps if needed, but they are strings in mock data
-    };
+    const machineData = { ...machine };
     const docRef = doc(machinesCol, machine.id);
     batch.set(docRef, machineData);
   });
@@ -71,11 +66,7 @@ async function seedDatabase() {
   // Seed Alerts
   const alertsCol = collection(db, 'alerts');
   alerts.forEach(alert => {
-    // Convert Date objects to Firestore Timestamps
-    const alertData = {
-        ...alert,
-        timestamp: alert.timestamp
-    };
+    const alertData = { ...alert, timestamp: alert.timestamp };
     const docRef = doc(alertsCol, alert.id);
     batch.set(docRef, alertData);
   });
@@ -96,7 +87,7 @@ async function seedDatabase() {
       const docRef = doc(workcentersCol, workcenter.workcenter.toLowerCase());
       const dataToSet = {
           ...rest,
-          areaId: 'cookiedemo', // Hard-coded for this example
+          areaId: 'cookiedemo',
           workcenterCode,
           timeLoaded: new Date(workcenter.timeLoaded),
           calcCompleteTime: new Date(workcenter.calcCompleteTime)
@@ -111,12 +102,10 @@ async function seedDatabase() {
       const docRef = doc(workcenterOpsCol, id);
       batch.set(docRef, data);
   });
-   // Add default data for other workcenters from the mock list
   const otherWorkcenters = mockWorkcenters.filter(w => !allWorkcenterData[w.workcenter.toLowerCase()]);
   otherWorkcenters.forEach(wc => {
       const wcId = wc.workcenter.toLowerCase();
       const docRef = doc(workcenterOpsCol, wcId);
-      // Use mixer data as a default template
       batch.set(docRef, mixerWorkcenterData);
   });
   console.log('Workcenter operations data prepared for batch.');
@@ -129,16 +118,40 @@ async function seedDatabase() {
   });
   console.log('Inventory items prepared for batch.');
 
+  // Seed Invoices (Payable and Receivable)
+  const invoicesCol = collection(db, 'invoices');
+  accountsPayable.forEach(invoice => {
+    const docRef = doc(invoicesCol, invoice.id);
+    batch.set(docRef, { ...invoice, type: 'payable' });
+  });
+  accountsReceivable.forEach(invoice => {
+    const docRef = doc(invoicesCol, invoice.id);
+    batch.set(docRef, { ...invoice, type: 'receivable' });
+  });
+  console.log('Invoices prepared for batch.');
+
+  // Seed Employees
+  const employeesCol = collection(db, 'employees');
+  employees.forEach(employee => {
+    const docRef = doc(employeesCol, employee.id);
+    batch.set(docRef, employee);
+  });
+  console.log('Employees prepared for batch.');
+
+  // Seed Sales Orders
+  const salesOrdersCol = collection(db, 'sales_orders');
+  salesOrders.forEach(order => {
+    const docRef = doc(salesOrdersCol, order.id);
+    batch.set(docRef, order);
+  });
+  console.log('Sales orders prepared for batch.');
+
 
   try {
     await batch.commit();
     console.log('Database seeded successfully!');
   } catch (error) {
     console.error("Error seeding database: ", error);
-  } finally {
-    // In a script, you might want to explicitly exit the process
-    // For a simple script like this, it will exit automatically when done.
-    // In a Node.js environment, you might use: process.exit(0);
   }
 }
 

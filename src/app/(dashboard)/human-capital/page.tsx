@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Loader2 } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -29,9 +29,23 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { employees as initialEmployees } from '@/lib/hr-data';
 import type { Employee } from '@/lib/types';
 import { AddEditEmployeeDialog } from '@/components/hr/add-edit-employee-dialog';
+import { firestore } from '@/lib/firebase';
+import { collection, onSnapshot, Timestamp } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
+import { saveEmployee, deleteEmployee } from '@/app/actions/hr';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
 
 const statusVariants: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
   Active: 'default',
@@ -40,9 +54,27 @@ const statusVariants: { [key: string]: 'default' | 'secondary' | 'destructive' |
 };
 
 export default function HumanCapitalPage() {
-  const [employees, setEmployees] = useState<Employee[]>(initialEmployees);
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [employeeToEdit, setEmployeeToEdit] = useState<Employee | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const unsubscribe = onSnapshot(collection(firestore, 'employees'), (snapshot) => {
+      const employeesData = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          hireDate: (data.hireDate as Timestamp).toDate(),
+        } as Employee;
+      });
+      setEmployees(employeesData);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
 
   const handleAdd = () => {
     setEmployeeToEdit(null);
@@ -54,16 +86,28 @@ export default function HumanCapitalPage() {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (employeeId: string) => {
-    setEmployees(prev => prev.filter(emp => emp.id !== employeeId));
+  const handleDelete = async (employeeId: string) => {
+    try {
+      await deleteEmployee(employeeId);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to delete the employee record.',
+      });
+    }
   };
 
-  const handleSave = (employee: Employee) => {
-    if (employeeToEdit) {
-      setEmployees(prev => prev.map(e => e.id === employee.id ? employee : e));
-    } else {
-      const newId = `emp-${Date.now()}`;
-      setEmployees(prev => [{...employee, id: newId}, ...prev]);
+  const handleSave = async (employeeData: Omit<Employee, 'id'>) => {
+    try {
+      await saveEmployee(employeeData, employeeToEdit?.id);
+      setIsDialogOpen(false);
+    } catch (error) {
+       toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to save the employee record.',
+      });
     }
   };
 
@@ -94,6 +138,11 @@ export default function HumanCapitalPage() {
           <CardDescription>A list of all employees in the company.</CardDescription>
         </CardHeader>
         <CardContent>
+          {loading ? (
+             <div className="flex items-center justify-center h-48">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+          ) : (
           <Table>
             <TableHeader>
               <TableRow>
@@ -132,7 +181,25 @@ export default function HumanCapitalPage() {
                         <DropdownMenuItem onClick={() => handleEdit(employee)}>Edit Employee</DropdownMenuItem>
                         <DropdownMenuItem>View Profile</DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive" onClick={() => handleDelete(employee.id)}>Delete Employee</DropdownMenuItem>
+                        <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                                <div className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-destructive focus:text-destructive">
+                                    Delete Employee
+                                </div>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete the employee record.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => handleDelete(employee.id)}>Delete</AlertDialogAction>
+                            </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -140,6 +207,7 @@ export default function HumanCapitalPage() {
               ))}
             </TableBody>
           </Table>
+          )}
         </CardContent>
       </Card>
     </div>

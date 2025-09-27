@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Loader2 } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -29,7 +29,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { salesOrders as initialSalesOrders } from '@/lib/sales-data';
 import type { SalesOrder } from '@/lib/types';
 import { AddEditSalesOrderDialog } from '@/components/sales/add-edit-sales-order-dialog';
 import {
@@ -38,6 +37,21 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
+import { firestore } from '@/lib/firebase';
+import { collection, onSnapshot, Timestamp } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
+import { saveSalesOrder, deleteSalesOrder } from '@/app/actions/sales';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
 
 const statusVariants: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
   Pending: 'secondary',
@@ -47,9 +61,27 @@ const statusVariants: { [key: string]: 'default' | 'secondary' | 'destructive' |
 };
 
 export default function SalesPage() {
-  const [salesOrders, setSalesOrders] = useState<SalesOrder[]>(initialSalesOrders);
+  const [salesOrders, setSalesOrders] = useState<SalesOrder[]>([]);
+  const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [orderToEdit, setOrderToEdit] = useState<SalesOrder | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const unsubscribe = onSnapshot(collection(firestore, 'sales_orders'), (snapshot) => {
+      const ordersData = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          orderDate: (data.orderDate as Timestamp).toDate(),
+        } as SalesOrder;
+      });
+      setSalesOrders(ordersData);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
 
   const handleAdd = () => {
     setOrderToEdit(null);
@@ -61,16 +93,28 @@ export default function SalesPage() {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (orderId: string) => {
-    setSalesOrders(prev => prev.filter(order => order.id !== orderId));
+  const handleDelete = async (orderId: string) => {
+    try {
+      await deleteSalesOrder(orderId);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to delete the sales order.',
+      });
+    }
   };
 
-  const handleSave = (order: SalesOrder) => {
-    if (orderToEdit) {
-      setSalesOrders(prev => prev.map(o => o.id === order.id ? order : o));
-    } else {
-      const newId = `so-${Date.now()}`;
-      setSalesOrders(prev => [{...order, id: newId}, ...prev]);
+  const handleSave = async (orderData: Omit<SalesOrder, 'id'>) => {
+    try {
+      await saveSalesOrder(orderData, orderToEdit?.id);
+      setIsDialogOpen(false);
+    } catch (error) {
+       toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to save the sales order.',
+      });
     }
   };
 
@@ -111,6 +155,11 @@ export default function SalesPage() {
                 </Button>
                 </CardHeader>
                 <CardContent>
+                  {loading ? (
+                    <div className="flex items-center justify-center h-48">
+                        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                    </div>
+                  ) : (
                 <Table>
                     <TableHeader>
                     <TableRow>
@@ -147,7 +196,25 @@ export default function SalesPage() {
                                 <DropdownMenuItem onClick={() => handleEdit(order)}>Edit Order</DropdownMenuItem>
                                 <DropdownMenuItem>View Details</DropdownMenuItem>
                                 <DropdownMenuSeparator />
-                                <DropdownMenuItem className="text-destructive" onClick={() => handleDelete(order.id)}>Delete Order</DropdownMenuItem>
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <div className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-destructive focus:text-destructive">
+                                            Delete Order
+                                        </div>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                        This action cannot be undone. This will permanently delete the sales order.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={() => handleDelete(order.id)}>Delete</AlertDialogAction>
+                                    </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
                             </DropdownMenuContent>
                             </DropdownMenu>
                         </TableCell>
@@ -155,6 +222,7 @@ export default function SalesPage() {
                     ))}
                     </TableBody>
                 </Table>
+                  )}
                 </CardContent>
             </Card>
         </TabsContent>

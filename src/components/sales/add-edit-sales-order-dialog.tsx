@@ -81,7 +81,6 @@ export function AddEditSalesOrderDialog({ isOpen, setIsOpen, onSave, salesOrder 
       title: salesOrder ? 'Order Updated' : 'Order Created',
       description: `The sales order for ${values.customerName} has been saved.`,
     });
-    setIsOpen(false);
   }
 
   const title = salesOrder ? 'Edit Sales Order' : 'Create New Sales Order';
