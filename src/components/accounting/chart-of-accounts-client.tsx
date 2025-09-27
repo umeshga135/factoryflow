@@ -12,9 +12,12 @@ import { AddAccountDialog } from './add-account-dialog';
 import Link from 'next/link';
 import { connectDataConnectEmulator, getDataConnect } from 'firebase/data-connect';
 import { connectorConfig } from '@dataconnect/generated';
+import { app } from '@/lib/firebase';
 
 const dataConnect = getDataConnect(connectorConfig);
-connectDataConnectEmulator(dataConnect, 'localhost', 9399);
+if (process.env.NODE_ENV === 'development') {
+    connectDataConnectEmulator(dataConnect, 'localhost', 9399);
+}
 
 export function ChartOfAccountsClient() {
     const [isAddAccountOpen, setIsAddAccountOpen] = useState(false);

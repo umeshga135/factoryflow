@@ -28,9 +28,13 @@ import { CreateAccountVariables } from '@dataconnect/generated';
 import { useCreateAccount } from '@dataconnect/generated/react';
 import { connectDataConnectEmulator, getDataConnect } from 'firebase/data-connect';
 import { connectorConfig } from '@dataconnect/generated';
+import { app } from '@/lib/firebase';
+import { Loader2 } from 'lucide-react';
 
 const dataConnect = getDataConnect(connectorConfig);
-connectDataConnectEmulator(dataConnect, 'localhost', 9399);
+if (process.env.NODE_ENV === 'development') {
+    connectDataConnectEmulator(dataConnect, 'localhost', 9399);
+}
 
 const formSchema = z.object({
   accountName: z.string().min(3, 'Account name must be at least 3 characters.'),
