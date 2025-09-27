@@ -44,12 +44,42 @@ import {
   FolderPlus,
 } from 'lucide-react';
 import { documents as initialDocuments, type Document } from '@/lib/document-data';
+import { AddDocumentDialog } from '@/components/document-control/add-document-dialog';
+import { useToast } from '@/hooks/use-toast';
 
 export default function DocumentControlPage() {
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const { toast } = useToast();
+
+  const handleAddDocument = (newDocument: Omit<Document, 'id' | 'isFolder' | 'parentId' | 'revision' | 'revisionDate'> & {file: File}) => {
+    const docToAdd: Document = {
+      id: `doc-${Date.now()}`,
+      name: newDocument.name,
+      docId: newDocument.docId,
+      note: newDocument.note,
+      revision: '1',
+      revisionDate: new Date().toLocaleDateString(),
+      size: Math.round(newDocument.file.size / 1024),
+      isFolder: false,
+      parentId: null, // This would be set to the selected folder's ID
+    }
+    setDocuments(prev => [...prev, docToAdd]);
+    toast({
+        title: 'Document Uploaded',
+        description: `"${newDocument.name}" has been successfully uploaded.`
+    })
+    setIsAddDialogOpen(false);
+  }
 
   return (
     <div className="space-y-4">
+        <AddDocumentDialog
+            isOpen={isAddDialogOpen}
+            setIsOpen={setIsAddDialogOpen}
+            onSave={handleAddDocument}
+            folders={documents.filter(d => d.isFolder)}
+        />
       <div>
         <h1 className="text-2xl font-bold">Document Control System (DCS)</h1>
         <p className="text-muted-foreground">
@@ -137,7 +167,7 @@ export default function DocumentControlPage() {
                     <Button variant="ghost" size="sm">Add<ChevronDown className="h-4 w-4 ml-2"/></Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
-                    <DropdownMenuItem><FileUp className="mr-2"/>New Document</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => setIsAddDialogOpen(true)}><FileUp className="mr-2"/>New Document</DropdownMenuItem>
                     <DropdownMenuItem><FolderPlus className="mr-2"/>New Folder</DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
