@@ -1,7 +1,7 @@
 import { ItemMaster } from './types';
 
 export const itemMasterData: ItemMaster = {
-    id: 'item-001-master',
+    id: 'ele-act-01',
     name: 'VERTICAL ACTUATOR',
     sku: 'ELE-ACT-01',
     category: 'Finished Good',

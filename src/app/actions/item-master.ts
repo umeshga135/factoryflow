@@ -15,12 +15,14 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 function convertTimestamps(obj: any): any {
+  // Firestore Timestamps are not serializable, so we convert them to Date objects
   if (obj instanceof Timestamp) {
     return obj.toDate()
   }
   if (Array.isArray(obj)) {
     return obj.map(convertTimestamps)
   }
+  // This recursively walks the object to convert any nested Timestamps
   if (obj !== null && typeof obj === 'object') {
     return Object.keys(obj).reduce((acc, key) => {
       acc[key] = convertTimestamps(obj[key])
@@ -34,6 +36,7 @@ export async function getItemMaster(id: string): Promise<ItemMaster | null> {
   try {
     if (id === 'new') {
         const { itemMasterData } = await import('@/lib/inventory-item-master-data');
+        // Create a deep copy to avoid modifying the original object
         const newItem: ItemMaster = JSON.parse(JSON.stringify(itemMasterData));
         
         // Clear out identifying fields for a new item
@@ -53,7 +56,6 @@ export async function getItemMaster(id: string): Promise<ItemMaster | null> {
 
     const itemData = itemDoc.data() as ItemMaster
 
-    // Firestore timestamps need to be converted to Date objects for the client
     return convertTimestamps(itemData) as ItemMaster
   } catch (e) {
     console.error('Error fetching item master data:', e)
@@ -63,14 +65,12 @@ export async function getItemMaster(id: string): Promise<ItemMaster | null> {
 
 export async function saveItemMaster(itemId: string, data: ItemMaster) {
   try {
-    
     // Remove id from data payload as it's the document key
     const { id, ...dataToSave } = data;
 
     if (itemId === 'new') {
         const inventoryCollection = collection(firestore, 'inventory');
         const newDocRef = await addDoc(inventoryCollection, dataToSave);
-        console.log('New item created with ID:', newDocRef.id);
         revalidatePath('/inventory');
         redirect(`/inventory/item-master/${newDocRef.id}`);
     } else {
