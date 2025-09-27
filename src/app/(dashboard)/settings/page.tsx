@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/hooks/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { MoreHorizontal, PlusCircle, Trash2, Pencil } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash2, Pencil, Loader2 } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,10 +33,12 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { seedDatabase } from "@/app/actions/settings";
 
 export default function SettingsPage() {
   const [regions, setRegions] = useState<Region[]>(initialRegions);
   const [plants, setPlants] = useState<Plant[]>(initialPlants);
+  const [isSeeding, setIsSeeding] = useState(false);
 
   const [isRegionDialogOpen, setIsRegionDialogOpen] = useState(false);
   const [regionToEdit, setRegionToEdit] = useState<Region | null>(null);
@@ -50,6 +52,25 @@ export default function SettingsPage() {
         description: "Your new settings have been successfully saved.",
     });
   };
+
+  const handleSeedDatabase = async () => {
+    setIsSeeding(true);
+    try {
+      await seedDatabase();
+      toast({
+        title: "Database Seeded",
+        description: "The database has been successfully seeded with sample data.",
+      });
+    } catch (error) {
+       toast({
+        variant: "destructive",
+        title: "Seeding Failed",
+        description: "An error occurred while seeding the database.",
+      });
+    } finally {
+        setIsSeeding(false);
+    }
+  }
 
   // Region Handlers
   const handleAddRegion = () => {
@@ -345,6 +366,28 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
        </div>
+       
+        <Card>
+            <CardHeader>
+                <CardTitle>Developer</CardTitle>
+                <CardDescription>Actions for development and testing purposes.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Button onClick={handleSeedDatabase} disabled={isSeeding}>
+                    {isSeeding ? (
+                        <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Seeding...
+                        </>
+                    ) : (
+                        "Seed Database"
+                    )}
+                </Button>
+                <p className="text-sm text-muted-foreground mt-2">
+                    Populate the Firestore database with sample data. This will overwrite existing data.
+                </p>
+            </CardContent>
+        </Card>
 
        <div className="flex justify-end">
             <Button onClick={handleSaveChanges}>Save Changes</Button>
@@ -352,5 +395,7 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    
 
     
