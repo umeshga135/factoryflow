@@ -4,7 +4,7 @@ import {
   getAccountById,
   listActiveAccounts,
   updateAccount,
-} from "@dataconnect/workflow";
+} from "./workflow";
 
 export const queries = {
   getAccountById,
