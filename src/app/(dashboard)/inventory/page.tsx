@@ -68,12 +68,29 @@ export default function InventoryPage() {
 
   useEffect(() => {
     const unsubscribe = onSnapshot(collection(firestore, 'inventory'), (snapshot) => {
+      if (snapshot.empty && !loading) {
+        setItems([]);
+        setLoading(false);
+        return;
+      }
       const itemsData = snapshot.docs.map(doc => {
         const data = doc.data();
+        
+        let lastUpdated;
+        if (data.lastUpdated instanceof Timestamp) {
+            lastUpdated = data.lastUpdated.toDate();
+        } else if (data.lastUpdated && typeof data.lastUpdated === 'object' && 'seconds' in data.lastUpdated) {
+            lastUpdated = new Timestamp(data.lastUpdated.seconds, data.lastUpdated.nanoseconds).toDate();
+        } else if (data.lastUpdated) {
+            lastUpdated = new Date(data.lastUpdated);
+        } else {
+            lastUpdated = new Date();
+        }
+
         return {
           id: doc.id,
           ...data,
-          lastUpdated: (data.lastUpdated as Timestamp).toDate(),
+          lastUpdated: lastUpdated,
         } as InventoryItem;
       });
       setItems(itemsData);
@@ -84,7 +101,7 @@ export default function InventoryPage() {
       setLoading(false); // Ensure loading is turned off on error
     });
     return () => unsubscribe();
-  }, []);
+  }, [loading]);
 
   const handleAdd = () => {
     setItemToEdit(null);
