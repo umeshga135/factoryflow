@@ -16,7 +16,7 @@ export default function BillOfMaterialsPage() {
     const [loading, setLoading] = useState(true);
     const { toast } = useToast();
 
-    const itemId = 'ele-act-01'; // Default item for now
+    const itemId = 'ele-con-122'; // Default item for now
 
     const fetchBom = async () => {
         setLoading(true);
@@ -70,7 +70,7 @@ export default function BillOfMaterialsPage() {
             <Card>
                 <CardHeader>
                     <CardTitle>Item: {itemId.toUpperCase()}</CardTitle>
-                    <CardDescription>VERTICAL ACTUATOR, EA</CardDescription>
+                    <CardDescription>6 PIN MALE CONNECTOR W/STRAIN RELIEF</CardDescription>
                 </CardHeader>
                 <CardContent>
                     {loading ? (
@@ -80,7 +80,7 @@ export default function BillOfMaterialsPage() {
                     ) : bomData ? (
                         <InteractiveBomTable bom={bomData} onSave={handleSave} onDelete={handleDelete} />
                     ) : (
-                        <p>Could not find the Bill of Materials for item "{itemId}".</p>
+                        <p>Could not find the Bill of Materials for item "{itemId}". Please run the seed script to populate data.</p>
                     )}
                 </CardContent>
             </Card>

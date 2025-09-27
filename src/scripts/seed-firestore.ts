@@ -12,7 +12,7 @@ import { bomData } from '../lib/bom-data';
 import { accountsPayable, accountsReceivable } from '../lib/accounting-data';
 import { employees } from '../lib/hr-data';
 import { salesOrders } from '../lib/sales-data';
-import type { Area, AreaWorkcenter } from '../lib/types';
+import type { Area, AreaWorkcenter, BomItem } from '../lib/types';
 
 
 // Your web app's Firebase configuration
@@ -35,6 +35,27 @@ const areas: Area[] = [
 ];
 
 const workcenters: Omit<AreaWorkcenter, 'id' | 'areaId'>[] = mockWorkcenters;
+
+const eleCon122Bom: BomItem = {
+    id: 'ele-con-122',
+    description: '6 PIN MALE CONNECTOR W/STRAIN RELIEF',
+    children: [
+        {
+            id: 'con-m-6p',
+            description: 'CONNECTOR MALE 6-PIN',
+            quantity: 1.0,
+            unit: 'EA',
+            flags: 'U, M, I',
+        },
+        {
+            id: 'sr-6p',
+            description: 'STRAIN RELIEF FOR 6-PIN',
+            quantity: 1.0,
+            unit: 'EA',
+            flags: 'U, M, I',
+        }
+    ]
+};
 
 
 async function seedDatabase() {
@@ -131,7 +152,9 @@ async function seedDatabase() {
   const bomCol = collection(db, 'boms');
   const bomDocRef = doc(bomCol, itemMasterData.sku.toLowerCase());
   batch.set(bomDocRef, bomData);
-  console.log('BOM prepared for batch.');
+  const eleCon122BomDocRef = doc(bomCol, eleCon122Bom.id);
+  batch.set(eleCon122BomDocRef, eleCon122Bom);
+  console.log('BOMs prepared for batch.');
 
   // Seed Material Transactions
   const transactionsCol = collection(db, 'material_transactions');
