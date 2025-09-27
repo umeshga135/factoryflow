@@ -1,0 +1,93 @@
+I0927 15:45:49.743823    2884 load.go:31] Reloading schema and connectors...
+I0927 15:45:50.645784    2884 control.go:94] [/emulator/studio-9928651282-ef8ea-service 7d0f] UpdateResources(): done
+Schema: sources: schema/schema.gql [21597B] 
+Connector "default": sources: example/default.gql [824B] 
+I0927 15:45:52.058377    2884 codegen.go:82] [connector "default" javascriptSdk] Generating sources into "/home/user/studio/src/dataconnect-generated"
+I0927 15:45:52.151854    2884 collector.go:107] schema extensions wrote into "/home/user/studio/dataconnect/.dataconnect/schema"
+Generated sources: main/implicit.gql [77628B] main/input.gql [1372671B] main/relation.gql [781611B] main/query.gql [102455B] main/mutation.gql [280740B] prelude.gql [73251B] 
+I0927 15:45:52.161958    2884 collector.go:107] connector "default" javascriptSdk wrote into "/home/user/studio/src/dataconnect-generated"
+Generated sources: index.d.ts [11066B] esm/index.esm.js [1836B] index.cjs.js [2118B] package.json [863B] react/index.d.ts [2142B] react/package.json [460B] react/esm/package.json [17B] react/index.cjs.js [1747B] esm/package.json [17B] README.md [22027B] react/esm/index.esm.js [1653B] react/README.md [28311B] 
+I0927 15:45:52.170149    2884 installsdk.go:55] Package @dataconnect/generated is already installed. Skipping installation
+I0927 15:45:52.170220    2884 load.go:109] Finished reloading
+I0927 15:45:52.220687    2884 dev.go:102] Listening on address (HTTP + gRPC): 127.0.0.1:9399
+I0927 15:46:02.730401    2884 migrate.go:24] Running migration SQL:
+Step 1: CREATE EXTENSION IF NOT EXISTS "uuid-ossp"
+Step 2: CREATE TABLE "publiI0927 15:46:22.444585    2660 engine.go:169] [/emulator/studio-9928651282-ef8ea-service 1783] ExecuteGraphqlRead IntrospectionQuery: succeeded. 
+OT NULL, "account_type" text NOT NULL, "created_at" timestamptz NOT NULL, "currency" text NULL, "current_balance" double precision NULL, "description" text NULL, "is_active" boolean NULL, PRIMARY KEY ("id"), CONSTRAINT "account_parent_account_id_fkey" FOREIGN KEY ("parent_account_id") REFERENCES "public"."account" ("id") ON DELETE SET NULL)
+Step 3: CREATE INDEX "account_parentAccountId_idx" ON "public"."account" ("parent_account_id")
+Step 4: CREATE TABLE "public"."accounts_payable_check" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "account_id" uuid NOT NULL, "ap_invoice_id" uuid NULL, "bank_transaction_id" uuid NULL, "issued_by_id" uuid NULL, "amount" double precision NOT NULL, "check_date" date NOT NULL, "check_number" text NOT NULL, "cleared_date" date NULL, "created_at" timestamptz NOT NULL, "currency" text NOT NULL, "memo" text NULL, "payee" text NOT NULL, "status" text NOT NULL, PRIMARY KEY ("id"))
+Step 5: CREATE INDEX "accounts_payable_check_accountId_idx" ON "public"."accounts_payable_check" ("account_id")
+Step 6: CREATE INDEX "accounts_payable_check_apInvoiceId_idx" ON "public"."accounts_payable_check" ("ap_invoice_id")
+Step 7: CREATE INDEX "accounts_payable_check_bankTransactionId_idx" ON "public"."accounts_payable_check" ("bank_transaction_id")
+Step 8: CREATE INDEX "accounts_payable_check_issuedById_idx" ON "public"."accounts_payable_check" ("issued_by_id")
+Step 9: CREATE TABLE "public"."accounts_payable_invoice" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "approved_by_id" uuid NULL, "gl_account_id" uuid NULL, "purchase_order_id" uuid NULL, "supplier_id" uuid NOT NULL, "amount_due" double precision NOT NULL, "approval_date" timestamptz NULL, "created_at" timestamptz NOT NULL, "currency" text NOT NULL, "due_date" date NOT NULL, "invoice_date" date NOT NULL, "invoice_number" text NOT NULL, "notes" text NULL, "payment_date" date NULL, "remaining_balance" double precision NULL, "status" text NOT NULL, "tax_amount" double precision NULL, "total_paid_amount" double precision NULL, PRIMARY KEY ("id"))
+Step 10: CREATE INDEX "accounts_payable_invoice_approvedById_idx" ON "public"."accounts_payable_invoice" ("approved_by_id")
+Step 11: CREATE INDEX "accounts_payable_invoice_glAccountId_idx" ON "public"."accounts_payable_invoice" ("gl_account_id")
+Step 12: CREATE INDEX "accounts_payable_invoice_purchaseOrderId_idx" ON "public"."accounts_payable_invoice" ("purchase_order_id")
+Step 13: CREATE INDEX "accounts_payable_invoice_supplierId_idx" ON "public"."accounts_payable_invoice" ("supplier_id")
+Step 14: CREATE TABLE "public"."accounts_receivable_invoice" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "customer_id" uuid NOT NULL, "gl_account_id" uuid NULL, "sales_order_id" uuid NULL, "sales_person_id" uuid NULL, "amount_due" double precision NOT NULL, "created_at" timestamptz NOT NULL, "currency" text NOT NULL, "due_date" date NOT NULL, "invoice_date" date NOT NULL, "invoice_number" text NOT NULL, "notes" text NULL, "payment_date" date NULL, "remaining_balance" double precision NULL, "status" text NOT NULL, "tax_amount" double precision NULL, "total_paid_amount" double precision NULL, PRIMARY KEY ("id"))
+Step 15: CREATE INDEX "accounts_receivable_invoice_customerId_idx" ON "public"."accounts_receivable_invoice" ("customer_id")
+Step 16: CREATE INDEX "accounts_receivable_invoice_glAccountId_idx" ON "public"."accounts_receivable_invoice" ("gl_account_id")
+Step 17: CREATE INDEX "accounts_receivable_invoice_salesOrderId_idx" ON "public"."accounts_receivable_invoice" ("sales_order_id")
+Step 18: CREATE INDEX "accounts_receivable_invoice_salesPersonId_idx" ON "public"."accounts_receivable_invoice" ("sales_person_id")
+Step 19: CREATE TABLE "public"."accounts_receivable_payment" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "account_id" uuid NOT NULL, "applied_to_invoice_id" uuid NULL, "bank_transaction_id" uuid NULL, "currency_id" uuid NOT NULL, "customer_id" uuid NOT NULL, "received_by_id" uuid NULL, "amount" double precision NOT NULL, "created_at" timestamptz NOT NULL, "payment_date" timestamptz NOT NULL, "payment_method" text NOT NULL, "payment_number" text NOT NULL, "reference_number" text NULL, "status" text NOT NULL, PRIMARY KEY ("id"))
+Step 20: CREATE INDEX "accounts_receivable_payment_accountId_idx" ON "public"."accounts_receivable_payment" ("account_id")
+Step 21: CREATE INDEX "accounts_receivable_payment_appliedToInvoiceId_idx" ON "public"."accounts_receivable_payment" ("applied_to_invoice_id")
+Step 22: CREATE INDEX "accounts_receivable_payment_bankTransactionId_idx" ON "public"."accounts_receivable_payment" ("bank_transaction_id")
+Step 23: CREATE INDEX "accounts_receivable_payment_currencyId_idx" ON "public"."accounts_receivable_payment" ("currency_id")
+Step 24: CREATE INDEX "accounts_receivable_payment_customerId_idx" ON "public"."accounts_receivable_payment" ("customer_id")
+Step 25: CREATE INDEX "accounts_receivable_payment_receivedById_idx" ON "public"."accounts_receivable_payment" ("received_by_id")
+Step 26: CREATE TABLE "public"."b_o_m_component" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "alternative_component_id" uuid NULL, "bill_of_materials_id" uuid NOT NULL, "component_product_id" uuid NOT NULL, "unit_of_measure_id" uuid NOT NULL, "created_at" timestamptz NOT NULL, "is_optional" boolean NULL, "position" text NULL, "quantity" double precision NOT NULL, "usage_rate" double precision NULL, PRIMARY KEY ("id"))
+Step 27: CREATE INDEX "b_o_m_component_alternativeComponentId_idx" ON "public"."b_o_m_component" ("alternative_component_id")
+Step 28: CREATE INDEX "b_o_m_component_billOfMaterialsId_idx" ON "public"."b_o_m_component" ("bill_of_materials_id")
+Step 29: CREATE INDEX "b_o_m_component_componentProductId_idx" ON "public"."b_o_m_component" ("component_product_id")
+Step 30: CREATE INDEX "b_o_m_component_unitOfMeasureId_idx" ON "public"."b_o_m_component" ("unit_of_measure_id")
+Step 31: CREATE TABLE "public"."bank" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "currency_id" uuid NOT NULL, "account_name" text NOT NULL, "account_number" text NOT NULL, "balance" double precision NULL, "bank_name" text NOT NULL, "created_at" timestamptz NOT NULL, "is_active" boolean NULL, "routing_number" text NOT NULL, PRIMARY KEY ("id"))
+Step 32: CREATE INDEX "bank_currencyId_idx" ON "public"."bank" ("currency_id")
+Step 33: CREATE TABLE "public"."bank_check" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "bank_account_id" uuid NOT NULL, "currency_id" uuid NOT NULL, "issued_by_id" uuid NULL, "related_a_p_check_id" uuid NULL, "amount" double precision NOT NULL, "check_date" date NOT NULL, "check_number" text NOT NULL, "cleared_date" date NULL, "created_at" timestamptz NOT NULL, "memo" text NULL, "payee" text NOT NULL, "status" text NOT NULL, PRIMARY KEY ("id"))
+Step 34: CREATE INDEX "bank_check_bankAccountId_idx" ON "public"."bank_check" ("bank_account_id")
+Step 35: CREATE INDEX "bank_check_currencyId_idx" ON "public"."bank_check" ("currency_id")
+Step 36: CREATE INDEX "bank_check_issuedById_idx" ON "public"."bank_check" ("issued_by_id")
+Step 37: CREATE INDEX "bank_check_relatedAPCheckId_idx" ON "public"."bank_check" ("related_a_p_check_id")
+Step 38: CREATE TABLE "public"."bank_deposit" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "bank_account_id" uuid NOT NULL, "currency_id" uuid NOT NULL, "deposited_by_id" uuid NULL, "source_a_r_payment_id" uuid NULL, "amount" double precision NOT NULL, "created_at" timestamptz NOT NULL, "deposit_date" date NOT NULL, "deposit_number" text NOT NULL, "notes" text NULL, "status" text NOT NULL, PRIMARY KEY ("id"))
+Step 39: CREATE INDEX "bank_deposit_bankAccountId_idx" ON "public"."bank_deposit" ("bank_account_id")
+Step 40: CREATE INDEX "bank_deposit_currencyId_idx" ON "public"."bank_deposit" ("currency_id")
+Step 41: CREATE INDEX "bank_deposit_depositedById_idx" ON "public"."bank_deposit" ("deposited_by_id")
+Step 42: CREATE INDEX "bank_deposit_sourceARPaymentId_idx" ON "public"."bank_deposit" ("source_a_r_payment_id")
+Step 43: CREATE TABLE "public"."bank_transaction" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "bank_account_id" uuid NOT NULL, "currency_id" uuid NOT NULL, "related_a_p_check_id" uuid NULL, "related_a_r_payment_id" uuid NULL, "amount" double precision NOT NULL, "balance_after_transaction" double precision NULL, "created_at" timestamptz NOT NULL, "description" text NULL, "reconciled" boolean NULL, "reconciliation_date" date NULL, "transaction_date" timestamptz NOT NULL, "transaction_i_d" text NOT NULL, "transaction_type" text NOT NULL, PRIMARY KEY ("id"))
+Step 44: CREATE INDEX "bank_transaction_bankAccountId_idx" ON "public"."bank_transaction" ("bank_account_id")
+Step 45: CREATE INDEX "bank_transaction_currencyId_idx" ON "public"."bank_transaction" ("currency_id")
+Step 46: CREATE INDEX "bank_transaction_relatedAPCheckId_idx" ON "public"."bank_transaction" ("related_a_p_check_id")
+Step 47: CREATE INDEX "bank_transaction_relatedARPaymentId_idx" ON "public"."bank_transaction" ("related_a_r_payment_id")
+Step 48: CREATE TABLE "public"."bill_of_materials" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "approved_by_id" uuid NULL, "product_id" uuid NOT NULL, "approval_date" timestamptz NULL, "created_at" timestamptz NOT NULL, "description" text NULL, "effective_date" date NULL, "is_current_version" boolean NULL, "name" text NOT NULL, "revision_notes" text NULL, "version" integer NOT NULL, PRIMARY KEY ("id"))
+Step 49: CREATE INDEX "bill_of_materials_approvedById_idx" ON "public"."bill_of_materials" ("approved_by_id")
+Step 50: CREATE INDEX "bill_of_materials_productId_idx" ON "public"."bill_of_materials" ("product_id")
+Step 51: CREATE TABLE "public"."bondholder" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "address" text NOT NULL, "bond_amount" double precision NOT NULL, "contact_person" text NULL, "created_at" timestamptz NOT NULL, "email" text NULL, "interest_rate" double precision NOT NULL, "issue_date" date NOT NULL, "maturity_date" date NOT NULL, "name" text NOT NULL, "phone_number" text NULL, PRIMARY KEY ("id"))
+Step 52: CREATE TABLE "public"."bondholder_transaction" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "bondholder_id" uuid NOT NULL, "currency_id" uuid NOT NULL, "amount" double precision NOT NULL, "created_at" timestamptz NOT NULL, "description" text NULL, "transaction_date" timestamptz NOT NULL, "transaction_type" text NOT NULL, PRIMARY KEY ("id"))
+Step 53: CREATE INDEX "bondholder_transaction_bondholderId_idx" ON "public"."bondholder_transaction" ("bondholder_id")
+Step 54: CREATE INDEX "bondholder_transaction_currencyId_idx" ON "public"."bondholder_transaction" ("currency_id")
+Step 55: CREATE TABLE "public"."budget" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "approved_by_id" uuid NULL, "created_by_id" uuid NULL, "currency_id" uuid NOT NULL, "department_id" uuid NULL, "actual_spend" double precision NULL, "approval_date" timestamptz NULL, "budget_amount" double precision NOT NULL, "budget_category" text NULL, "budget_name" text NOT NULL, "created_at" timestamptz NOT NULL, "fiscal_year" integer NOT NULL, "notes" text NULL, "status" text NOT NULL, "variance" double precision NULL, PRIMARY KEY ("id"))
+Step 56: CREATE INDEX "budget_approvedById_idx" ON "public"."budget" ("approved_by_id")
+Step 57: CREATE INDEX "budget_createdById_idx" ON "public"."budget" ("created_by_id")
+Step 58: CREATE INDEX "budget_currencyId_idx" ON "public"."budget" ("currency_id")
+Step 59: CREATE INDEX "budget_departmentId_idx" ON "public"."budget" ("department_id")
+Step 60: CREATE TABLE "public"."chart_of_accounts" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "account_id" uuid NOT NULL, "account_type" text NOT NULL, "created_at" timestamptz NOT NULL, "description" text NULL, "is_active" boolean NULL, "sub_type" text NULL, PRIMARY KEY ("id"))
+Step 61: CREATE INDEX "chart_of_accounts_accountId_idx" ON "public"."chart_of_accounts" ("account_id")
+Step 62: CREATE TABLE "public"."contact" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "customer_id" uuid NULL, "department_id" uuid NULL, "supplier_id" uuid NULL, "created_at" timestamptz NOT NULL, "email" text NOT NULL, "first_name" text NOT NULL, "last_interaction_date" timestamptz NULL, "last_name" text NOT NULL, "notes" text NULL, "phone_number" text NULL, "preferred_contact_method" text NULL, "role" text NULL, "title" text NULL, PRIMARY KEY ("id"))
+Step 63: CREATE INDEX "contact_customerId_idx" ON "public"."contact" ("customer_id")
+Step 64: CREATE INDEX "contact_departmentId_idx" ON "public"."contact" ("department_id")
+Step 65: CREATE INDEX "contact_supplierId_idx" ON "public"."contact" ("supplier_id")
+Step 66: CREATE TABLE "public"."costing_record" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "associated_item_id" uuid NULL, "calculated_by_id" uuid NULL, "currency_id" uuid NOT NULL, "product_id" uuid NULL, "vendor_id" uuid NULL, "work_order_id" uuid NULL, "amount" double precision NOT NULL, "cost_element" text NULL, "cost_type" text NOT NULL, "created_at" timestamptz NOT NULL, "description" text NULL, "record_date" timestamptz NOT NULL, PRIMARY KEY ("id"))
+Step 67: CREATE INDEX "costing_record_associatedItemId_idx" ON "public"."costing_record" ("associated_item_id")
+Step 68: CREATE INDEX "costing_record_calculatedById_idx" ON "public"."costing_record" ("calculated_by_id")
+Step 69: CREATE INDEX "costing_record_currencyId_idx" ON "public"."costing_record" ("currency_id")
+Step 70: CREATE INDEX "costing_record_productId_idx" ON "public"."costing_record" ("product_id")
+Step 71: CREATE INDEX "costing_record_vendorId_idx" ON "public"."costing_record" ("vendor_id")
+Step 72: CREATE INDEX "costing_record_workOrderId_idx" ON "public"."costing_record" ("work_order_id")
+Step 73: CREATE TABLE "public"."currency" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "code" text NOT NULL, "created_at" timestamptz NOT NULL, "exchange_rate_to_u_s_d" double precision NULL, "name" text NOT NULL, "symbol" text NULL, PRIMARY KEY ("id"))
+Step 74: CREATE TABLE "public"."customer" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "default_currency_id" uuid NULL, "address" text NULL, "annual_revenue" double precision NULL, "contact_person" text NULL, "created_at" timestamptz NOT NULL, "credit_limit" double precision NULL, "customer_type" text NULL, "email" text NULL, "industry" text NULL, "last_interaction_date" timestamptz NULL, "name" text NOT NULL, "payment_terms" text NULL, "phone_number" text NULL, "segment" text NULL, "website" text NULL, PRIMARY KEY ("id"))
+Step 75: CREATE INDEX "customer_defaultCurrencyId_idx" ON "public"."customer" ("default_currency_id")
+Step 76: CREATE TABLE "public"."department" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "budget_id" uuid N
+I0927 15:46:21.395103    2884 control.go:94] [/emulator/studio-9928651282-ef8ea-service d19f] UpdateResources(): done
+Schema: sources: schema/schema.gql [21597B] 
+Connector "default": sources: example/default.gql [824B] 

@@ -1,0 +1,28 @@
+
+query GetAccountById(id: String!) {
+  account(id: $id) {
+    id
+    accountName
+    accountNumber
+    accountType
+    description
+    isActive
+    createdAt
+  }
+}
+
+query ListActiveAccounts {
+  accounts(
+    where: {
+      isActive: {
+        _eq: true
+      }
+    }
+  ) {
+    id
+    accountName
+    accountNumber
+    accountType
+    createdAt
+  }
+}

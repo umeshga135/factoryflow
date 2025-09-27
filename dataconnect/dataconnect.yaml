@@ -1,0 +1,18 @@
+
+specVersion: "v1"
+serviceId: "studio-9928651282-ef8ea-service"
+location: "us-east4"
+schema:
+  source: "./schema"
+  datasource:
+    postgresql:
+      database: "studio-9928651282-ef8ea-database"
+      cloudSql:
+        instanceId: "studio-9928651282-ef8ea-instance"
+        # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
+        # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
+connectorDirs: ["./example"]
+schemaFiles:
+  - "accounts.gql"
+  - "queries.gql"
+  - "mutations.gql"

@@ -1,0 +1,29 @@
+mutation CreateAccount($accountName: String!, $accountNumber: String!, $accountType: String!) @auth(level: USER) {
+  account: account_insert(data: {accountName: $accountName, accountNumber: $accountNumber, accountType: $accountType, createdAt_expr: "request.time"})
+}
+
+query ListActiveAccounts @auth(level: USER) {
+  accounts(where: {isActive: {eq: true}}) {
+    id
+    accountName
+    accountNumber
+    accountType
+    createdAt
+  }
+}
+
+mutation UpdateAccount($id: UUID!, $accountName: String, $description: String) @auth(level: USER) {
+  account: account_update(key: {id: $id}, data: {accountName: $accountName, description: $description})
+}
+
+query GetAccountById($id: UUID!) @auth(level: USER) {
+  account(id: $id) {
+    id
+    accountName
+    accountNumber
+    accountType
+    createdAt
+    description
+    isActive
+  }
+}

@@ -1,5 +1,7 @@
 {
   "projects": {
     "default": "studio-9928651282-ef8ea"
-  }
+  },
+  "targets": {},
+  "etags": {}
 }

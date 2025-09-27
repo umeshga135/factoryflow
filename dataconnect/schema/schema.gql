@@ -1,0 +1,1097 @@
+type Account @table {
+  accountNumber: String!
+  accountName: String!
+  accountType: String!
+  createdAt: Timestamp!
+  currentBalance: Float
+  currency: String
+  description: String
+  parentAccount: Account
+  isActive: Boolean
+}
+
+type AccountsPayableCheck @table {
+  checkNumber: String!
+  checkDate: Date!
+  payee: String!
+  amount: Float!
+  currency: String!
+  status: String!
+  account: Account!
+  createdAt: Timestamp!
+  issuedBy: User
+  memo: String
+  clearedDate: Date
+  bankTransaction: BankTransaction
+  apInvoice: AccountsPayableInvoice
+}
+
+type AccountsPayableInvoice @table {
+  invoiceNumber: String!
+  invoiceDate: Date!
+  dueDate: Date!
+  supplier: Supplier!
+  amountDue: Float!
+  currency: String!
+  status: String!
+  purchaseOrder: PurchaseOrder
+  createdAt: Timestamp!
+  notes: String
+  approvedBy: User
+  approvalDate: Timestamp
+  paymentDate: Date
+  taxAmount: Float
+  glAccount: Account
+  totalPaidAmount: Float
+  remainingBalance: Float
+}
+
+type AccountsReceivableInvoice @table {
+  invoiceNumber: String!
+  invoiceDate: Date!
+  dueDate: Date!
+  customer: Customer!
+  amountDue: Float!
+  currency: String!
+  status: String!
+  salesOrder: SalesOrder
+  createdAt: Timestamp!
+  notes: String
+  salesPerson: User
+  paymentDate: Date
+  taxAmount: Float
+  glAccount: Account
+  totalPaidAmount: Float
+  remainingBalance: Float
+}
+
+type AccountsReceivablePayment @table {
+  paymentNumber: String!
+  paymentDate: Timestamp!
+  amount: Float!
+  currency: Currency!
+  paymentMethod: String!
+  status: String!
+  customer: Customer!
+  account: Account!
+  createdAt: Timestamp!
+  receivedBy: User
+  referenceNumber: String
+  appliedToInvoice: AccountsReceivableInvoice
+  bankTransaction: BankTransaction
+}
+
+type Bank @table {
+  bankName: String!
+  accountName: String!
+  accountNumber: String!
+  routingNumber: String!
+  currency: Currency!
+  createdAt: Timestamp!
+  isActive: Boolean
+  balance: Float
+}
+
+type BankCheck @table {
+  checkNumber: String!
+  checkDate: Date!
+  payee: String!
+  amount: Float!
+  currency: Currency!
+  bankAccount: Bank!
+  status: String!
+  memo: String
+  createdAt: Timestamp!
+  issuedBy: User
+  clearedDate: Date
+  relatedAPCheck: AccountsPayableCheck
+}
+
+type BankDeposit @table {
+  depositNumber: String!
+  depositDate: Date!
+  bankAccount: Bank!
+  amount: Float!
+  currency: Currency!
+  status: String!
+  createdAt: Timestamp!
+  depositedBy: User
+  notes: String
+  sourceARPayment: AccountsReceivablePayment
+}
+
+type BankTransaction @table {
+  transactionID: String!
+  bankAccount: Bank!
+  transactionDate: Timestamp!
+  amount: Float!
+  currency: Currency!
+  transactionType: String!
+  description: String
+  balanceAfterTransaction: Float
+  createdAt: Timestamp!
+  reconciled: Boolean
+  reconciliationDate: Date
+  relatedAPCheck: AccountsPayableCheck
+  relatedARPayment: AccountsReceivablePayment
+}
+
+type BillOfMaterials @table {
+  name: String!
+  createdAt: Timestamp!
+  product: Product!
+  version: Int!
+  description: String
+  effectiveDate: Date
+  isCurrentVersion: Boolean
+  revisionNotes: String
+  approvedBy: User
+  approvalDate: Timestamp
+}
+
+type BOMComponent @table {
+  quantity: Float!
+  unitOfMeasure: Unit!
+  createdAt: Timestamp!
+  billOfMaterials: BillOfMaterials!
+  componentProduct: Product!
+  position: String
+  usageRate: Float
+  isOptional: Boolean
+  alternativeComponent: Product
+}
+
+type Bondholder @table {
+  name: String!
+  address: String!
+  contactPerson: String
+  email: String
+  phoneNumber: String
+  createdAt: Timestamp!
+  bondAmount: Float!
+  interestRate: Float!
+  issueDate: Date!
+  maturityDate: Date!
+}
+
+type BondholderTransaction @table {
+  bondholder: Bondholder!
+  transactionDate: Timestamp!
+  transactionType: String!
+  amount: Float!
+  currency: Currency!
+  createdAt: Timestamp!
+  description: String
+}
+
+type ChartOfAccounts @table {
+  account: Account!
+  accountType: String!
+  subType: String
+  description: String
+  createdAt: Timestamp!
+  isActive: Boolean
+}
+
+type Contact @table {
+  firstName: String!
+  lastName: String!
+  email: String!
+  phoneNumber: String
+  customer: Customer
+  supplier: Supplier
+  role: String
+  createdAt: Timestamp!
+  lastInteractionDate: Timestamp
+  notes: String
+  title: String
+  department: Department
+  preferredContactMethod: String
+}
+
+type Currency @table {
+  code: String!
+  name: String!
+  symbol: String
+  exchangeRateToUSD: Float
+  createdAt: Timestamp!
+}
+
+type Customer @table {
+  name: String!
+  createdAt: Timestamp!
+  contactPerson: String
+  email: String
+  phoneNumber: String
+  address: String
+  customerType: String
+  industry: String
+  creditLimit: Float
+  paymentTerms: String
+  lastInteractionDate: Timestamp
+  website: String
+  segment: String
+  annualRevenue: Float
+  defaultCurrency: Currency
+}
+
+type Department @table {
+  name: String!
+  description: String
+  manager: Employee
+  location: Location
+  createdAt: Timestamp!
+  budget: Budget
+}
+
+type Employee @table {
+  employeeID: String!
+  firstName: String!
+  lastName: String!
+  email: String
+  phoneNumber: String
+  department: Department
+  position: String
+  hireDate: Date!
+  userAccount: User
+  createdAt: Timestamp!
+  salary: Float
+  salaryCurrency: Currency
+  employeeStatus: String
+  birthDate: Date
+  address: String
+  emergencyContact: String
+  manager: Employee
+  endDate: Date
+  taxId: String
+  bankAccountNumber: String
+}
+
+type EmployeeCheck @table {
+  checkNumber: String!
+  checkDate: Date!
+  employee: Employee!
+  amount: Float!
+  currency: Currency!
+  bankAccount: Bank!
+  status: String!
+  memo: String
+  createdAt: Timestamp!
+  issuedBy: User
+  clearedDate: Date
+  payPeriod: PayPeriod
+}
+
+type EmployeeTransaction @table {
+  employee: Employee!
+  transactionDate: Timestamp!
+  transactionType: String!
+  amount: Float!
+  currency: Currency!
+  createdAt: Timestamp!
+  description: String
+  recordedBy: User
+  status: String
+}
+
+type FixedAsset @table {
+  assetTag: String!
+  name: String!
+  description: String
+  purchaseDate: Date!
+  purchasePrice: Float!
+  currency: Currency!
+  currentValue: Float!
+  depreciationMethod: String!
+  usefulLifeYears: Int!
+  location: Location
+  assignedTo: Employee
+  createdAt: Timestamp!
+  serialNumber: String
+  status: String
+}
+
+type FixedAssetTransaction @table {
+  fixedAsset: FixedAsset!
+  transactionDate: Timestamp!
+  transactionType: String!
+  amount: Float!
+  currency: Currency!
+  createdAt: Timestamp!
+  description: String
+  recordedBy: User
+  glAccount: Account
+}
+
+type GeneralLedgerAccountBalance @table {
+  account: Account!
+  balanceDate: Date!
+  periodStartBalance: Float!
+  periodEndBalance: Float!
+  currency: Currency!
+  createdAt: Timestamp!
+}
+
+type GeneralLedgerBudget @table {
+  budgetName: String!
+  fiscalYear: Int!
+  account: Account!
+  budgetAmount: Float!
+  currency: Currency!
+  createdAt: Timestamp!
+  createdBy: User
+  period: String
+  actualSpend: Float
+  variance: Float
+}
+
+type GeneralLedgerReport @table {
+  reportName: String!
+  reportType: String!
+  reportDate: Date!
+  generatedBy: User!
+  createdAt: Timestamp!
+  parametersUsed: String
+  storageLocation: String
+}
+
+type GeneralLedgerTransaction @table {
+  transactionDate: Timestamp!
+  journalEntryNumber: String!
+  debitAmount: Float!
+  creditAmount: Float!
+  account: Account!
+  description: String
+  createdAt: Timestamp!
+  postedBy: User
+  sourceDocumentType: String
+  sourceDocumentId: String
+  currency: Currency!
+}
+
+type HRBenefit @table {
+  benefitName: String!
+  description: String
+  provider: String
+  costToCompany: Float!
+  costToEmployee: Float
+  effectiveDate: Date!
+  employeeEnrollmentStatus: String
+  employee: Employee!
+  createdAt: Timestamp!
+  endDate: Date
+  benefitType: String
+}
+
+type HRDeduction @table {
+  deductionName: String!
+  employee: Employee!
+  amount: Float!
+  currency: Currency!
+  frequency: String!
+  effectiveDate: Date!
+  createdAt: Timestamp!
+  deductionType: String
+  status: String
+}
+
+type HRHiring @table {
+  jobTitle: String!
+  department: Department!
+  requisitionDate: Date!
+  status: String!
+  hiringManager: Employee!
+  createdAt: Timestamp!
+  numberOfPositions: Int
+  budgetedSalary: Float
+  candidateSelected: Employee
+  offerExtendedDate: Date
+  offerAcceptedDate: Date
+  jobDescription: String
+  recruitmentSource: String
+}
+
+type HRPlannedDaysOff @table {
+  employee: Employee!
+  startDate: Date!
+  endDate: Date!
+  dayOffType: String!
+  status: String!
+  createdAt: Timestamp!
+  requestedBy: User
+  approvedBy: User
+  approvalDate: Timestamp
+  notes: String
+}
+
+type HRQualification @table {
+  qualificationName: String!
+  description: String
+  issueDate: Date
+  expiryDate: Date
+  issuingOrganization: String
+  employee: Employee!
+  createdAt: Timestamp!
+  type: String
+  grade: String
+  verificationStatus: String
+}
+
+type HRReview @table {
+  employee: Employee!
+  reviewDate: Date!
+  reviewer: Employee!
+  reviewType: String!
+  overallRating: Float
+  comments: String
+  createdAt: Timestamp!
+  nextReviewDate: Date
+  goalsSet: String
+}
+
+type Item @table {
+  product: Product!
+  sku: String!
+  inventoryItem: InventoryItem
+  isActive: Boolean
+  createdAt: Timestamp!
+  itemType: String
+  location: Location
+}
+
+type ItemAnalysis @table {
+  item: Item!
+  analysisDate: Date!
+  analysisType: String!
+  resultValue: Float
+  resultText: String
+  createdAt: Timestamp!
+  performedBy: User
+}
+
+type ItemTransaction @table {
+  transactionType: String!
+  transactionDate: Timestamp!
+  quantity: Int!
+  unitOfMeasure: Unit!
+  item: Item!
+  fromLocation: Location
+  toLocation: Location
+  createdAt: Timestamp!
+  transactedBy: User
+  referenceDocument: String
+  batchNumber: String
+  lotNumber: String
+  costOfGoodsSold: Float
+}
+
+type Job @table {
+  jobID: String!
+  jobName: String
+  workOrder: WorkOrder!
+  startDate: Date!
+  endDate: Date
+  status: String!
+  assignedToWorkstation: Workstation
+  createdAt: Timestamp!
+  supervisor: User
+  priority: String
+  estimatedHours: Float
+  actualHours: Float
+  product: Product!
+  quantityProduced: Int
+}
+
+type JobTransaction @table {
+  job: Job!
+  transactionDate: Timestamp!
+  transactionType: String!
+  quantity: Float
+  unitOfMeasure: Unit
+  product: Product
+  employee: Employee
+  createdAt: Timestamp!
+  recordedBy: User
+  notes: String
+  costImpact: Float
+  glAccount: Account
+}
+
+type Maintenance @table {
+  maintenanceID: String!
+  asset: FixedAsset
+  machine: Machine
+  maintenanceType: String!
+  scheduledDate: Date!
+  completedDate: Date
+  status: String!
+  description: String
+  performedBy: Employee
+  cost: Float
+  currency: Currency!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type MasterProductionSchedule @table {
+  scheduleName: String!
+  product: Product!
+  planningPeriodStart: Date!
+  planningPeriodEnd: Date!
+  quantityPlanned: Int!
+  unitOfMeasure: Unit!
+  createdAt: Timestamp!
+  createdBy: User
+  status: String!
+  version: Int
+  notes: String
+}
+
+type MaterialRequirements @table {
+  mrpRun: MRPRun!
+  product: Product!
+  quantityRequired: Int!
+  unitOfMeasure: Unit!
+  neededByDate: Date!
+  sourceDocumentType: String!
+  sourceDocumentId: String!
+  createdAt: Timestamp!
+  suggestedAction: String
+  status: String
+  plannedOrderQuantity: Int
+  plannedOrderReleaseDate: Date
+}
+
+type Opportunity @table {
+  opportunityName: String!
+  customer: Customer!
+  salesRepresentative: User!
+  stage: String!
+  closeDate: Date!
+  amount: Float!
+  currency: Currency!
+  probability: Float!
+  createdAt: Timestamp!
+  description: String
+  leadSource: String
+  nextStep: String
+  lastActivityDate: Timestamp
+  expectedRevenue: Float
+  campaign: String
+}
+
+type Product @table {
+  name: String!
+  productCode: String!
+  createdAt: Timestamp!
+  description: String
+  unitOfMeasure: Unit!
+  standardCost: Float
+  sellingPrice: Float
+  productFamily: String
+  isActive: Boolean
+  weight: Float
+  dimensions: String
+  minimumOrderQuantity: Int
+  reorderPoint: Int
+  imageUrl: String
+  barcode: String
+  taxCategory: String
+}
+
+type Procedure @table {
+  procedureName: String!
+  version: Int!
+  department: Department
+  description: String
+  effectiveDate: Date!
+  approvedBy: User
+  createdAt: Timestamp!
+  lastModifiedAt: Timestamp
+  documentLink: String
+  procedureType: String
+}
+
+type ProductionSchedule @table {
+  scheduleName: String!
+  startDate: Date!
+  endDate: Date!
+  status: String!
+  createdAt: Timestamp!
+  createdBy: User
+  description: String
+  version: Int
+  lastModifiedBy: User
+  lastModifiedAt: Timestamp
+  productionLine: String
+  totalPlannedQuantity: Int
+}
+
+type PurchaseOrder @table {
+  purchaseOrderNumber: String!
+  orderDate: Timestamp!
+  status: String!
+  supplier: Supplier!
+  requestedBy: User
+  deliveryDate: Date
+  totalAmount: Float
+  createdAt: Timestamp!
+  paymentTerms: String
+  paymentStatus: String
+  shippingAddress: String
+  currency: Currency!
+  notes: String
+  approvedBy: User
+  approvalDate: Timestamp
+  taxAmount: Float
+  shippingCost: Float
+}
+
+type Quotation @table {
+  quotationNumber: String!
+  quotationDate: Timestamp!
+  customer: Customer!
+  salesRepresentative: User!
+  status: String!
+  validUntil: Date!
+  totalAmount: Float!
+  currency: Currency!
+  createdAt: Timestamp!
+  description: String
+  notes: String
+  opportunity: Opportunity
+  approvedBy: User
+  approvalDate: Timestamp
+}
+
+type QuotationLineItem @table {
+  quotation: Quotation!
+  product: Product!
+  quantity: Int!
+  unitPrice: Float!
+  discount: Float
+  lineNumber: Int
+  createdAt: Timestamp!
+}
+
+type QualityControlRecord @table {
+  recordID: String!
+  product: Product
+  workOrder: WorkOrder
+  inspectionDate: Timestamp!
+  inspector: Employee!
+  testResult: String!
+  status: String!
+  createdAt: Timestamp!
+  notes: String
+  defectsFound: String
+  reworkRequired: Boolean
+  quantityInspected: Int
+  quantityPassed: Int
+}
+
+type Resource @table {
+  resourceName: String!
+  resourceType: String!
+  description: String
+  capacity: Float!
+  unitOfMeasure: Unit!
+  costPerHour: Float
+  currency: Currency!
+  location: Location
+  workCenter: WorkCenter
+  createdAt: Timestamp!
+  isAvailable: Boolean
+  maintenanceSchedule: String
+}
+
+type SalesAnalysis @table {
+  analysisDate: Date!
+  salesRepresentative: User
+  customer: Customer
+  product: Product
+  timePeriod: String!
+  totalSalesAmount: Float!
+  currency: Currency!
+  quantitySold: Int!
+  createdAt: Timestamp!
+  notes: String
+  profitMargin: Float
+}
+
+type SalesCompensation @table {
+  employee: Employee!
+  compensationDate: Date!
+  compensationType: String!
+  amount: Float!
+  currency: Currency!
+  salesOrder: SalesOrder
+  createdAt: Timestamp!
+  calculatedBy: User
+  notes: String
+}
+
+type SalesOrder @table {
+  orderNumber: String!
+  orderDate: Timestamp!
+  status: String!
+  createdAt: Timestamp!
+  customer: Customer!
+  salesRepresentative: User
+  desiredDeliveryDate: Date
+  totalAmount: Float
+  paymentStatus: String
+  paymentTerms: String
+  shippingAddress: String
+  shippingMethod: String
+  currency: Currency!
+  notes: String
+  discountAmount: Float
+  taxAmount: Float
+  shippingCost: Float
+  isRushOrder: Boolean
+  quotation: Quotation
+}
+
+type SalesOrderItem @table {
+  salesOrder: SalesOrder!
+  product: Product!
+  quantity: Int!
+  unitPrice: Float!
+  discount: Float
+  lineNumber: Int
+  fulfilledQuantity: Int
+  taxRate: Float
+  createdAt: Timestamp!
+}
+
+type SalesRepresentative @table {
+  employee: Employee!
+  commissionRate: Float
+  territory: String
+  targetSalesAmount: Float
+  createdAt: Timestamp!
+  isActive: Boolean
+}
+
+type ServiceContract @table {
+  contractNumber: String!
+  customer: Customer!
+  startDate: Date!
+  endDate: Date!
+  contractType: String!
+  totalAmount: Float!
+  currency: Currency!
+  status: String!
+  createdAt: Timestamp!
+  signedByCustomer: User
+  signedByCompany: User
+  notes: String
+  renewalDate: Date
+}
+
+type Shareholder @table {
+  name: String!
+  address: String!
+  contactPerson: String
+  email: String
+  phoneNumber: String
+  createdAt: Timestamp!
+  numberOfShares: Int!
+  shareClass: String!
+  ownershipPercentage: Float!
+}
+
+type ShareholderTransaction @table {
+  shareholder: Shareholder!
+  transactionDate: Timestamp!
+  transactionType: String!
+  amount: Float!
+  currency: Currency!
+  numberOfSharesChanged: Int
+  createdAt: Timestamp!
+  description: String
+}
+
+type Supplier @table {
+  name: String!
+  contactPerson: String
+  email: String
+  phoneNumber: String
+  address: String
+  createdAt: Timestamp!
+  supplierType: String
+  paymentTerms: String
+  taxID: String
+  creditRating: String
+  website: String
+  bankAccountNumber: String
+  defaultCurrency: Currency
+}
+
+type Time @table {
+  employee: Employee!
+  entryDate: Date!
+  startTime: Timestamp!
+  endTime: Timestamp!
+  hoursLogged: Float!
+  taskDescription: String
+  project: String
+  createdAt: Timestamp!
+  approvedBy: User
+  approvalDate: Timestamp
+}
+
+type Unit @table {
+  code: String!
+  name: String!
+  unitType: String
+  conversionFactor: Float
+  baseUnit: Unit
+  createdAt: Timestamp!
+}
+
+type User @table {
+  username: String!
+  passwordHash: String!
+  role: String!
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+  email: String
+  phoneNumber: String
+  lastLogin: Timestamp
+  isActive: Boolean
+  department: Department
+}
+
+type WorkCenter @table {
+  name: String!
+  description: String
+  location: Location
+  department: Department
+  capacity: Int!
+  unitOfCapacity: Unit!
+  createdAt: Timestamp!
+  manager: Employee
+  isActive: Boolean
+  productionLine: String
+}
+
+type WorkOrder @table {
+  workOrderNumber: String!
+  quantityToProduce: Int!
+  startDate: Date!
+  status: String!
+  createdAt: Timestamp!
+  salesOrder: SalesOrder
+  product: Product!
+  scheduledEndDate: Date
+  actualEndDate: Date
+  notes: String
+  assignedTo: User
+  plannedStartTime: Timestamp
+  plannedEndTime: Timestamp
+  actualStartTime: Timestamp
+  actualEndTime: Timestamp
+  estimatedCost: Float
+  actualCost: Float
+  priority: String
+  supervisor: User
+  productionLine: String
+  yieldPercentage: Float
+  batchSize: Int
+  reworkCount: Int
+}
+
+type Workstation @table {
+  name: String!
+  workstationID: String!
+  location: Location
+  createdAt: Timestamp!
+  description: String
+  workstationType: String
+  capacity: Int
+  isOperational: Boolean
+  lastCalibrated: Date
+  maintenanceSchedule: String
+  currentOperator: User
+  workCenter: WorkCenter
+}
+
+type Machine @table {
+  name: String!
+  machineID: String!
+  location: Location
+  workstation: Workstation
+  createdAt: Timestamp!
+  manufacturer: String
+  model: String
+  lastMaintenanceDate: Date
+  status: String
+  serialNumber: String
+  purchaseDate: Date
+  warrantyEndDate: Date
+  powerConsumptionKw: Float
+  operator: User
+  nextMaintenanceDate: Date
+  assetTag: String
+  calibrationFrequency: String
+  workCenter: WorkCenter
+}
+
+type MachineDataPoint @table {
+  timestamp: Timestamp!
+  metricName: String!
+  metricValue: Float!
+  unit: Unit!
+  createdAt: Timestamp!
+  machine: Machine!
+  severity: String
+  associatedWorkOrder: WorkOrder
+  sourceSensor: String
+  dataType: String
+}
+
+type InventoryItem @table {
+  batchNumber: String
+  quantity: Int!
+  unitOfMeasure: Unit!
+  location: Location
+  product: Product!
+  createdAt: Timestamp!
+  lastMovedAt: Timestamp
+  status: String
+  expirationDate: Date
+  lotNumber: String
+  supplier: Supplier
+  costPerUnit: Float
+  shelfLifeDays: Int
+  serialNumber: String
+  binLocation: String
+  qualityStatus: String
+  minimumStockLevel: Int
+}
+
+type MRPRun @table {
+  runDate: Timestamp!
+  planName: String!
+  status: String!
+  createdBy: User!
+  createdAt: Timestamp!
+  planningHorizonStart: Date
+  planningHorizonEnd: Date
+  notes: String
+  totalRequirementsCount: Int
+}
+
+type Recipe @table {
+  name: String!
+  version: Int!
+  createdAt: Timestamp!
+  product: Product!
+  description: String
+  processDescription: String
+  yieldQuantity: Float
+  yieldUnit: Unit!
+  safetyInstructions: String
+  prepTimeMinutes: Int
+  cookTimeMinutes: Int
+}
+
+type RecipeIngredient @table {
+  quantity: Float!
+  unitOfMeasure: Unit!
+  createdAt: Timestamp!
+  recipe: Recipe!
+  ingredientProduct: Product!
+  stepNumber: Int
+  preparationInstructions: String
+  wastePercentage: Float
+  requiredTemperature: Float
+}
+
+type PlanningSchedule @table {
+  scheduleName: String!
+  startDate: Date!
+  endDate: Date!
+  status: String!
+  createdAt: Timestamp!
+  createdBy: User
+  description: String
+  version: Int
+  lastModifiedBy: User
+  lastModifiedAt: Timestamp
+  planningHorizon: String
+  isApproved: Boolean
+}
+
+type PlanningTask @table {
+  taskName: String!
+  plannedStartDate: Timestamp!
+  plannedEndDate: Timestamp!
+  status: String!
+  planningSchedule: PlanningSchedule!
+  workOrder: WorkOrder
+  assignedTo: User
+  createdAt: Timestamp!
+  actualStartDate: Timestamp
+  actualEndDate: Timestamp
+  durationHours: Float
+  progressPercentage: Int
+  priority: String
+  resourcesRequired: String
+}
+
+type Budget @table {
+  budgetName: String!
+  fiscalYear: Int!
+  department: Department
+  budgetAmount: Float!
+  currency: Currency!
+  status: String!
+  createdAt: Timestamp!
+  createdBy: User
+  actualSpend: Float
+  variance: Float
+  notes: String
+  approvedBy: User
+  approvalDate: Timestamp
+  budgetCategory: String
+}
+
+type CostingRecord @table {
+  recordDate: Timestamp!
+  product: Product
+  costType: String!
+  amount: Float!
+  currency: Currency!
+  workOrder: WorkOrder
+  createdAt: Timestamp!
+  description: String
+  associatedItem: Item
+  vendor: Supplier
+  costElement: String
+  calculatedBy: User
+}
+
+type PayPeriod @table {
+  startDate: Date!
+  endDate: Date!
+  name: String
+  status: String
+  createdAt: Timestamp!
+  processedBy: User
+}
+
+type Location @table {
+  name: String!
+  address: String
+  city: String
+  state: String
+  zipCode: String
+  country: String
+  locationType: String
+  createdAt: Timestamp!
+  parentLocation: Location
+}
