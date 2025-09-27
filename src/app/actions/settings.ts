@@ -113,8 +113,8 @@ async function performSeed() {
           ...rest,
           areaId: 'cookiedemo',
           workcenterCode,
-          timeLoaded: new Date(workcenter.timeLoaded),
-          calcCompleteTime: new Date(workcenter.calcCompleteTime)
+          timeLoaded: new Date(workcenter.timeLoaded as Date),
+          calcCompleteTime: new Date(workcenter.calcCompleteTime as Date)
       };
       batch.set(docRef, dataToSet);
   });
@@ -135,10 +135,10 @@ async function performSeed() {
   // Seed Inventory Items and Item Master
   const inventoryCol = collection(db, 'inventory');
   inventoryItems.forEach(item => {
-    const docRef = doc(inventoryCol, item.sku.toLowerCase());
+    const docRef = doc(inventoryCol, item.id.toLowerCase());
     batch.set(docRef, item);
   });
-  const itemMasterDocRef = doc(inventoryCol, itemMasterData.sku.toLowerCase());
+  const itemMasterDocRef = doc(inventoryCol, itemMasterData.id.toLowerCase());
   batch.set(itemMasterDocRef, itemMasterData);
 
   // Seed BOM
@@ -200,5 +200,3 @@ export async function seedDatabase() {
         throw new Error("Database seeding failed.");
     }
 }
-
-    
