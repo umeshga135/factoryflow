@@ -20,23 +20,17 @@ import {
 import { MoreHorizontal, PlusCircle, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AddAccountDialog } from './add-account-dialog';
-
-// Mock data to replace the failing Data Connect hook
-const mockAccounts = [
-    { id: '1', accountNumber: '601000', accountName: 'Advertising Expense', accountType: 'Expense' },
-    { id: '2', accountNumber: '230000', accountName: 'Accrued Expenses', accountType: 'Liability' },
-    { id: '3', accountNumber: '101000', accountName: 'Cash', accountType: 'Asset' },
-];
+import { useListActiveAccounts } from '@dataconnect/generated/react';
 
 export function ChartOfAccountsClient() {
   const [isAddAccountOpen, setIsAddAccountOpen] = useState(false);
-  const [accounts, setAccounts] = useState(mockAccounts);
-  const [isLoading, setIsLoading] = useState(false);
+  const { data: accounts, isLoading, isError } = useListActiveAccounts();
 
   const handleSaveAccount = (newAccount: any) => {
-    setAccounts(prev => [...prev, { ...newAccount, id: `acc-${Date.now()}` }]);
+    // This would typically involve a mutation call and re-fetching the data.
+    // For now, we just close the dialog.
+    setIsAddAccountOpen(false);
   };
-
 
   if (isLoading) {
     return (
@@ -44,6 +38,17 @@ export function ChartOfAccountsClient() {
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
     );
+  }
+
+  if (isError) {
+      return (
+          <Card className="bg-destructive/10 border-destructive">
+              <CardHeader>
+                <CardTitle>Error Fetching Accounts</CardTitle>
+                <CardDescription>Could not connect to the database. Please ensure the emulator is running and you are properly authenticated.</CardDescription>
+              </CardHeader>
+          </Card>
+      )
   }
 
   return (
@@ -73,7 +78,7 @@ export function ChartOfAccountsClient() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {accounts.map((account) => (
+              {accounts?.accounts.map((account) => (
                 <TableRow key={account.id}>
                   <TableCell>{account.accountNumber}</TableCell>
                   <TableCell>{account.accountName}</TableCell>

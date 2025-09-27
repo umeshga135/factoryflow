@@ -1,13 +1,38 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/layout/sidebar';
 import Header from '@/components/layout/header';
+import { auth } from '@/lib/firebase';
+import { signInAnonymously } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const anonyomousAuth = async () => {
+      try {
+        await signInAnonymously(auth);
+      } catch (error) {
+        console.error("Anonymous sign-in failed:", error);
+        toast({
+          variant: 'destructive',
+          title: 'Authentication Error',
+          description: 'Could not sign in anonymously. Some features may not work.',
+        });
+      }
+    };
+    if (!auth.currentUser) {
+        anonyomousAuth();
+    }
+  }, [toast]);
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen">

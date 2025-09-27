@@ -2,6 +2,7 @@
 import { initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
 import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -25,4 +26,8 @@ const database = getDatabase(app);
 // Get a reference to the Firestore service in the 'nam5' region
 const firestore = getFirestore(app);
 
-export { app, database, firestore };
+// Get a reference to the Auth service
+const auth = getAuth(app);
+
+
+export { app, database, firestore, auth };
