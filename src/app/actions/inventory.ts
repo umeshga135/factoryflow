@@ -1,6 +1,7 @@
 
 
 
+
 'use server';
 
 import { firestore } from '@/lib/firebase';
@@ -8,7 +9,7 @@ import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp, getDoc, ge
 import type { InventoryItem, BomItem, Process } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
-export async function saveInventoryItem(itemData: Omit<InventoryItem, 'id' | 'lastUpdated' | 'imageUrl'>, id?: string) {
+export async function saveInventoryItem(itemData: Omit<InventoryItem, 'id' | 'lastUpdated' | 'imageUrl' >, id?: string) {
     if (!itemData.name || !itemData.sku) {
         throw new Error('Item name and SKU are required.');
     }

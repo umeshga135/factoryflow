@@ -3,6 +3,7 @@
 
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -146,6 +147,8 @@ export interface SalesOrder {
 }
 
 export type InventoryCategory = 'Raw Material' | 'Finished Good' | 'Work in Progress';
+export type InventoryStatus = 'Active' | 'Obsolete';
+export type ItemPermanence = 'Temporary' | 'Permanent';
 
 export interface InventoryItem {
   id: string;
@@ -159,7 +162,25 @@ export interface InventoryItem {
   lastUpdated: Date;
   imageUrl: string;
   description: string;
+  // New detailed fields
+  warehouse: string;
+  uom: string; // Unit of Measurement
+  safetyStock: number;
+  createdBy: string;
+  approvedBy?: string;
+  createdDate: Date;
+  approvedDate?: Date;
+  materialCost: number;
+  laborCost: number;
+  outsideCost: number;
+  permanence: ItemPermanence;
+  manufacturer?: string;
+  manufacturerPartNumber?: string;
+  leadTime: number; // in days
+  quotationId?: string;
+  status: InventoryStatus;
 }
+
 
 export interface ItemMaster extends InventoryItem {
     itemMaster: {
