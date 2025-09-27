@@ -75,7 +75,7 @@ export function ItemMasterClientPage({ item }: { item: ItemMaster }) {
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex gap-4">
           <div className="flex-1 space-y-4">
-            <ItemMasterHeader />
+            <ItemMasterHeader item={item} />
             <div className="flex justify-end gap-2">
                 <Button type="button" variant="secondary" onClick={() => router.push('/inventory/item-master/new')}>New</Button>
                 <AlertDialog>
