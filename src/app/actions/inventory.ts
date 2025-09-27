@@ -2,8 +2,8 @@
 'use server';
 
 import { firestore } from '@/lib/firebase';
-import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
-import type { InventoryItem } from '@/lib/types';
+import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp, getDoc } from 'firebase/firestore';
+import type { InventoryItem, BomItem } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
 export async function saveInventoryItem(itemData: Omit<InventoryItem, 'id' | 'lastUpdated' | 'imageUrl'>, id?: string) {
@@ -41,4 +41,18 @@ export async function deleteInventoryItem(id: string) {
         console.error('Error deleting inventory item:', error);
         throw new Error('Could not delete inventory item.');
     }
+}
+
+export async function getBomForItem(itemId: string): Promise<BomItem | null> {
+  try {
+    const bomDoc = await getDoc(doc(firestore, 'boms', itemId));
+    if (!bomDoc.exists()) {
+      console.log(`No BOM found for item: ${itemId}`);
+      return null;
+    }
+    return bomDoc.data() as BomItem;
+  } catch (error) {
+    console.error('Error fetching BOM for item:', error);
+    throw new Error('Could not fetch Bill of Materials.');
+  }
 }

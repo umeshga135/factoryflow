@@ -1,4 +1,5 @@
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -110,7 +111,7 @@ export type InvoiceStatus = 'Paid' | 'Pending' | 'Overdue';
 
 export interface Invoice {
     id: string;
-    type: InvoiceType;
+    type?: InvoiceType;
     partyName: string; // Customer or Supplier name
     issueDate: Date;
     dueDate: Date;
