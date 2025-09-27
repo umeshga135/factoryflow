@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect } from 'react';
@@ -27,6 +28,7 @@ import { Textarea } from '@/components/ui/textarea';
 import type { Process } from '@/lib/types';
 
 const formSchema = z.object({
+  processId: z.string().min(1, 'Process ID is required.'),
   name: z.string().min(2, 'Process name must be at least 2 characters.'),
   description: z.string().optional(),
 });
@@ -49,6 +51,7 @@ export function AddEditProcessDialog({ isOpen, setIsOpen, onSave, process }: Add
       form.reset(process);
     } else {
       form.reset({
+        processId: '',
         name: '',
         description: '',
       });
@@ -60,8 +63,8 @@ export function AddEditProcessDialog({ isOpen, setIsOpen, onSave, process }: Add
     setIsOpen(false);
   }
 
-  const title = process ? 'Edit Process' : 'Add New Process';
-  const description = process ? 'Update the details for this process.' : 'Enter the details for the new process.';
+  const title = process && process.name ? 'Edit Process' : 'Add New Process';
+  const description = process && process.name ? 'Update the details for this process.' : 'Enter the details for the new process.';
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -72,6 +75,19 @@ export function AddEditProcessDialog({ isOpen, setIsOpen, onSave, process }: Add
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+            <FormField
+              control={form.control}
+              name="processId"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Process ID</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g., PR001" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="name"
@@ -107,5 +123,3 @@ export function AddEditProcessDialog({ isOpen, setIsOpen, onSave, process }: Add
     </Dialog>
   );
 }
-
-    

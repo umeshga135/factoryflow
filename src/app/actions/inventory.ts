@@ -1,5 +1,6 @@
 
 
+
 'use server';
 
 import { firestore } from '@/lib/firebase';
@@ -145,7 +146,7 @@ export async function searchInventoryItems(searchTerm: string): Promise<any[]> {
       ...doc.data(),
       lastUpdated: (doc.data().lastUpdated as any).toDate(),
       type: 'Process',
-      sku: doc.id // Use id as sku for processes for consistency
+      sku: doc.data().processId // Use processId as sku for processes for consistency
     } as Process & { type: string, sku: string }));
     
     const filteredProcesses = processes.filter(proc =>

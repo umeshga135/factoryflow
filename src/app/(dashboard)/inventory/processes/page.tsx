@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -71,7 +72,11 @@ export default function ProcessesPage() {
   }, []);
 
   const handleAdd = () => {
-    setItemToEdit(null);
+    const nextIdNumber = (items.length > 0 ? Math.max(...items.map(i => parseInt(i.processId.replace('PR', ''), 10))) : 0) + 1;
+    const newProcess: Partial<Process> = {
+      processId: `PR${String(nextIdNumber).padStart(3, '0')}`,
+    };
+    setItemToEdit(newProcess as Process);
     setIsCopying(false);
     setIsDialogOpen(true);
   };
@@ -83,7 +88,8 @@ export default function ProcessesPage() {
   };
   
   const handleCopy = (item: Process) => {
-    setItemToEdit({ ...item, name: `${item.name}-COPY` });
+    const nextIdNumber = (items.length > 0 ? Math.max(...items.map(i => parseInt(i.processId.replace('PR', ''), 10))) : 0) + 1;
+    setItemToEdit({ ...item, name: `${item.name}-COPY`, processId: `PR${String(nextIdNumber).padStart(3, '0')}` });
     setIsCopying(true);
     setIsDialogOpen(true);
   };
@@ -158,6 +164,7 @@ export default function ProcessesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead>Process ID</TableHead>
                   <TableHead>Process Name</TableHead>
                   <TableHead>Description</TableHead>
                   <TableHead>Last Updated</TableHead>
@@ -167,7 +174,8 @@ export default function ProcessesPage() {
               <TableBody>
                 {items.map((item) => (
                   <TableRow key={item.id}>
-                    <TableCell className="font-medium">{item.name}</TableCell>
+                    <TableCell className="font-medium">{item.processId}</TableCell>
+                    <TableCell>{item.name}</TableCell>
                     <TableCell>{item.description}</TableCell>
                     <TableCell>{format(item.lastUpdated, 'PPP')}</TableCell>
                     <TableCell className="text-right">
@@ -222,5 +230,3 @@ export default function ProcessesPage() {
     </div>
   );
 }
-
-    
