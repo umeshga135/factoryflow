@@ -1,5 +1,6 @@
 import { config } from 'dotenv';
 config();
+import * as cors from 'cors';
 
 // Import your flows here
 import '@/ai/flows/failure-prediction.ts';
@@ -28,6 +29,21 @@ const helloFlow = defineFlow(
 
 ai.flow('hello', helloFlow);
 
+const allowedOrigins = ['http://localhost:9002'];
+const corsOptions: cors.CorsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true,
+    optionsSuccessStatus: 200
+};
+
 ai.use(
-  express()
+  express({
+    middleware: [cors(corsOptions)],
+  })
 );

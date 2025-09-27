@@ -33,7 +33,7 @@ import { Loader2 } from 'lucide-react';
 
 const dataConnect = getDataConnect(connectorConfig, { app });
 if (process.env.NODE_ENV === 'development') {
-    connectDataConnectEmulator(dataConnect, 'localhost', 9399, { service: 'fbdataconnect' });
+    connectDataConnectEmulator(dataConnect, 'localhost', 9399);
 }
 
 const formSchema = z.object({
