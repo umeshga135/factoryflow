@@ -2,7 +2,7 @@
 'use server';
 
 import { firestore } from '@/lib/firebase';
-import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp, getDoc, getDocs } from 'firebase/firestore';
+import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp, getDoc, getDocs, query, where, or } from 'firebase/firestore';
 import type { InventoryItem, BomItem } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
@@ -113,4 +113,37 @@ export async function deleteBomComponent(itemId: string, componentId: string): P
         console.error('Error deleting BOM component:', error);
         throw new Error('Could not delete BOM component.');
     }
+}
+
+export async function searchInventoryItems(searchTerm: string): Promise<InventoryItem[]> {
+  try {
+    const inventoryRef = collection(firestore, 'inventory');
+    const q = query(
+      inventoryRef,
+      or(
+        where('name', '>=', searchTerm),
+        where('name', '<=', searchTerm + '\uf8ff'),
+        where('sku', '>=', searchTerm),
+        where('sku', '<=', searchTerm + '\uf8ff')
+      )
+    );
+    
+    const querySnapshot = await getDocs(q);
+    const items = querySnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+      lastUpdated: (doc.data().lastUpdated as any).toDate(),
+    } as InventoryItem));
+
+    // Client-side filtering as Firestore doesn't support complex text search well
+    const lowerCaseSearchTerm = searchTerm.toLowerCase();
+    return items.filter(item => 
+        item.name.toLowerCase().includes(lowerCaseSearchTerm) || 
+        item.sku.toLowerCase().includes(lowerCaseSearchTerm)
+    );
+    
+  } catch (error) {
+    console.error('Error searching inventory items:', error);
+    throw new Error('Could not search inventory items.');
+  }
 }
