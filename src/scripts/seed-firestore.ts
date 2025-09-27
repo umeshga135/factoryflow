@@ -12,7 +12,7 @@ import { bomData } from '../lib/bom-data';
 import { accountsPayable, accountsReceivable } from '../lib/accounting-data';
 import { employees } from '../lib/hr-data';
 import { salesOrders } from '../lib/sales-data';
-import type { Area, AreaWorkcenter, BomItem } from '../lib/types';
+import type { Area, AreaWorkcenter, BomItem, InventoryItem } from '../lib/types';
 
 
 // Your web app's Firebase configuration
@@ -35,6 +35,61 @@ const areas: Area[] = [
 ];
 
 const workcenters: Omit<AreaWorkcenter, 'id' | 'areaId'>[] = mockWorkcenters;
+
+const eleAct01Bom: BomItem = {
+    id: 'ele-act-01',
+    description: 'VERTICAL ACTUATOR, EA',
+    children: [
+        {
+            id: '10-520201-labor',
+            description: '10, 520201, WPL Assembly, Labor'
+        },
+        {
+            id: 'ele-act-01a',
+            description: 'VERTICAL ACTUATOR',
+            quantity: 1.00000000,
+            unit: 'EA',
+            flags: 'U, M, I',
+            children: [
+                {
+                    id: '10-520201-labor-2',
+                    description: '10, 520201, WPL Assembly, Labor'
+                },
+                {
+                    id: 'ele-act-01-blank',
+                    description: 'VERTICAL ACTUATOR',
+                    quantity: 1.00000000,
+                    unit: 'EA',
+                    flags: 'U, M, I',
+                    children: [
+                        {
+                            id: 'ele-con-122',
+                            description: '6 PIN MALE CONNECTOR W/STRAIN RELIEF',
+                            quantity: 1.00000000,
+                            unit: 'EA',
+                            flags: 'U, M, I'
+                        },
+                        {
+                            id: 'ele-dia-01',
+                            description: 'ACTUATOR WIRING DIAGRAM',
+                            quantity: 1.00000000,
+                            unit: 'EA',
+                            flags: 'U, M, I'
+                        },
+                    ]
+                },
+                {
+                    id: 'ele-con-123',
+                    description: '6 PIN FEMALE CONNECTOR W/STRAIN RELIEF',
+                    quantity: 1.00000000,
+                    unit: 'EA',
+                    flags: 'U, M, I'
+                },
+            ]
+        }
+    ]
+};
+
 
 const eleCon122Bom: BomItem = {
     id: 'ele-con-122',
@@ -150,8 +205,9 @@ async function seedDatabase() {
   
   // Seed BOM
   const bomCol = collection(db, 'boms');
-  const bomDocRef = doc(bomCol, itemMasterData.sku.toLowerCase());
-  batch.set(bomDocRef, bomData);
+  const eleAct01BomDocRef = doc(bomCol, eleAct01Bom.id);
+  batch.set(eleAct01BomDocRef, eleAct01Bom);
+
   const eleCon122BomDocRef = doc(bomCol, eleCon122Bom.id);
   batch.set(eleCon122BomDocRef, eleCon122Bom);
   console.log('BOMs prepared for batch.');
