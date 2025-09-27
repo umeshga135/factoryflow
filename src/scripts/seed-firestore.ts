@@ -1,11 +1,13 @@
 
 
 
+
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
 import { areaWorkcenters as mockWorkcenters } from '../lib/areas-data';
 import { allWorkcenterData, mixerWorkcenterData } from '../lib/workcenter-data';
+import { inventoryItems } from '../lib/inventory-data';
 import type { Area, AreaWorkcenter } from '../lib/types';
 
 
@@ -118,6 +120,14 @@ async function seedDatabase() {
       batch.set(docRef, mixerWorkcenterData);
   });
   console.log('Workcenter operations data prepared for batch.');
+
+  // Seed Inventory Items
+  const inventoryCol = collection(db, 'inventory');
+  inventoryItems.forEach(item => {
+    const docRef = doc(inventoryCol, item.id);
+    batch.set(docRef, item);
+  });
+  console.log('Inventory items prepared for batch.');
 
 
   try {
