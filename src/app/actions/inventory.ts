@@ -56,3 +56,45 @@ export async function getBomForItem(itemId: string): Promise<BomItem | null> {
     throw new Error('Could not fetch Bill of Materials.');
   }
 }
+
+export async function saveBom(itemId: string, bomData: BomItem): Promise<void> {
+    try {
+        const bomDocRef = doc(firestore, 'boms', itemId);
+        await setDoc(bomDocRef, bomData, { merge: true });
+        revalidatePath(`/inventory/bill-of-materials`);
+    } catch (error) {
+        console.error('Error saving BOM:', error);
+        throw new Error('Could not save Bill of Materials.');
+    }
+}
+
+export async function deleteBomComponent(itemId: string, componentId: string): Promise<void> {
+    try {
+        const bomDocRef = doc(firestore, 'boms', itemId);
+        const bomDoc = await getDoc(bomDocRef);
+        if (!bomDoc.exists()) {
+            throw new Error('BOM not found.');
+        }
+
+        const bomData = bomDoc.data() as BomItem;
+
+        const removeComponent = (components: BomItem[]): BomItem[] => {
+            return components.filter(c => c.id !== componentId).map(c => {
+                if (c.children) {
+                    c.children = removeComponent(c.children);
+                }
+                return c;
+            });
+        };
+
+        if (bomData.children) {
+            bomData.children = removeComponent(bomData.children);
+        }
+
+        await setDoc(bomDocRef, bomData);
+        revalidatePath(`/inventory/bill-of-materials`);
+    } catch (error) {
+        console.error('Error deleting BOM component:', error);
+        throw new Error('Could not delete BOM component.');
+    }
+}

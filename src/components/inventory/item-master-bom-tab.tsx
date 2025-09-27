@@ -14,7 +14,7 @@ const BomRow = ({ item, level = 0, onToggle, isExpanded }: { item: BomItem, leve
 
   return (
     <div>
-      <div className={`flex items-center hover:bg-muted/50 ${item.id === 'ele-con-122' ? 'bg-blue-100' : ''}`}>
+      <div className={`flex items-center hover:bg-muted/50`}>
         <div style={{ paddingLeft: `${level * 20}px` }} className="flex items-center flex-1">
           {hasChildren ? (
             <Button variant="ghost" size="icon" className="h-6 w-6 mr-1" onClick={() => onToggle(item.id)}>

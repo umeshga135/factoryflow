@@ -1,42 +1,89 @@
 
-import { getBomForItem } from '@/app/actions/inventory';
-import { ItemMasterBomTab } from '@/components/inventory/item-master-bom-tab';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
+'use client';
 
-export default async function BillOfMaterialsPage() {
-    const bomData = await getBomForItem('ele-act-01');
+import { useState, useEffect } from 'react';
+import { getBomForItem, saveBom, deleteBomComponent } from '@/app/actions/inventory';
+import { InteractiveBomTable } from '@/components/inventory/interactive-bom-table';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import Link from 'next/link';
+import type { BomItem } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
+
+export default function BillOfMaterialsPage() {
+    const [bomData, setBomData] = useState<BomItem | null>(null);
+    const [loading, setLoading] = useState(true);
+    const { toast } = useToast();
+
+    const itemId = 'ele-act-01'; // Default item for now
+
+    const fetchBom = async () => {
+        setLoading(true);
+        const data = await getBomForItem(itemId);
+        setBomData(data);
+        setLoading(false);
+    };
+
+    useEffect(() => {
+        fetchBom();
+    }, []);
+
+    const handleSave = async (updatedBom: BomItem) => {
+        try {
+            await saveBom(itemId, updatedBom);
+            toast({ title: 'BOM Saved', description: 'The Bill of Materials has been updated.' });
+            fetchBom(); // Re-fetch to show updated data
+        } catch (error) {
+            toast({ variant: 'destructive', title: 'Error', description: 'Failed to save BOM.' });
+        }
+    };
+    
+    const handleDelete = async (componentId: string, parentId: string | null) => {
+        if (!bomData) return;
+        try {
+            await deleteBomComponent(itemId, componentId);
+            toast({ title: 'Component Deleted', description: 'The BOM component has been removed.' });
+            fetchBom(); // Re-fetch to show updated data
+        } catch (error) {
+            toast({ variant: 'destructive', title: 'Error', description: 'Failed to delete component.' });
+        }
+    };
+
 
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-4">
                 <Button asChild variant="outline" size="icon">
-                <Link href="/inventory">
-                    <ArrowLeft className="h-4 w-4" />
-                </Link>
+                    <Link href="/inventory">
+                        <ArrowLeft className="h-4 w-4" />
+                    </Link>
                 </Button>
                 <div>
-                <h1 className="text-2xl font-bold">Bill of Materials</h1>
-                <p className="text-muted-foreground">
-                    Hierarchical view of components for item ELE-ACT-01.
-                </p>
+                    <h1 className="text-2xl font-bold">Bill of Materials</h1>
+                    <p className="text-muted-foreground">
+                        Manage the hierarchical bill of materials for an item.
+                    </p>
                 </div>
             </div>
             
-            {bomData ? (
-                <ItemMasterBomTab bom={bomData} />
-            ) : (
-                <Card>
-                    <CardHeader>
-                        <CardTitle>No Data</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p>Could not find the Bill of Materials for item "ele-act-01".</p>
-                    </CardContent>
-                </Card>
-            )}
+            <Card>
+                <CardHeader>
+                    <CardTitle>Item: {itemId.toUpperCase()}</CardTitle>
+                    <CardDescription>VERTICAL ACTUATOR, EA</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    {loading ? (
+                        <div className="flex justify-center items-center h-64">
+                            <Loader2 className="h-8 w-8 animate-spin" />
+                        </div>
+                    ) : bomData ? (
+                        <InteractiveBomTable bom={bomData} onSave={handleSave} onDelete={handleDelete} />
+                    ) : (
+                        <p>Could not find the Bill of Materials for item "{itemId}".</p>
+                    )}
+                </CardContent>
+            </Card>
         </div>
     );
 }
