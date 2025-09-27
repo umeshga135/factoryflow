@@ -4,6 +4,7 @@
 
 
 
+
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -420,6 +421,7 @@ export interface ControlPlanCharacteristic {
 export interface ControlPlanLine {
     partProcessNumber: string;
     operation: string;
+
     machineDevice: string;
     characteristics: ControlPlanCharacteristic[];
 }
@@ -587,5 +589,3 @@ export interface Process {
   description: string;
   lastUpdated: Date;
 }
-
-    
