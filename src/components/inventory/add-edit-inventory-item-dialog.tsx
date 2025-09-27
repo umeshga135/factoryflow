@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 import type { InventoryItem } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
@@ -35,12 +36,13 @@ const formSchema = z.object({
   location: z.string().min(2, 'Location is required.'),
   unitCost: z.coerce.number().min(0, 'Unit cost must be a positive number.'),
   supplier: z.string().optional(),
+  description: z.string().optional(),
 });
 
 interface AddEditInventoryItemDialogProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
-  onSave: (item: Omit<InventoryItem, 'id' | 'lastUpdated' | 'imageUrl' | 'description'>) => void;
+  onSave: (item: Omit<InventoryItem, 'id' | 'lastUpdated' | 'imageUrl'>) => void;
   inventoryItem: InventoryItem | null;
 }
 
@@ -63,16 +65,13 @@ export function AddEditInventoryItemDialog({ isOpen, setIsOpen, onSave, inventor
         location: '',
         unitCost: 0,
         supplier: '',
+        description: '',
       });
     }
   }, [inventoryItem, form, isOpen]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     onSave(values);
-    toast({
-      title: inventoryItem ? 'Item Updated' : 'Item Added',
-      description: `The inventory item "${values.name}" has been saved.`,
-    });
     setIsOpen(false);
   }
 
@@ -185,6 +184,19 @@ export function AddEditInventoryItemDialog({ isOpen, setIsOpen, onSave, inventor
                   <FormLabel>Supplier (optional)</FormLabel>
                   <FormControl>
                     <Input placeholder="e.g., Metal Inc." {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Description (optional)</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="A brief description of the item..." {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
