@@ -25,11 +25,12 @@ export default function DashboardLayout({
         toast({
           variant: 'destructive',
           title: 'Authentication Error',
-          description: 'Could not sign in anonymously. Some features may not work.',
+          description: 'Could not sign in anonymously. Please enable it in your Firebase console.',
         });
       }
     };
-    if (!auth.currentUser) {
+
+    if (typeof window !== 'undefined' && !auth.currentUser) {
         anonyomousAuth();
     }
   }, [toast]);
