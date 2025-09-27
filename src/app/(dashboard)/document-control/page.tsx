@@ -45,6 +45,7 @@ import {
 import { documents as initialDocuments, type Document } from '@/lib/document-data';
 import { AddDocumentDialog } from '@/components/document-control/add-document-dialog';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 export default function DocumentControlPage() {
   const [documents, setDocuments] = useState<Document[]>(initialDocuments);
@@ -65,6 +66,7 @@ export default function DocumentControlPage() {
       size: Math.round(newDocument.file.size / 1024),
       isFolder: false,
       parentId: newDocument.folderId,
+      url: URL.createObjectURL(newDocument.file),
     }
     setDocuments(prev => [...prev, docToAdd]);
     toast({
@@ -112,7 +114,13 @@ export default function DocumentControlPage() {
                   <>
                     <div className="w-4"></div>
                     <FileIcon className="h-5 w-5 text-muted-foreground"/>
-                    <span>{doc.name}</span>
+                    {doc.url ? (
+                      <Link href={doc.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                        {doc.name}
+                      </Link>
+                    ) : (
+                      <span>{doc.name}</span>
+                    )}
                   </>
                 )}
               </div>

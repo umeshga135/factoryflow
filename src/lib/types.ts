@@ -355,6 +355,7 @@ export interface Document {
     size: number | null;
     isFolder: boolean;
     parentId: string | null;
+    url?: string;
 }
 
 export type ComplianceStatus = 'Complete, in compliance' | 'Review In-Process' | 'Not Started';
