@@ -52,6 +52,7 @@ const BomRow: React.FC<BomRowProps> = ({ item, level, onUpdate, onDelete, onEdit
 
   return (
     <TableRow>
+      <TableCell className="text-center">{level + 1}</TableCell>
       <TableCell style={{ paddingLeft: `${level * 24 + 16}px` }}>
         {item.id}
       </TableCell>
@@ -209,6 +210,7 @@ export function InteractiveBomTable({ bom, onSave, onDelete: performDelete }: { 
         <Table>
             <TableHeader>
             <TableRow>
+                <TableHead className="w-[50px] text-center">Level</TableHead>
                 <TableHead>ID</TableHead>
                 <TableHead>Description</TableHead>
                 <TableHead>Quantity</TableHead>
