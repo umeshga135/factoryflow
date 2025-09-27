@@ -16,7 +16,7 @@ import { app } from '@/lib/firebase';
 
 const dataConnect = getDataConnect(connectorConfig, { app });
 if (process.env.NODE_ENV === 'development') {
-    connectDataConnectEmulator(dataConnect, 'localhost', 9399);
+    connectDataConnectEmulator(dataConnect, 'localhost', 9399, { service: 'fbdataconnect' });
 }
 
 export function ChartOfAccountsClient() {
