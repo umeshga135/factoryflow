@@ -158,6 +158,167 @@ export interface InventoryItem {
   description: string;
 }
 
+export interface ItemMaster extends InventoryItem {
+    itemMaster: {
+        uom: string;
+        type: string;
+        source: string;
+        productCode: string;
+        abcCode: string;
+        costType: string;
+        costMethod: string;
+        revision: string;
+        revisionTrack: boolean;
+        ecn: boolean;
+        drawingNumber: string;
+        alternateItem: string;
+        buyer: string;
+        lotSize: number;
+        unitWeight: number;
+        unitWeightUom: string;
+        stocked: boolean;
+        showInDropDown: boolean;
+        allowOnPickWorkbench: boolean;
+        lowLevel: number;
+        activeForDataIntegration: boolean;
+        itemTaxCategory: string;
+        quantities: {
+            onHand: number;
+            nonNettable: number;
+            safetyStock: number;
+            ordered: number;
+            wip: number;
+            allocatedToProd: number;
+            allocatedToCust: number;
+            reservedForCust: number;
+        };
+    };
+    sales: {
+        stdDuePeriod: number;
+        commodityCode: string;
+        commodityDescription: string;
+        taxableCode: string;
+        taxableDescription: string;
+        origin: string;
+        originCriteria: string;
+        usmcaCountry: string;
+        tradeCompliance: {
+            jurisdiction: string;
+            eccn: string;
+            program: string;
+            scheduleB: string;
+            htsCode: string;
+            countryOfOrigin: string;
+        };
+        totals: {
+            purchasedYtd: number;
+            manufacturedYtd: number;
+            usedYtd: number;
+            soldYtd: number;
+        };
+        lastYearTotals: {
+            purchased: number;
+            manufactured: number;
+            used: number;
+            sold: number;
+        };
+        exciseTax: {
+            subject: boolean;
+            percent: number;
+        };
+        misc: {
+            wholesalePrice: number;
+            includesContent: boolean;
+            producer: boolean;
+            rvcRequirements: boolean;
+        };
+    };
+    itemWarehouse: {
+        id: string;
+        warehouse: string;
+        warehouseName: string;
+        safetyStock: number;
+        quantities: {
+            onHand: number;
+            onOrder: number;
+            allocOrder: number;
+            reserved: number;
+            onTransfer: number;
+            allocTransfers: number;
+            qtyWip: number;
+            nonNettable: number;
+        };
+        costs: {
+            unitCost: number;
+            currentUnitCost: number;
+        };
+        stats: {
+            purchasedYtd: number;
+            soldYtd: number;
+            transferredInYtd: number;
+            transferredOutYtd: number;
+            salesPtd: number;
+            salesYtd: number;
+        };
+        cycle: {
+            types: string[];
+            lastCount: Date;
+            frequency: number;
+            isTriggered: boolean;
+            inProcess: boolean;
+        };
+    };
+    itemCosts: {
+        labor: {
+            setup: { assembly: number; accumulated: number };
+            run: { assembly: number; accumulated: number };
+        };
+        type: {
+            material: { assembly: number; accumulated: number };
+            tool: { assembly: number; accumulated: number };
+            fixture: { assembly: number; accumulated: number };
+            other: { assembly: number; accumulated: number };
+        };
+        overhead: {
+            fixed: { assembly: number; accumulated: number };
+            variable: { assembly: number; accumulated: number };
+            outside: { assembly: number; accumulated: number };
+        };
+        unitCosts: {
+            current: number;
+            standard: number;
+        };
+        totals: {
+            assemblySubtotal: number;
+            assyMatlSubtotal: number;
+            assemblyTotal: number;
+            accumulatedTotal: number;
+        };
+    };
+    pricing: {
+        effectiveDate: Date;
+        currency: string;
+        uom: string;
+        unitPrices: { price: number; calculated: number }[];
+        costBasis: number;
+        margin: number;
+        qtyOnHand: number;
+        unitCost: number;
+        currentUnitCost: number;
+        priceCode: { code: string; description: string };
+        priceBreaks: { qty: number; baseCode: string; type: string; value: number; unitPrice: number }[];
+        vendorContract: { date?: Date; cost: number };
+        lastCost: {
+            mfgDate?: Date;
+            mfgCost: number;
+            rcvdDate?: Date;
+            rcvdCost: number;
+            reservedForObs: number;
+        };
+    };
+}
+
+
 export type JobStatus = 'Planned' | 'Released' | 'In Progress' | 'On Hold' | 'Completed' | 'Cancelled';
 export type JobType = 'Standard' | 'Rework' | 'Prototype';
 export type JobPriority = 'Low' | 'Medium' | 'High' | 'Urgent';

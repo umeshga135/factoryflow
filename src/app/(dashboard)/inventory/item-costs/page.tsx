@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Input } from '@/components/ui/input';
@@ -7,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { itemMasterData } from '@/lib/inventory-item-master-data';
 
 const HeaderField = ({ label, children, className = '' }: { label: string, children: React.ReactNode, className?: string }) => (
     <div className={`flex items-center gap-2 ${className}`}>
@@ -28,6 +30,8 @@ const CostRow = ({ label, group, assemblyValue, accumulatedValue }: { label: str
 );
 
 export default function ItemCostsPage() {
+    const item = itemMasterData;
+    const costs = item.itemCosts;
     return (
         <div className="space-y-4">
             {/* Header */}
@@ -39,19 +43,19 @@ export default function ItemCostsPage() {
                         </Button>
                     </Link>
                     <div className="space-y-2">
-                        <HeaderField label="Item"><Input readOnly value="ELE-ACT-01" className="h-8 bg-muted"/></HeaderField>
-                        <HeaderField label="Description"><Input readOnly value="VERTICAL ACTUATOR" className="h-8 bg-muted"/></HeaderField>
+                        <HeaderField label="Item"><Input readOnly value={item.sku} className="h-8 bg-muted"/></HeaderField>
+                        <HeaderField label="Description"><Input readOnly value={item.name} className="h-8 bg-muted"/></HeaderField>
                     </div>
                 </div>
                 <div className="space-y-2">
-                    <HeaderField label="Quantity On Hand"><Input readOnly value="0.000" className="h-8 bg-muted text-right"/></HeaderField>
+                    <HeaderField label="Quantity On Hand"><Input readOnly value={item.itemMaster.quantities.onHand.toFixed(3)} className="h-8 bg-muted text-right"/></HeaderField>
                     <div className="flex items-center gap-2">
                         <Label className="text-sm font-medium w-28 text-right">Revision:</Label>
-                        <Input readOnly value="B" className="h-8 bg-muted w-24"/>
+                        <Input readOnly value={item.itemMaster.revision} className="h-8 bg-muted w-24"/>
                         <Label className="text-sm font-medium ml-2">U/M:</Label>
-                        <Select defaultValue="ea">
+                        <Select value={item.itemMaster.uom}>
                             <SelectTrigger className="w-24 h-8"><SelectValue /></SelectTrigger>
-                            <SelectContent><SelectItem value="ea">EA</SelectItem></SelectContent>
+                            <SelectContent><SelectItem value="EA">EA</SelectItem></SelectContent>
                         </Select>
                     </div>
                 </div>
@@ -84,8 +88,8 @@ export default function ItemCostsPage() {
                     <div className="grid grid-cols-[80px_1fr] gap-x-4">
                          <Label className="text-right font-semibold pt-1">Labor</Label>
                          <div className="space-y-2">
-                            <CostRow label="Setup" group="Labor" assemblyValue="0.00000" accumulatedValue="0.00000" />
-                            <CostRow label="Run" group="Labor" assemblyValue="10.37000" accumulatedValue="25.62000" />
+                            <CostRow label="Setup" group="Labor" assemblyValue={costs.labor.setup.assembly.toFixed(5)} accumulatedValue={costs.labor.setup.accumulated.toFixed(5)} />
+                            <CostRow label="Run" group="Labor" assemblyValue={costs.labor.run.assembly.toFixed(5)} accumulatedValue={costs.labor.run.accumulated.toFixed(5)} />
                         </div>
                     </div>
 
@@ -93,10 +97,10 @@ export default function ItemCostsPage() {
                      <div className="grid grid-cols-[80px_1fr] gap-x-4">
                          <Label className="text-right font-semibold pt-1">Type</Label>
                          <div className="space-y-2">
-                            <CostRow label="Material" group="Type" assemblyValue="3.80893" accumulatedValue="530.40808" />
-                            <CostRow label="Tool" group="Type" assemblyValue="0.00000" accumulatedValue="0.00000" />
-                            <CostRow label="Fixture" group="Type" assemblyValue="0.00000" accumulatedValue="0.00000" />
-                            <CostRow label="Other" group="Type" assemblyValue="0.00000" accumulatedValue="0.00000" />
+                            <CostRow label="Material" group="Type" assemblyValue={costs.type.material.assembly.toFixed(5)} accumulatedValue={costs.type.material.accumulated.toFixed(5)} />
+                            <CostRow label="Tool" group="Type" assemblyValue={costs.type.tool.assembly.toFixed(5)} accumulatedValue={costs.type.tool.accumulated.toFixed(5)} />
+                            <CostRow label="Fixture" group="Type" assemblyValue={costs.type.fixture.assembly.toFixed(5)} accumulatedValue={costs.type.fixture.accumulated.toFixed(5)} />
+                            <CostRow label="Other" group="Type" assemblyValue={costs.type.other.assembly.toFixed(5)} accumulatedValue={costs.type.other.accumulated.toFixed(5)} />
                         </div>
                     </div>
 
@@ -104,9 +108,9 @@ export default function ItemCostsPage() {
                     <div className="grid grid-cols-[80px_1fr] gap-x-4">
                          <Label className="text-right font-semibold pt-1">Overhead</Label>
                          <div className="space-y-2">
-                            <CostRow label="Fixed" group="Overhead" assemblyValue="10.37000" accumulatedValue="25.62000" />
-                            <CostRow label="Variable" group="Overhead" assemblyValue="0.00000" accumulatedValue="0.00000" />
-                            <CostRow label="Outside" group="Overhead" assemblyValue="0.00000" accumulatedValue="0.00000" />
+                            <CostRow label="Fixed" group="Overhead" assemblyValue={costs.overhead.fixed.assembly.toFixed(5)} accumulatedValue={costs.overhead.fixed.accumulated.toFixed(5)} />
+                            <CostRow label="Variable" group="Overhead" assemblyValue={costs.overhead.variable.assembly.toFixed(5)} accumulatedValue={costs.overhead.variable.accumulated.toFixed(5)} />
+                            <CostRow label="Outside" group="Overhead" assemblyValue={costs.overhead.outside.assembly.toFixed(5)} accumulatedValue={costs.overhead.outside.accumulated.toFixed(5)} />
                         </div>
                     </div>
                 </div>
@@ -118,11 +122,11 @@ export default function ItemCostsPage() {
                         <h3 className="text-primary font-semibold border-b">Unit Costs</h3>
                         <div className="grid grid-cols-2 items-center">
                             <Label>Current Unit Cost:</Label>
-                            <CostInput value="581.64808" />
+                            <CostInput value={costs.unitCosts.current.toFixed(5)} />
                         </div>
                         <div className="grid grid-cols-2 items-center">
                             <Label>Unit Cost:</Label>
-                            <CostInput value="583.47000" />
+                            <CostInput value={costs.unitCosts.standard.toFixed(5)} />
                         </div>
                     </div>
                     {/* Cost Totals */}
@@ -130,19 +134,19 @@ export default function ItemCostsPage() {
                         <h3 className="text-primary font-semibold border-b">Cost Totals</h3>
                          <div className="grid grid-cols-2 items-center">
                             <Label>Assembly Subtotal:</Label>
-                            <CostInput value="24.54893" />
+                            <CostInput value={costs.totals.assemblySubtotal.toFixed(5)} />
                         </div>
                          <div className="grid grid-cols-2 items-center">
                             <Label>Assy Matl Subtotal:</Label>
-                            <CostInput value="557.09915" />
+                            <CostInput value={costs.totals.assyMatlSubtotal.toFixed(5)} />
                         </div>
                          <div className="grid grid-cols-2 items-center">
                             <Label>Assembly Total:</Label>
-                            <CostInput value="581.64808" />
+                            <CostInput value={costs.totals.assemblyTotal.toFixed(5)} />
                         </div>
                          <div className="grid grid-cols-2 items-center">
                             <Label>Accumulated Total:</Label>
-                            <CostInput value="581.64808" />
+                            <CostInput value={costs.totals.accumulatedTotal.toFixed(5)} />
                         </div>
                     </div>
                 </div>

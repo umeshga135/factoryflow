@@ -1,11 +1,11 @@
 
+
 'use client';
 
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlusSquare, MinusSquare } from 'lucide-react';
-import { bomData } from '@/lib/bom-data';
 import type { BomItem } from '@/lib/types';
 
 const BomRow = ({ item, level = 0, onToggle, isExpanded }: { item: BomItem, level: number, onToggle: (id: string) => void, isExpanded: (id: string) => boolean }) => {
@@ -39,7 +39,7 @@ const BomRow = ({ item, level = 0, onToggle, isExpanded }: { item: BomItem, leve
   );
 };
 
-export function ItemMasterBomTab() {
+export function ItemMasterBomTab({ bom }: { bom: BomItem}) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set(['root', 'ele-act-01', 'ele-act-01a', 'ele-act-01-blank']));
 
   const handleToggle = (id: string) => {
@@ -63,7 +63,7 @@ export function ItemMasterBomTab() {
       </CardHeader>
       <CardContent>
         <div className="border rounded-md p-2">
-           <BomRow item={bomData} level={0} onToggle={handleToggle} isExpanded={isExpanded} />
+           <BomRow item={bom} level={0} onToggle={handleToggle} isExpanded={isExpanded} />
         </div>
       </CardContent>
     </Card>

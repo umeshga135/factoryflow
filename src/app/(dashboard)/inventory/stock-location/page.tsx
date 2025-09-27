@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Input } from '@/components/ui/input';
@@ -10,6 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Separator } from '@/components/ui/separator';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { itemMasterData } from '@/lib/inventory-item-master-data';
+
 
 const FormField = ({ label, children, className = '' }: { label: string, children: React.ReactNode, className?: string }) => (
     <div className={`flex items-center gap-2 ${className}`}>
@@ -26,6 +29,7 @@ const LabeledInput = ({ label, value, readOnly = true, className = '' }: { label
 )
 
 export default function StockLocationPage() {
+    const item = itemMasterData;
     return (
         <div className="space-y-4">
              <div className="flex items-center justify-between">
@@ -51,11 +55,11 @@ export default function StockLocationPage() {
                         </div>
                          <div className="flex items-center gap-2">
                             <Label className="w-24">Item:</Label>
-                            <Input readOnly value="ELE-ACT-01" className="bg-muted"/>
+                            <Input readOnly value={item.sku} className="bg-muted"/>
                         </div>
                         <div className="flex items-center gap-2">
                             <Label className="w-24">Description:</Label>
-                            <Input readOnly value="VERTICAL ACTUATOR" className="bg-muted"/>
+                            <Input readOnly value={item.name} className="bg-muted"/>
                         </div>
                     </div>
                     <div className="space-y-2">
@@ -64,7 +68,7 @@ export default function StockLocationPage() {
                             <Label className="text-sm text-muted-foreground">Item On Hand:</Label>
                             <Input readOnly value="0.000" className="h-8 bg-muted"/>
                              <Label className="text-sm text-muted-foreground">U/M:</Label>
-                            <Input readOnly value="EA" className="h-8 bg-muted w-20"/>
+                            <Input readOnly value={item.itemMaster.uom} className="h-8 bg-muted w-20"/>
                         </div>
                     </div>
                 </div>
@@ -139,18 +143,18 @@ export default function StockLocationPage() {
                 <div className="grid grid-cols-2 gap-8 pt-4">
                      <div className="space-y-3">
                         <FormField label="Cost Type:">
-                            <RadioGroup defaultValue="actual" className="flex items-center gap-4">
+                            <RadioGroup defaultValue={item.itemMaster.costType.toLowerCase()} className="flex items-center gap-4">
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="actual" id="actual" /><Label htmlFor="actual" className="font-normal">Actual</Label></div>
                                 <div className="flex items-center space-x-2"><RadioGroupItem value="standard" id="standard" /><Label htmlFor="standard" className="font-normal">Standard</Label></div>
                             </RadioGroup>
                         </FormField>
                         <FormField label="Cost Method:">
-                             <Select defaultValue="average">
+                             <Select defaultValue={item.itemMaster.costMethod.toLowerCase()}>
                                 <SelectTrigger className="w-[180px] bg-muted"><SelectValue/></SelectTrigger>
                                 <SelectContent><SelectItem value="average">Average</SelectItem></SelectContent>
                             </Select>
                         </FormField>
-                        <FormField label="Unit Cost:"><Input readOnly value="0.00000" className="bg-muted" /></FormField>
+                        <FormField label="Unit Cost:"><Input readOnly value={item.unitCost.toFixed(5)} className="bg-muted" /></FormField>
                         <FormField label="Total Cost:"><Input readOnly value="0.000" className="bg-muted" /></FormField>
                     </div>
                      <div className="space-y-2">

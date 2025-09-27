@@ -7,12 +7,60 @@ import { ItemMasterBomTab } from '@/components/inventory/item-master-bom-tab';
 import { ItemMasterSalesTab } from '@/components/inventory/item-master-sales-tab';
 import { ItemMasterActions } from '@/components/inventory/item-master-actions';
 import { Card, CardContent } from '@/components/ui/card';
+import { firestore } from '@/lib/firebase';
+import { doc, getDoc } from 'firebase/firestore';
+import type { ItemMaster, BomItem } from '@/lib/types';
 
-export default function ItemMasterPage() {
+
+async function getItemMasterData(id: string): Promise<{item: ItemMaster, bom: BomItem} | null> {
+    try {
+        const itemDoc = await getDoc(doc(firestore, 'inventory', id));
+        if (!itemDoc.exists()) {
+            return null;
+        }
+        const bomDoc = await getDoc(doc(firestore, 'boms', id));
+        if (!bomDoc.exists()) {
+            return null;
+        }
+
+        const itemData = itemDoc.data() as ItemMaster;
+        
+        // Firestore timestamps need to be converted to Date objects
+        if (itemData.pricing?.effectiveDate) {
+            itemData.pricing.effectiveDate = (itemData.pricing.effectiveDate as any).toDate();
+        }
+         if (itemData.pricing?.lastCost.mfgDate) {
+            itemData.pricing.lastCost.mfgDate = (itemData.pricing.lastCost.mfgDate as any).toDate();
+        }
+        if (itemData.itemWarehouse?.cycle.lastCount) {
+             itemData.itemWarehouse.cycle.lastCount = (itemData.itemWarehouse.cycle.lastCount as any).toDate();
+        }
+
+
+        return {
+            item: itemData,
+            bom: bomDoc.data() as BomItem
+        };
+    } catch (e) {
+        console.error("Error fetching item master data:", e);
+        return null;
+    }
+}
+
+
+export default async function ItemMasterPage() {
+    const data = await getItemMasterData('ele-act-01');
+
+    if (!data) {
+        return <Card><CardContent>Item data not found.</CardContent></Card>
+    }
+
+    const { item, bom } = data;
+
   return (
     <div className="flex gap-4">
       <div className="flex-1 space-y-4">
-        <ItemMasterHeader />
+        <ItemMasterHeader item={item}/>
         <Tabs defaultValue="main">
           <TabsList className="bg-transparent border-b rounded-none p-0 h-auto">
             <TabsTrigger value="main" className="data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none data-[state=active]:shadow-none">Main</TabsTrigger>
@@ -25,7 +73,7 @@ export default function ItemMasterPage() {
             <TabsTrigger value="overview" className="data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none data-[state=active]:shadow-none">Overview</TabsTrigger>
           </TabsList>
           <TabsContent value="main">
-            <ItemMasterMainTab />
+            <ItemMasterMainTab item={item} />
           </TabsContent>
           <TabsContent value="general">
             <Card><CardContent className="p-6">General Information coming soon.</CardContent></Card>
@@ -34,10 +82,10 @@ export default function ItemMasterPage() {
             <Card><CardContent className="p-6">Planning Information coming soon.</CardContent></Card>
           </TabsContent>
           <TabsContent value="sales">
-            <ItemMasterSalesTab />
+            <ItemMasterSalesTab item={item} />
           </TabsContent>
           <TabsContent value="bom">
-            <ItemMasterBomTab />
+            <ItemMasterBomTab bom={bom} />
           </TabsContent>
         </Tabs>
       </div>

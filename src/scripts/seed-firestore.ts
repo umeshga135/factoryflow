@@ -1,10 +1,14 @@
 
+
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import { machines, regions, plants, alerts } from '../lib/data';
 import { areaWorkcenters as mockWorkcenters } from '../lib/areas-data';
 import { allWorkcenterData, mixerWorkcenterData } from '../lib/workcenter-data';
 import { inventoryItems } from '../lib/inventory-data';
+import { itemMasterData } from '../lib/inventory-item-master-data';
+import { materialTransactions } from '../lib/material-transactions-data';
+import { bomData } from '../lib/bom-data';
 import { accountsPayable, accountsReceivable } from '../lib/accounting-data';
 import { employees } from '../lib/hr-data';
 import { salesOrders } from '../lib/sales-data';
@@ -110,13 +114,32 @@ async function seedDatabase() {
   });
   console.log('Workcenter operations data prepared for batch.');
 
-  // Seed Inventory Items
+  // Seed Inventory Items and Item Master
   const inventoryCol = collection(db, 'inventory');
+  // Add base inventory items
   inventoryItems.forEach(item => {
-    const docRef = doc(inventoryCol, item.id);
+    const docRef = doc(inventoryCol, item.sku.toLowerCase());
     batch.set(docRef, item);
   });
-  console.log('Inventory items prepared for batch.');
+  // Add the detailed item master record
+  const itemMasterDocRef = doc(inventoryCol, itemMasterData.sku.toLowerCase());
+  batch.set(itemMasterDocRef, itemMasterData);
+
+  console.log('Inventory items and Item Master prepared for batch.');
+  
+  // Seed BOM
+  const bomCol = collection(db, 'boms');
+  const bomDocRef = doc(bomCol, itemMasterData.sku.toLowerCase());
+  batch.set(bomDocRef, bomData);
+  console.log('BOM prepared for batch.');
+
+  // Seed Material Transactions
+  const transactionsCol = collection(db, 'material_transactions');
+  materialTransactions.forEach(transaction => {
+      const docRef = doc(transactionsCol, transaction.id);
+      batch.set(docRef, transaction);
+  })
+  console.log('Material Transactions prepared for batch.');
 
   // Seed Invoices (Payable and Receivable)
   const invoicesCol = collection(db, 'invoices');

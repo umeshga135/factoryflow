@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Input } from '@/components/ui/input';
@@ -8,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ArrowLeft, CalendarIcon } from 'lucide-react';
 import Link from 'next/link';
+import { itemMasterData } from '@/lib/inventory-item-master-data';
+import { format } from 'date-fns';
 
 const FormRow = ({ label, children, className = '' }: { label: string, children: React.ReactNode, className?: string }) => (
     <div className={`grid grid-cols-[100px_1fr] items-center gap-2 ${className}`}>
@@ -16,32 +19,34 @@ const FormRow = ({ label, children, className = '' }: { label: string, children:
     </div>
 );
 
-const PriceBreakRow = () => (
+const PriceBreakRow = ({ item }: { item: any }) => (
     <TableRow>
-        <TableCell><Input value="0.000" className="h-8 bg-muted text-right tabular-nums" /></TableCell>
+        <TableCell><Input value={item.qty.toFixed(3)} className="h-8 bg-muted text-right tabular-nums" /></TableCell>
         <TableCell>
-             <Select defaultValue="unit-price-1">
+             <Select value={item.baseCode}>
                 <SelectTrigger className="h-8 w-[150px]"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="unit-price-1">Unit Price 1</SelectItem>
+                    <SelectItem value="Unit Price 1">Unit Price 1</SelectItem>
                 </SelectContent>
             </Select>
         </TableCell>
         <TableCell>
-            <Select defaultValue="percent">
+            <Select value={item.type}>
                 <SelectTrigger className="h-8 w-[120px]"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="percent">Percent</SelectItem>
+                    <SelectItem value="Percent">Percent</SelectItem>
                 </SelectContent>
             </Select>
         </TableCell>
-        <TableCell><Input value="0.00000" readOnly className="h-8 bg-muted text-right tabular-nums"/></TableCell>
-        <TableCell><Input value="0.00000" readOnly className="h-8 bg-muted text-right tabular-nums"/></TableCell>
+        <TableCell><Input value={item.value.toFixed(5)} readOnly className="h-8 bg-muted text-right tabular-nums"/></TableCell>
+        <TableCell><Input value={item.unitPrice.toFixed(5)} readOnly className="h-8 bg-muted text-right tabular-nums"/></TableCell>
     </TableRow>
 );
 
 
 export default function PricingPage() {
+    const item = itemMasterData;
+    const pricing = item.pricing;
     return (
         <div className="space-y-6">
             {/* Header */}
@@ -55,11 +60,11 @@ export default function PricingPage() {
                     <div className="space-y-2">
                         <div className="flex items-center gap-2">
                             <Label className="text-sm w-12">Item:</Label>
-                            <Input readOnly value="ELE-ACT-01" className="h-8 bg-muted w-48"/>
+                            <Input readOnly value={item.sku} className="h-8 bg-muted w-48"/>
                         </div>
                         <div className="flex items-center gap-2">
                             <Label className="text-sm w-12"></Label>
-                            <Input readOnly value="VERTICAL ACTUATOR" className="h-8 bg-muted w-48"/>
+                            <Input readOnly value={item.name} className="h-8 bg-muted w-48"/>
                         </div>
                     </div>
                 </div>
@@ -67,15 +72,15 @@ export default function PricingPage() {
                     <div className="flex items-center gap-2">
                         <Label className="text-sm">Effective Date:</Label>
                         <div className="relative">
-                            <Input value="4/11/2024" className="h-8 w-32"/>
+                            <Input value={format(pricing.effectiveDate, 'P')} className="h-8 w-32"/>
                              <CalendarIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
                         </div>
                     </div>
                     <div className="flex items-center gap-2 justify-end">
                         <Label className="text-sm">Currency:</Label>
-                        <Input readOnly value="USD" className="h-8 bg-muted w-20 text-center"/>
+                        <Input readOnly value={pricing.currency} className="h-8 bg-muted w-20 text-center"/>
                          <Label className="text-sm">U/M:</Label>
-                        <Input readOnly value="EA" className="h-8 bg-muted w-20 text-center"/>
+                        <Input readOnly value={pricing.uom} className="h-8 bg-muted w-20 text-center"/>
                     </div>
                 </div>
             </div>
@@ -84,11 +89,11 @@ export default function PricingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Unit Prices */}
                 <div className="space-y-3">
-                   {Array.from({length: 6}).map((_, i) => (
+                   {pricing.unitPrices.map((price, i) => (
                         <FormRow key={i} label={`Unit Price ${i+1}:`}>
                             <div className="grid grid-cols-2 gap-2">
-                                <Input readOnly value="0.00000" className="h-8 bg-muted text-right tabular-nums"/>
-                                <Input readOnly value="0.00000" className="h-8 bg-muted text-right tabular-nums"/>
+                                <Input readOnly value={price.price.toFixed(5)} className="h-8 bg-muted text-right tabular-nums"/>
+                                <Input readOnly value={price.calculated.toFixed(5)} className="h-8 bg-muted text-right tabular-nums"/>
                             </div>
                         </FormRow>
                    ))}
@@ -98,18 +103,18 @@ export default function PricingPage() {
                 <div className="space-y-3">
                     <FormRow label="Cost Basis:">
                         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-                            <Input readOnly value="0.00000" className="h-8 bg-muted text-right tabular-nums"/>
+                            <Input readOnly value={pricing.costBasis.toFixed(5)} className="h-8 bg-muted text-right tabular-nums"/>
                             <Label className="text-sm">Margin:</Label>
-                            <Input readOnly value="0.0000" className="h-8 bg-muted text-right tabular-nums"/>
+                            <Input readOnly value={pricing.margin.toFixed(4)} className="h-8 bg-muted text-right tabular-nums"/>
                         </div>
                     </FormRow>
-                     <FormRow label="Qty On Hand:"><Input readOnly value="0.000" className="h-8 bg-muted text-right tabular-nums"/></FormRow>
-                     <FormRow label="Unit Cost:"><Input readOnly value="583.47000" className="h-8 bg-muted text-right tabular-nums"/></FormRow>
-                     <FormRow label="Current Unit Cost:"><Input readOnly value="581.64808" className="h-8 bg-muted text-right tabular-nums"/></FormRow>
+                     <FormRow label="Qty On Hand:"><Input readOnly value={pricing.qtyOnHand.toFixed(3)} className="h-8 bg-muted text-right tabular-nums"/></FormRow>
+                     <FormRow label="Unit Cost:"><Input readOnly value={pricing.unitCost.toFixed(5)} className="h-8 bg-muted text-right tabular-nums"/></FormRow>
+                     <FormRow label="Current Unit Cost:"><Input readOnly value={pricing.currentUnitCost.toFixed(5)} className="h-8 bg-muted text-right tabular-nums"/></FormRow>
                      <FormRow label="Price Code:">
                         <div className="flex items-center gap-2">
-                             <Input readOnly value="100" className="h-8 bg-muted w-24"/>
-                             <Input readOnly value="FULLY DISCOUNTABLE" className="h-8 bg-muted flex-1"/>
+                             <Input readOnly value={pricing.priceCode.code} className="h-8 bg-muted w-24"/>
+                             <Input readOnly value={pricing.priceCode.description} className="h-8 bg-muted flex-1"/>
                         </div>
                      </FormRow>
                      <div className="flex justify-end gap-2 pt-4">
@@ -133,7 +138,7 @@ export default function PricingPage() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {Array.from({length: 5}).map((_, i) => <PriceBreakRow key={i} />)}
+                        {pricing.priceBreaks.map((breakItem, i) => <PriceBreakRow key={i} item={breakItem}/>)}
                     </TableBody>
                 </Table>
             </div>
@@ -153,13 +158,13 @@ export default function PricingPage() {
                     <div className="flex items-center gap-2">
                         <Label>Date:</Label>
                         <div className="relative">
-                            <Input className="h-8 w-32"/>
+                            <Input className="h-8 w-32" value={pricing.vendorContract.date ? format(pricing.vendorContract.date, 'P') : ''}/>
                              <CalendarIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
                         <Label>Cost:</Label>
-                        <Input readOnly value="0.00000" className="h-8 bg-muted"/>
+                        <Input readOnly value={pricing.vendorContract.cost.toFixed(5)} className="h-8 bg-muted"/>
                     </div>
                 </div>
             </div>
@@ -171,29 +176,29 @@ export default function PricingPage() {
                     <div className="flex items-center gap-2">
                         <Label className="w-28 text-right">Last Mfg Date:</Label>
                          <div className="relative">
-                            <Input value="1/8/2024" className="h-8 w-32"/>
+                            <Input value={pricing.lastCost.mfgDate ? format(pricing.lastCost.mfgDate, 'P') : ''} className="h-8 w-32"/>
                              <CalendarIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
                         </div>
                     </div>
                      <div className="flex items-center gap-2">
                         <Label className="w-20 text-right">Cost:</Label>
-                        <Input readOnly value="0.00000" className="h-8 bg-muted"/>
+                        <Input readOnly value={pricing.lastCost.mfgCost.toFixed(5)} className="h-8 bg-muted"/>
                     </div>
                      <div className="flex items-center gap-2">
                         <Label className="w-28 text-right">Last Rcvd Date:</Label>
                          <div className="relative">
-                            <Input className="h-8 w-32"/>
+                            <Input className="h-8 w-32" value={pricing.lastCost.rcvdDate ? format(pricing.lastCost.rcvdDate, 'P') : ''}/>
                              <CalendarIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
                         <Label className="w-20 text-right">Cost:</Label>
-                        <Input readOnly value="0.00000" className="h-8 bg-muted"/>
+                        <Input readOnly value={pricing.lastCost.rcvdCost.toFixed(5)} className="h-8 bg-muted"/>
                     </div>
                 </div>
                  <div className="flex items-center gap-2">
                     <Label className="">Unit Cost Rsvd for Obs:</Label>
-                    <Input readOnly value="0.00000" className="h-8 bg-muted"/>
+                    <Input readOnly value={pricing.lastCost.reservedForObs.toFixed(5)} className="h-8 bg-muted"/>
                 </div>
             </div>
 

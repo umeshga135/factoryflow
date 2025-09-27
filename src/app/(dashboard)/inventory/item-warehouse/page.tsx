@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts"
@@ -12,6 +13,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CalendarIcon, ArrowLeft } from 'lucide-react';
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
 import Link from 'next/link';
+import { itemMasterData } from "@/lib/inventory-item-master-data";
+import { format } from "date-fns";
 
 const FormRow = ({ label, children, className = '' }: { label: string, children: React.ReactNode, className?: string }) => (
     <div className={`grid grid-cols-[1fr_1fr] items-center gap-2 ${className}`}>
@@ -68,6 +71,9 @@ const Chart2 = () => {
 
 
 export default function ItemWarehousePage() {
+    const item = itemMasterData;
+    const warehouseData = item.itemWarehouse;
+
     return (
         <div className="space-y-4">
              <div className="flex items-center gap-4">
@@ -84,21 +90,21 @@ export default function ItemWarehousePage() {
                         <div className="space-y-2">
                              <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
                                 <Label htmlFor="item-id">Item:</Label>
-                                <Input id="item-id" defaultValue="ELE-ACT-01" className="bg-muted" />
+                                <Input id="item-id" value={item.sku} readOnly className="bg-muted" />
                             </div>
                              <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
                                 <Label htmlFor="item-desc">Description:</Label>
-                                <Input id="item-desc" defaultValue="VERTICAL ACTUATOR" />
+                                <Input id="item-desc" value={item.name} readOnly />
                             </div>
                         </div>
                         <div className="space-y-2">
                              <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
                                 <Label htmlFor="on-hand">Item On Hand:</Label>
-                                <Input id="on-hand" defaultValue="0.000" className="bg-muted" />
+                                <Input id="on-hand" value={item.itemMaster.quantities.onHand.toFixed(3)} readOnly className="bg-muted" />
                             </div>
                              <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
                                 <Label htmlFor="um">U/M:</Label>
-                                <Input id="um" defaultValue="EA" className="bg-muted" />
+                                <Input id="um" value={item.itemMaster.uom} readOnly className="bg-muted" />
                             </div>
                         </div>
                         <div className="flex justify-end items-start">
@@ -109,15 +115,15 @@ export default function ItemWarehousePage() {
                          <div className="space-y-2">
                              <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
                                 <Label htmlFor="warehouse">Warehouse:</Label>
-                                <Input id="warehouse" defaultValue="MAIN" className="bg-muted" />
+                                <Input id="warehouse" value={warehouseData.warehouse} readOnly className="bg-muted" />
                             </div>
                             <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
                                 <Label htmlFor='name'>Name:</Label>
-                                <Input id="name" defaultValue="Ossid LLC" className="bg-muted"/>
+                                <Input id="name" value={warehouseData.warehouseName} readOnly className="bg-muted"/>
                             </div>
                             <div className="grid grid-cols-[1fr_2fr] items-center gap-2">
                                 <Label htmlFor="safety-stock">Safety Stock:</Label>
-                                <Input id="safety-stock" defaultValue="0.000" className="bg-orange-200" />
+                                <Input id="safety-stock" value={warehouseData.safetyStock.toFixed(3)} className="bg-orange-200" />
                             </div>
                         </div>
                         <div className="space-y-2">
@@ -151,48 +157,48 @@ export default function ItemWarehousePage() {
                     <Card>
                         <CardContent className="p-4 grid grid-cols-1 md:grid-cols-3 gap-8">
                             <div className="space-y-1">
-                                <FormRow label="Warehouse On Hand"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="On Order"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Alloc Order"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Reserved"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="On Transfer"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Alloc Transfers"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Qty WIP"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Non-Nettable Stock"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
+                                <FormRow label="Warehouse On Hand"><Input readOnly value={warehouseData.quantities.onHand.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="On Order"><Input readOnly value={warehouseData.quantities.onOrder.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Alloc Order"><Input readOnly value={warehouseData.quantities.allocOrder.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Reserved"><Input readOnly value={warehouseData.quantities.reserved.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="On Transfer"><Input readOnly value={warehouseData.quantities.onTransfer.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Alloc Transfers"><Input readOnly value={warehouseData.quantities.allocTransfers.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Qty WIP"><Input readOnly value={warehouseData.quantities.qtyWip.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Non-Nettable Stock"><Input readOnly value={warehouseData.quantities.nonNettable.toFixed(3)} className="bg-muted"/></FormRow>
                             </div>
                              <div className="space-y-1">
-                                <FormRow label="Unit Cost"><Input readOnly className="bg-muted"/></FormRow>
-                                <FormRow label="Current Unit Cost"><Input readOnly className="bg-muted"/></FormRow>
-                                <FormRow label="Purchased YTD"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Sold YTD"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Transferred In YTD"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Transferred Out YTD"><Input readOnly value="0.000" className="bg-muted"/></FormRow>
-                                <FormRow label="Sales PTD"><Input readOnly value="0.00" className="bg-muted"/></FormRow>
-                                <FormRow label="Sales YTD"><Input readOnly value="0.00" className="bg-muted"/></FormRow>
+                                <FormRow label="Unit Cost"><Input readOnly value={warehouseData.costs.unitCost.toFixed(5)} className="bg-muted"/></FormRow>
+                                <FormRow label="Current Unit Cost"><Input readOnly value={warehouseData.costs.currentUnitCost.toFixed(5)} className="bg-muted"/></FormRow>
+                                <FormRow label="Purchased YTD"><Input readOnly value={warehouseData.stats.purchasedYtd.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Sold YTD"><Input readOnly value={warehouseData.stats.soldYtd.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Transferred In YTD"><Input readOnly value={warehouseData.stats.transferredInYtd.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Transferred Out YTD"><Input readOnly value={warehouseData.stats.transferredOutYtd.toFixed(3)} className="bg-muted"/></FormRow>
+                                <FormRow label="Sales PTD"><Input readOnly value={warehouseData.stats.salesPtd.toFixed(2)} className="bg-muted"/></FormRow>
+                                <FormRow label="Sales YTD"><Input readOnly value={warehouseData.stats.salesYtd.toFixed(2)} className="bg-muted"/></FormRow>
                             </div>
                             <div>
                                 <h4 className="font-semibold text-primary border-b mb-2">Cycle Type</h4>
                                 <div className="grid grid-cols-2 gap-2">
-                                    <div className="flex items-center space-x-2"><Checkbox id="day-freq" defaultChecked/><Label htmlFor="day-freq">Day Frequency</Label></div>
-                                    <div className="flex items-center space-x-2"><Checkbox id="receipt"/><Label htmlFor="receipt">Receipt</Label></div>
-                                    <div className="flex items-center space-x-2"><Checkbox id="zero-quant"/><Label htmlFor="zero-quant">Zero Quantity</Label></div>
-                                    <div className="flex items-center space-x-2"><Checkbox id="issue"/><Label htmlFor="issue">Issue</Label></div>
+                                    <div className="flex items-center space-x-2"><Checkbox id="day-freq" checked={warehouseData.cycle.types.includes('Day Frequency')}/><Label htmlFor="day-freq">Day Frequency</Label></div>
+                                    <div className="flex items-center space-x-2"><Checkbox id="receipt" checked={warehouseData.cycle.types.includes('Receipt')}/><Label htmlFor="receipt">Receipt</Label></div>
+                                    <div className="flex items-center space-x-2"><Checkbox id="zero-quant" checked={warehouseData.cycle.types.includes('Zero Quantity')}/><Label htmlFor="zero-quant">Zero Quantity</Label></div>
+                                    <div className="flex items-center space-x-2"><Checkbox id="issue" checked={warehouseData.cycle.types.includes('Issue')}/><Label htmlFor="issue">Issue</Label></div>
                                 </div>
                                 <div className="grid grid-cols-[1fr_2fr] items-center gap-2 mt-4">
                                     <Label>Last Count:</Label>
                                     <div className="relative">
-                                        <Input value="10/1/2019" />
+                                        <Input value={format(warehouseData.cycle.lastCount, 'P')} />
                                         <CalendarIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
                                     </div>
                                     <Label>Cycle Freq:</Label>
                                     <div className="relative">
-                                        <Input value="360" />
+                                        <Input value={warehouseData.cycle.frequency} />
                                         <div className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 bg-gray-400"></div>
                                     </div>
                                 </div>
                                 <div className="mt-4 space-y-2">
-                                     <div className="flex items-center space-x-2"><Checkbox id="cycle-triggered"/><Label htmlFor="cycle-triggered">Cycle Triggered</Label></div>
-                                     <div className="flex items-center space-x-2"><Checkbox id="count-in-process"/><Label htmlFor="count-in-process">Count in Process</Label></div>
+                                     <div className="flex items-center space-x-2"><Checkbox id="cycle-triggered" checked={warehouseData.cycle.isTriggered}/><Label htmlFor="cycle-triggered">Cycle Triggered</Label></div>
+                                     <div className="flex items-center space-x-2"><Checkbox id="count-in-process" checked={warehouseData.cycle.inProcess}/><Label htmlFor="count-in-process">Count in Process</Label></div>
                                 </div>
                             </div>
                         </CardContent>
