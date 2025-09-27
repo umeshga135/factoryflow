@@ -1,9 +1,10 @@
 
+
 'use server';
 
 import { firestore } from '@/lib/firebase';
 import { collection, doc, setDoc, addDoc, deleteDoc, serverTimestamp, getDoc, getDocs, query, where, or } from 'firebase/firestore';
-import type { InventoryItem, BomItem } from '@/lib/types';
+import type { InventoryItem, BomItem, Process } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
 export async function saveInventoryItem(itemData: Omit<InventoryItem, 'id' | 'lastUpdated' | 'imageUrl'>, id?: string) {
@@ -117,26 +118,82 @@ export async function deleteBomComponent(itemId: string, componentId: string): P
     }
 }
 
-export async function searchInventoryItems(searchTerm: string): Promise<InventoryItem[]> {
+export async function searchInventoryItems(searchTerm: string): Promise<any[]> {
   try {
+    const lowerCaseSearchTerm = searchTerm.toLowerCase();
+
+    // Search inventory items
     const inventoryRef = collection(firestore, 'inventory');
-    const querySnapshot = await getDocs(inventoryRef);
-    
-    const items = querySnapshot.docs.map(doc => ({
+    const inventorySnapshot = await getDocs(inventoryRef);
+    const items = inventorySnapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data(),
       lastUpdated: (doc.data().lastUpdated as any).toDate(),
-    } as InventoryItem));
+      type: 'Component',
+    } as InventoryItem & { type: string }));
 
-    // Perform case-insensitive filtering on the server
-    const lowerCaseSearchTerm = searchTerm.toLowerCase();
-    return items.filter(item => 
+    const filteredItems = items.filter(item => 
         (item.name && item.name.toLowerCase().includes(lowerCaseSearchTerm)) || 
         (item.sku && item.sku.toLowerCase().includes(lowerCaseSearchTerm))
     );
+
+    // Search processes
+    const processesRef = collection(firestore, 'processes');
+    const processesSnapshot = await getDocs(processesRef);
+    const processes = processesSnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+      lastUpdated: (doc.data().lastUpdated as any).toDate(),
+      type: 'Process',
+      sku: doc.id // Use id as sku for processes for consistency
+    } as Process & { type: string, sku: string }));
+    
+    const filteredProcesses = processes.filter(proc =>
+        (proc.name && proc.name.toLowerCase().includes(lowerCaseSearchTerm))
+    );
+
+    return [...filteredItems, ...filteredProcesses];
     
   } catch (error) {
-    console.error('Error searching inventory items:', error);
-    throw new Error('Could not search inventory items.');
+    console.error('Error searching inventory items and processes:', error);
+    throw new Error('Could not perform search.');
   }
 }
+
+export async function saveProcess(processData: Omit<Process, 'id' | 'lastUpdated'>, id?: string) {
+    if (!processData.name) {
+        throw new Error('Process name is required.');
+    }
+
+    try {
+        const dataToSave = {
+            ...processData,
+            lastUpdated: serverTimestamp(),
+        };
+
+        if (id) {
+            const processRef = doc(firestore, 'processes', id);
+            await setDoc(processRef, dataToSave, { merge: true });
+        } else {
+            const processesCollection = collection(firestore, 'processes');
+            await addDoc(processesCollection, dataToSave);
+        }
+        revalidatePath('/inventory/processes');
+    } catch (error) {
+        console.error('Error saving process:', error);
+        throw new Error('Could not save process.');
+    }
+}
+
+export async function deleteProcess(id: string) {
+    try {
+        const processRef = doc(firestore, 'processes', id);
+        await deleteDoc(processRef);
+        revalidatePath('/inventory/processes');
+    } catch (error) {
+        console.error('Error deleting process:', error);
+        throw new Error('Could not delete process.');
+    }
+}
+
+    

@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React from 'react';
@@ -42,7 +43,8 @@ import {
   Brush,
   Layout,
   GitMerge,
-  Component
+  Component,
+  Wrench,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -65,6 +67,7 @@ const menuItems = [
   { href: '/products', label: 'Products', icon: Package },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
   { href: '/inventory/components', label: 'Components', icon: Component },
+  { href: '/inventory/processes', label: 'Processes', icon: Wrench },
   { href: '/inventory/bill-of-materials', label: 'BOM', icon: GitMerge },
   { href: '/quality', label: 'Quality', icon: ShieldCheck },
   { href: '/control-plan', label: 'Control Plan', icon: FileCheck },
@@ -149,3 +152,5 @@ export default function AppSidebar() {
     </Sidebar>
   );
 }
+
+    
