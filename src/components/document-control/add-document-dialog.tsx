@@ -181,4 +181,3 @@ export function AddDocumentDialog({ isOpen, setIsOpen, onSave, folders }: AddDoc
     </Dialog>
   );
 }
-
