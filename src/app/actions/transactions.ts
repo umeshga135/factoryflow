@@ -7,7 +7,7 @@ import type { MaterialTransaction } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
 export async function saveTransaction(transactionData: Omit<MaterialTransaction, 'id'>) {
-    if (!transactionData.item || !transactionData.quantity) {
+    if (!transactionData.item || transactionData.quantity === undefined) {
         throw new Error('Item and quantity are required.');
     }
 
