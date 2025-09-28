@@ -135,10 +135,10 @@ async function performSeed() {
   // Seed Inventory Items and Item Master
   const inventoryCol = collection(db, 'inventory');
   inventoryItems.forEach(item => {
-    const docRef = doc(inventoryCol, item.id.toLowerCase());
+    const docRef = doc(inventoryCol, item.id);
     batch.set(docRef, item);
   });
-  const itemMasterDocRef = doc(inventoryCol, itemMasterData.id.toLowerCase());
+  const itemMasterDocRef = doc(inventoryCol, itemMasterData.id);
   batch.set(itemMasterDocRef, itemMasterData);
 
   // Seed BOM
