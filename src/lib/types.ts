@@ -1,10 +1,4 @@
 
-
-
-
-
-
-
 export type MachineStatus = "Running" | "Idle" | "Maintenance" | "Error";
 
 export const machineTypes = ["Printing", "Vision System", "Wrapping", "Pick and Place", "Reject System", "AGV", "AS/RS", "Robot Arm"] as const;
@@ -458,32 +452,33 @@ export interface BomItem {
 
 export interface MaterialTransaction {
   id: string;
-  transactionNumber: number;
+  transactionNumber?: number;
   transactionDate: Date;
   transactionType: string;
-  referenceType: string;
-  backflush: boolean;
-  warehouse: string;
+  referenceType?: string;
+  backflush?: boolean;
+  warehouse?: string;
   location?: string;
   lot?: string;
   workCenter?: string;
-  refNumber: string;
-  refLine: number;
-  refRelease: number;
+  refNumber?: string;
+  refLine?: number;
+  refRelease?: number;
   reasonCode?: string;
   reasonDescription?: string;
-  item: string;
-  description: string;
-  um: string;
+  item: string; // This will now be the inventory item ID (SKU)
+  description?: string;
+  um?: string;
   quantity: number;
-  materialCost: number;
-  laborCost: number;
-  outsideCost: number;
-  fovhdCost: number;
-  transactionDescription: string;
-  unitCost: number;
-  totalPosted: number;
+  materialCost?: number;
+  laborCost?: number;
+  outsideCost?: number;
+  fovhdCost?: number;
+  transactionDescription?: string;
+  unitCost?: number;
+  totalPosted?: number;
 }
+
 
 export type VisionBoardSymbol = {
     id: string;
