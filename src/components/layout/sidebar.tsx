@@ -45,6 +45,7 @@ import {
   GitMerge,
   Component,
   Wrench,
+  ArrowRightLeft,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -69,6 +70,7 @@ const menuItems = [
   { href: '/inventory/components', label: 'Components', icon: Component },
   { href: '/inventory/processes', label: 'Processes', icon: Wrench },
   { href: '/inventory/bill-of-materials', label: 'BOM', icon: GitMerge },
+  { href: '/material-transactions', label: 'Material Transactions', icon: ArrowRightLeft },
   { href: '/quality', label: 'Quality', icon: ShieldCheck },
   { href: '/control-plan', label: 'Control Plan', icon: FileCheck },
   { href: '/compliance', label: 'Compliance', icon: ClipboardCheck },
@@ -152,5 +154,3 @@ export default function AppSidebar() {
     </Sidebar>
   );
 }
-
-    

@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -18,8 +19,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
 import { materialTransactions } from '@/lib/material-transactions-data';
 import type { MaterialTransaction } from '@/lib/types';
 import { format } from 'date-fns';
@@ -181,15 +180,8 @@ export default function MaterialTransactionsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-4">
-        <Link href="/inventory/item-master" passHref>
-          <Button variant="outline" size="icon">
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-        </Link>
-        <h1 className="text-xl font-semibold">Material Transactions</h1>
-      </div>
-
+      <h1 className="text-2xl font-bold">Material Transactions</h1>
+        <p className="text-muted-foreground">View and manage all material transactions.</p>
       <div className="border rounded-md overflow-x-auto">
         <Table style={{ width: table.getCenterTotalSize() }}>
           <TableHeader>

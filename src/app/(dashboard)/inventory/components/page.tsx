@@ -47,6 +47,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { format } from 'date-fns';
 import { ComponentFilters, type FiltersState } from '@/components/inventory/component-filters';
+import Link from 'next/link';
 
 
 const categoryVariants: {
@@ -235,8 +236,16 @@ export default function ComponentsPage() {
                 <TableBody>
                   {filteredItems.map((item) => (
                     <TableRow key={item.id}>
-                      <TableCell className="font-medium">{item.sku}</TableCell>
-                      <TableCell>{item.name}</TableCell>
+                      <TableCell className="font-medium">
+                        <Link href={`/inventory/item-master/${item.id}`} className="text-primary hover:underline">
+                            {item.sku}
+                        </Link>
+                      </TableCell>
+                      <TableCell>
+                        <Link href={`/inventory/item-master/${item.id}`} className="hover:underline">
+                           {item.name}
+                        </Link>
+                        </TableCell>
                       <TableCell>
                         <Badge variant={categoryVariants[item.category]}>
                           {item.category}
