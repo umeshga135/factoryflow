@@ -1,3 +1,4 @@
+
 'use server'
 
 import { firestore } from '@/lib/firebase'
@@ -15,7 +16,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 function convertTimestamps(obj: any): any {
-  // Firestore Timestamps are not serializable, so we convert them to Date objects
+  if (!obj) return obj;
   if (obj instanceof Timestamp) {
     return obj.toDate()
   }
@@ -23,11 +24,14 @@ function convertTimestamps(obj: any): any {
     return obj.map(convertTimestamps)
   }
   // This recursively walks the object to convert any nested Timestamps
-  if (obj !== null && typeof obj === 'object') {
-    return Object.keys(obj).reduce((acc, key) => {
-      acc[key] = convertTimestamps(obj[key])
-      return acc
-    }, {} as { [key: string]: any })
+  if (typeof obj === 'object') {
+    const newObj: { [key: string]: any } = {};
+    for (const key in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+        newObj[key] = convertTimestamps(obj[key]);
+      }
+    }
+    return newObj;
   }
   return obj
 }
@@ -54,8 +58,8 @@ export async function getItemMaster(id: string): Promise<ItemMaster | null> {
       return null
     }
 
-    const itemData = itemDoc.data() as ItemMaster
-
+    const itemData = itemDoc.data();
+    
     return convertTimestamps(itemData) as ItemMaster
   } catch (e) {
     console.error('Error fetching item master data:', e)
