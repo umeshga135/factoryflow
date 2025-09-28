@@ -2,6 +2,7 @@
 
 
 
+
 'use server';
 
 import { firestore } from '@/lib/firebase';
@@ -128,11 +129,12 @@ export async function searchInventoryItems(searchTerm: string): Promise<any[]> {
     const inventoryRef = collection(firestore, 'inventory');
     const inventorySnapshot = await getDocs(inventoryRef);
     const items = inventorySnapshot.docs.map(doc => ({
-      id: doc.id,
+      id: `component-${doc.id}`,
+      originalId: doc.id,
       ...doc.data(),
       lastUpdated: (doc.data().lastUpdated as any).toDate(),
       type: 'Component',
-    } as InventoryItem & { type: string }));
+    } as InventoryItem & { type: string, originalId: string }));
 
     const filteredItems = items.filter(item => 
         (item.name && item.name.toLowerCase().includes(lowerCaseSearchTerm)) || 
@@ -143,12 +145,13 @@ export async function searchInventoryItems(searchTerm: string): Promise<any[]> {
     const processesRef = collection(firestore, 'processes');
     const processesSnapshot = await getDocs(processesRef);
     const processes = processesSnapshot.docs.map(doc => ({
-      id: doc.id,
+      id: `process-${doc.id}`,
+      originalId: doc.id,
       ...doc.data(),
       lastUpdated: (doc.data().lastUpdated as any).toDate(),
       type: 'Process',
       sku: doc.data().processId // Use processId as sku for processes for consistency
-    } as Process & { type: string, sku: string }));
+    } as Process & { type: string, sku: string, originalId: string }));
     
     const filteredProcesses = processes.filter(proc =>
         (proc.name && proc.name.toLowerCase().includes(lowerCaseSearchTerm))
