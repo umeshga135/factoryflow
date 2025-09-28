@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, Loader2, Copy, Pencil, Trash2, Filter } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Loader2, Copy, Pencil, Trash2 } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,13 +43,10 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { format } from 'date-fns';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ComponentFilters, type FiltersState } from '@/components/inventory/component-filters';
+
 
 const categoryVariants: {
   [key: string]: 'default' | 'secondary' | 'outline';
@@ -74,7 +71,7 @@ export default function ComponentsPage() {
   const [isCopying, setIsCopying] = useState(false);
   const { toast } = useToast();
 
-  const [filters, setFilters] = useState({
+  const [activeFilters, setActiveFilters] = useState<FiltersState>({
     sku: '',
     name: '',
     category: 'all',
@@ -106,37 +103,20 @@ export default function ComponentsPage() {
     return () => unsubscribe();
   }, []);
 
-  const handleFilterChange = (filterName: keyof typeof filters, value: string) => {
-    setFilters(prev => ({ ...prev, [filterName]: value }));
-  };
-  
-  const clearFilters = () => {
-    setFilters({
-        sku: '',
-        name: '',
-        category: 'all',
-        status: 'all',
-        warehouse: '',
-        location: '',
-        manufacturer: '',
-        manufacturerPartNumber: ''
-    });
-  }
-
   const filteredItems = useMemo(() => {
     return items.filter(item => {
         return (
-            (filters.sku ? item.sku.toLowerCase().includes(filters.sku.toLowerCase()) : true) &&
-            (filters.name ? item.name.toLowerCase().includes(filters.name.toLowerCase()) : true) &&
-            (filters.category !== 'all' ? item.category === filters.category : true) &&
-            (filters.status !== 'all' ? item.status === filters.status : true) &&
-            (filters.warehouse ? item.warehouse.toLowerCase().includes(filters.warehouse.toLowerCase()) : true) &&
-            (filters.location ? item.location.toLowerCase().includes(filters.location.toLowerCase()) : true) &&
-            (filters.manufacturer ? item.manufacturer?.toLowerCase().includes(filters.manufacturer.toLowerCase()) : true) &&
-            (filters.manufacturerPartNumber ? item.manufacturerPartNumber?.toLowerCase().includes(filters.manufacturerPartNumber.toLowerCase()) : true)
+            (activeFilters.sku ? item.sku.toLowerCase().includes(activeFilters.sku.toLowerCase()) : true) &&
+            (activeFilters.name ? item.name.toLowerCase().includes(activeFilters.name.toLowerCase()) : true) &&
+            (activeFilters.category !== 'all' ? item.category === activeFilters.category : true) &&
+            (activeFilters.status !== 'all' ? item.status === activeFilters.status : true) &&
+            (activeFilters.warehouse ? item.warehouse.toLowerCase().includes(activeFilters.warehouse.toLowerCase()) : true) &&
+            (activeFilters.location ? item.location.toLowerCase().includes(activeFilters.location.toLowerCase()) : true) &&
+            (activeFilters.manufacturer ? (item.manufacturer || '').toLowerCase().includes(activeFilters.manufacturer.toLowerCase()) : true) &&
+            (activeFilters.manufacturerPartNumber ? (item.manufacturerPartNumber || '').toLowerCase().includes(activeFilters.manufacturerPartNumber.toLowerCase()) : true)
         )
     });
-  }, [items, filters]);
+  }, [items, activeFilters]);
 
 
   const handleAdd = () => {
@@ -191,13 +171,6 @@ export default function ComponentsPage() {
     }
   };
 
-  const FilterInput = ({ name, label }: { name: keyof typeof filters, label: string }) => (
-      <div className="grid w-full max-w-sm items-center gap-1.5">
-          <Label htmlFor={name}>{label}</Label>
-          <Input id={name} value={filters[name]} onChange={(e) => handleFilterChange(name, e.target.value)} />
-      </div>
-  );
-
   return (
     <div className="space-y-4">
       <AddEditInventoryItemDialog
@@ -220,52 +193,7 @@ export default function ComponentsPage() {
         </Button>
       </div>
 
-       <Accordion type="single" collapsible>
-        <AccordionItem value="item-1">
-          <AccordionTrigger>
-            <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4" />
-              <span>Filters</span>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 border rounded-md">
-              <FilterInput name="sku" label="SKU" />
-              <FilterInput name="name" label="Item Name" />
-              <div className="grid w-full max-w-sm items-center gap-1.5">
-                <Label htmlFor="category">Category</Label>
-                <Select value={filters.category} onValueChange={(value) => handleFilterChange('category', value)}>
-                    <SelectTrigger id="category"><SelectValue placeholder="All" /></SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="all">All</SelectItem>
-                        <SelectItem value="Raw Material">Raw Material</SelectItem>
-                        <SelectItem value="Finished Good">Finished Good</SelectItem>
-                        <SelectItem value="Work in Progress">Work in Progress</SelectItem>
-                    </SelectContent>
-                </Select>
-              </div>
-               <div className="grid w-full max-w-sm items-center gap-1.5">
-                <Label htmlFor="status">Status</Label>
-                <Select value={filters.status} onValueChange={(value) => handleFilterChange('status', value)}>
-                    <SelectTrigger id="status"><SelectValue placeholder="All" /></SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="all">All</SelectItem>
-                        <SelectItem value="Active">Active</SelectItem>
-                        <SelectItem value="Obsolete">Obsolete</SelectItem>
-                    </SelectContent>
-                </Select>
-              </div>
-              <FilterInput name="warehouse" label="Warehouse" />
-              <FilterInput name="location" label="Location" />
-              <FilterInput name="manufacturer" label="Manufacturer" />
-              <FilterInput name="manufacturerPartNumber" label="Mfr. Part #" />
-              <div className="col-span-full flex justify-end">
-                <Button variant="link" onClick={clearFilters}>Clear Filters</Button>
-              </div>
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+       <ComponentFilters onSearch={setActiveFilters} />
 
       <Card>
         <CardHeader>
@@ -321,9 +249,9 @@ export default function ComponentsPage() {
                       <TableCell>{item.location}</TableCell>
                       <TableCell className="text-right">{item.safetyStock}</TableCell>
                       <TableCell>{item.createdBy}</TableCell>
-                      <TableCell>{format(new Date(item.createdDate), 'P')}</TableCell>
+                      <TableCell>{format(item.createdDate, 'P')}</TableCell>
                       <TableCell>{item.approvedBy}</TableCell>
-                      <TableCell>{item.approvedDate ? format(new Date(item.approvedDate), 'P') : 'N/A'}</TableCell>
+                      <TableCell>{item.approvedDate ? format(item.approvedDate, 'P') : 'N/A'}</TableCell>
                       <TableCell>{item.manufacturer}</TableCell>
                       <TableCell>{item.manufacturerPartNumber}</TableCell>
                       <TableCell>{item.leadTime} days</TableCell>
