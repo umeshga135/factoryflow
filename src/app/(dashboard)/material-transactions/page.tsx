@@ -125,7 +125,17 @@ export default function MaterialTransactionsPage() {
     if (!selectedItem) return;
 
     try {
-        await saveTransaction({ ...transactionData, item: selectedItem.sku });
+        const numericIds = transactions
+            .map(t => t.transactionNumber ? parseInt(t.transactionNumber.replace('TR', ''), 10) : 0)
+            .filter(n => !isNaN(n));
+        const maxId = numericIds.length > 0 ? Math.max(...numericIds) : 0;
+        const newTransactionNumber = `TR${String(maxId + 1).padStart(7, '0')}`;
+
+        await saveTransaction({ 
+            ...transactionData, 
+            item: selectedItem.sku,
+            transactionNumber: newTransactionNumber,
+        });
         toast({ title: 'Success', description: 'Transaction saved successfully.' });
         setIsAddDialogOpen(false);
         setSelectedItem(null);
@@ -173,7 +183,7 @@ export default function MaterialTransactionsPage() {
     { accessorKey: 'transactionDescription', header: 'Transaction Description', size: 200 },
     { accessorKey: 'unitCost', header: () => <div className="text-right">Unit Cost</div>, cell: info => <div className="text-right">{info.getValue()?.toFixed(2) || '0.00'}</div>, size: 120 },
     { accessorKey: 'totalPosted', header: () => <div className="text-right">Total Posted</div>, cell: info => <div className="text-right">{info.getValue()?.toFixed(2) || '0.00'}</div>, size: 120 },
-  ], []);
+  ], [transactions]);
 
   const table = useReactTable({
     data,

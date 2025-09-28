@@ -1,10 +1,11 @@
 
+
 import type { MaterialTransaction } from './types';
 
 export const materialTransactions: MaterialTransaction[] = [
   {
     id: '1',
-    transactionNumber: 3358152,
+    transactionNumber: 'TR03358152',
     transactionDate: new Date('2024-01-08'),
     transactionType: 'Finish',
     referenceType: 'Job',
@@ -27,7 +28,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '2',
-    transactionNumber: 3350280,
+    transactionNumber: 'TR03350280',
     transactionDate: new Date('2023-12-06'),
     transactionType: 'Split/Merge/Create',
     referenceType: 'Job',
@@ -50,7 +51,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '3',
-    transactionNumber: 2427280,
+    transactionNumber: 'TR02427280',
     transactionDate: new Date('2019-11-18'),
     transactionType: 'Ship',
     referenceType: 'Customer Order',
@@ -74,7 +75,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
     {
     id: '4',
-    transactionNumber: 2426625,
+    transactionNumber: 'TR02426625',
     transactionDate: new Date('2019-11-18'),
     transactionType: 'Finish',
     referenceType: 'Job',
@@ -99,7 +100,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '5',
-    transactionNumber: 2426624,
+    transactionNumber: 'TR02426624',
     transactionDate: new Date('2019-11-18'),
     transactionType: 'Labor/Next Oper...',
     referenceType: 'Job',
@@ -123,7 +124,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '6',
-    transactionNumber: 2414623,
+    transactionNumber: 'TR02414623',
     transactionDate: new Date('2019-10-29'),
     transactionType: 'Split/Merge/Create',
     referenceType: 'Job',
@@ -146,7 +147,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '7',
-    transactionNumber: 2411713,
+    transactionNumber: 'TR02411713',
     transactionDate: new Date('2019-10-24'),
     transactionType: 'Ship',
     referenceType: 'Customer Order',
@@ -170,7 +171,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
    {
     id: '8',
-    transactionNumber: 2411216,
+    transactionNumber: 'TR02411216',
     transactionDate: new Date('2019-10-24'),
     transactionType: 'Finish',
     referenceType: 'Job',
@@ -195,7 +196,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '9',
-    transactionNumber: 2411215,
+    transactionNumber: 'TR02411215',
     transactionDate: new Date('2019-10-24'),
     transactionType: 'Labor/Next Oper...',
     referenceType: 'Job',
@@ -219,7 +220,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
    {
     id: '10',
-    transactionNumber: 2398873,
+    transactionNumber: 'TR02398873',
     transactionDate: new Date('2019-10-08'),
     transactionType: 'Split/Merge/Create',
     referenceType: 'Job',
@@ -242,7 +243,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '11',
-    transactionNumber: 2163720,
+    transactionNumber: 'TR02163720',
     transactionDate: new Date('2018-09-19'),
     transactionType: 'Ship',
     referenceType: 'Customer Order',
@@ -266,7 +267,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '12',
-    transactionNumber: 1464037,
+    transactionNumber: 'TR01464037',
     transactionDate: new Date('2015-02-19'),
     transactionType: 'Ship',
     referenceType: 'Customer Order',
@@ -290,7 +291,7 @@ export const materialTransactions: MaterialTransaction[] = [
   },
   {
     id: '13',
-    transactionNumber: 1463894,
+    transactionNumber: 'TR01463894',
     transactionDate: new Date('2015-02-19'),
     transactionType: 'Finish',
     referenceType: 'Job',
