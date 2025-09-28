@@ -77,8 +77,8 @@ export default function ComponentsPage() {
   const [filters, setFilters] = useState({
     sku: '',
     name: '',
-    category: '',
-    status: '',
+    category: 'all',
+    status: 'all',
     warehouse: '',
     location: '',
     manufacturer: '',
@@ -114,8 +114,8 @@ export default function ComponentsPage() {
     setFilters({
         sku: '',
         name: '',
-        category: '',
-        status: '',
+        category: 'all',
+        status: 'all',
         warehouse: '',
         location: '',
         manufacturer: '',
@@ -128,8 +128,8 @@ export default function ComponentsPage() {
         return (
             (filters.sku ? item.sku.toLowerCase().includes(filters.sku.toLowerCase()) : true) &&
             (filters.name ? item.name.toLowerCase().includes(filters.name.toLowerCase()) : true) &&
-            (filters.category ? item.category === filters.category : true) &&
-            (filters.status ? item.status === filters.status : true) &&
+            (filters.category !== 'all' ? item.category === filters.category : true) &&
+            (filters.status !== 'all' ? item.status === filters.status : true) &&
             (filters.warehouse ? item.warehouse.toLowerCase().includes(filters.warehouse.toLowerCase()) : true) &&
             (filters.location ? item.location.toLowerCase().includes(filters.location.toLowerCase()) : true) &&
             (filters.manufacturer ? item.manufacturer?.toLowerCase().includes(filters.manufacturer.toLowerCase()) : true) &&
@@ -237,7 +237,7 @@ export default function ComponentsPage() {
                 <Select value={filters.category} onValueChange={(value) => handleFilterChange('category', value)}>
                     <SelectTrigger id="category"><SelectValue placeholder="All" /></SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="">All</SelectItem>
+                        <SelectItem value="all">All</SelectItem>
                         <SelectItem value="Raw Material">Raw Material</SelectItem>
                         <SelectItem value="Finished Good">Finished Good</SelectItem>
                         <SelectItem value="Work in Progress">Work in Progress</SelectItem>
@@ -249,7 +249,7 @@ export default function ComponentsPage() {
                 <Select value={filters.status} onValueChange={(value) => handleFilterChange('status', value)}>
                     <SelectTrigger id="status"><SelectValue placeholder="All" /></SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="">All</SelectItem>
+                        <SelectItem value="all">All</SelectItem>
                         <SelectItem value="Active">Active</SelectItem>
                         <SelectItem value="Obsolete">Obsolete</SelectItem>
                     </SelectContent>
