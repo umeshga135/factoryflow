@@ -19,7 +19,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { materialTransactions as initialTransactions } from '@/lib/material-transactions-data';
 import type { MaterialTransaction, InventoryItem } from '@/lib/types';
 import { format } from 'date-fns';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -30,6 +29,7 @@ import { saveTransaction } from '@/app/actions/transactions';
 import { useToast } from '@/hooks/use-toast';
 import { firestore } from '@/lib/firebase';
 import { collection, onSnapshot, Timestamp } from 'firebase/firestore';
+import Link from 'next/link';
 
 const defaultColumnOrder: ColumnOrderState = [
   'select',
@@ -106,6 +106,7 @@ export default function MaterialTransactionsPage() {
       return {
         ...t,
         description: item?.name || t.description,
+        itemId: item?.id
       };
     });
   }, [transactions, inventory]);
@@ -134,7 +135,7 @@ export default function MaterialTransactionsPage() {
   };
 
 
-  const columns = useMemo<ColumnDef<MaterialTransaction, any>[]>(() => [
+  const columns = useMemo<ColumnDef<MaterialTransaction & {itemId?: string}, any>[]>(() => [
     { id: 'select', header: '#', cell: ({ row }) => row.index + 1, size: 40 },
     { accessorKey: 'transactionNumber', header: 'Transaction Number', size: 150 },
     { accessorKey: 'transactionDate', header: 'Transaction Date', cell: info => format(info.getValue(), 'P'), size: 150 },
@@ -150,7 +151,18 @@ export default function MaterialTransactionsPage() {
     { accessorKey: 'refRelease', header: 'Ref Release', size: 100 },
     { accessorKey: 'reasonCode', header: 'Reason Code', size: 120 },
     { accessorKey: 'reasonDescription', header: 'Reason Description', size: 200 },
-    { accessorKey: 'item', header: 'Item', size: 150 },
+    { 
+        accessorKey: 'item', 
+        header: 'Item (SKU)', 
+        size: 150,
+        cell: ({ row }) => {
+            const { item, itemId } = row.original;
+            if (itemId) {
+                return <Link href={`/inventory/item-master/${itemId}`} className="text-primary hover:underline">{item}</Link>
+            }
+            return item;
+        }
+    },
     { accessorKey: 'description', header: 'Description', size: 200 },
     { accessorKey: 'um', header: 'U/M', size: 80 },
     { accessorKey: 'quantity', header: () => <div className="text-right">Quantity</div>, cell: info => <div className="text-right">{info.getValue()?.toFixed(3) || '0.000'}</div>, size: 120 },
