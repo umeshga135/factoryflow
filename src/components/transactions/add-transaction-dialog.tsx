@@ -126,7 +126,25 @@ export function AddTransactionDialog({ isOpen, setIsOpen, onSave, item }: AddTra
                          <FormField control={form.control} name="workCenter" render={({ field }) => ( <FormItem> <FormLabel>Work Center</FormLabel> <FormControl> <Input {...field} /> </FormControl> <FormMessage /> </FormItem> )}/>
                          <FormField control={form.control} name="reasonCode" render={({ field }) => ( <FormItem> <FormLabel>Reason Code</FormLabel> <FormControl> <Input {...field} /> </FormControl> <FormMessage /> </FormItem> )}/>
                          <FormField control={form.control} name="transactionDescription" render={({ field }) => ( <FormItem> <FormLabel>Transaction Description</FormLabel> <FormControl> <Input {...field} /> </FormControl> <FormMessage /> </FormItem> )}/>
-                         <FormField control={form.control} name="backflush" render={({ field }) => ( <FormItem className="flex items-center space-x-2 pt-8"> <FormControl> <Checkbox checked={field.value} onCheckedChange={field.onChange} /> </FormControl> <FormLabel>Backflush</FormLabel> </FormItem> )}/>
+                         <FormField
+                            control={form.control}
+                            name="backflush"
+                            render={({ field }) => (
+                                <FormItem className="flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4 h-fit mt-8">
+                                    <FormControl>
+                                        <Checkbox
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+                                        />
+                                    </FormControl>
+                                    <div className="space-y-1 leading-none">
+                                        <FormLabel>
+                                        Backflush
+                                        </FormLabel>
+                                    </div>
+                                </FormItem>
+                            )}
+                            />
                     </div>
                  </div>
             </ScrollArea>
