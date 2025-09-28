@@ -15,6 +15,9 @@ export async function saveTransaction(transactionData: Omit<MaterialTransaction,
         const dataToSave = {
             ...transactionData,
             transactionDate: new Date(), // Use server timestamp for accuracy
+            // Ensure numeric fields are numbers, not strings from the form
+            refLine: transactionData.refLine ? Number(transactionData.refLine) : 0,
+            refRelease: transactionData.refRelease ? Number(transactionData.refRelease) : 0,
         };
         
         const transactionsCollection = collection(firestore, 'material_transactions');
